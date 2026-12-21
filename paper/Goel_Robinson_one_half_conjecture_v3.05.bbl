@@ -1,0 +1,89 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Ahl79}
+L.~V. Ahlfors, \emph{Complex analysis}, third ed., McGraw-Hill, New York, 1979.
+
+\bibitem{Bar75}
+R.~W. Barnard, \emph{On the radius of starlikeness of $(zf)'$ for $f$
+  univalent}, Proc. Amer. Math. Soc. \textbf{53} (1975), no.~2, 385--390.
+
+\bibitem{Bar78}
+\bysame, \emph{On {R}obinson's $\frac12$ conjecture}, Proc. Amer. Math. Soc.
+  \textbf{72} (1978), no.~1, 135--139.
+
+\bibitem{deB85}
+L.~de~Branges, \emph{A proof of the {B}ieberbach conjecture}, Acta Math.
+  \textbf{154} (1985), no.~1--2, 137--152.
+
+\bibitem{Dur83}
+P.~L. Duren, \emph{Univalent functions}, Grundlehren der mathematischen
+  Wissenschaften, vol. 259, Springer-Verlag, New York, 1983.
+
+\bibitem{Goel26}
+D.~Goel, \emph{Robinson's (1947) one-half conjecture is true, and other
+  miscellanea}, Zenodo,
+  2026,\newline\url{https://doi.org/10.5281/zenodo.23953148}\hidedot{.}
+
+\bibitem{Repo}
+\bysame, \emph{Supporting materials for ``{R}obinson's (1947) one-half
+  conjecture is true''}, 2026,
+  \url{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v3.04}\hidedot{.}
+
+\bibitem{Gro14}
+T.~H. Gronwall, \emph{Some remarks on conformal representation}, Ann. of Math.
+  (2) \textbf{16} (1914/15), 72--76.
+
+\bibitem{Gru39}
+H.~Grunsky, \emph{Koeffizientenbedingungen f\"ur schlicht abbildende meromorphe
+  {F}unktionen}, Math. Z. \textbf{45} (1939), 29--61.
+
+\bibitem{HS18}
+G.~V.~V. Hemasundar and R.~R. Simha, \emph{The {J}ordan curve theorem via
+  complex analysis}, Canad. Math. Bull. \textbf{61} (2018), no.~1, 124--129.
+
+\bibitem{Hor90}
+L.~H{\"o}rmander, \emph{An introduction to complex analysis in several
+  variables}, third ed., North-Holland Mathematical Library, vol.~7,
+  North-Holland, Amsterdam, 1990.
+
+\bibitem{HJ13}
+R.~A. Horn and C.~R. Johnson, \emph{Matrix analysis}, second ed., Cambridge
+  University Press, Cambridge, 2013.
+
+\bibitem{Joh17}
+F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval
+  arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), no.~8, 1281--1292.
+
+\bibitem{Liv66}
+A.~E. Livingston, \emph{On the radius of univalence of certain analytic
+  functions}, Proc. Amer. Math. Soc. \textbf{17} (1966), no.~2, 352--357.
+
+\bibitem{Pea83}
+K.~Pearce, \emph{A note on a problem of {R}obinson}, Proc. Amer. Math. Soc.
+  \textbf{89} (1983), no.~4, 623--627.
+
+\bibitem{Pom75}
+Ch. Pommerenke, \emph{Univalent functions}, Vandenhoeck \& Ruprecht,
+  G\"ottingen, 1975.
+
+\bibitem{Rob47}
+R.~M. Robinson, \emph{Univalent majorants}, Trans. Amer. Math. Soc. \textbf{61}
+  (1947), no.~1, 1--35.
+
+\bibitem{Tak25}
+T.~Takagi, \emph{On an algebraic problem related to an analytic theorem of
+  {C}arath\'eodory and {F}ej\'er and on an allied theorem of {L}andau}, Japan.
+  J. Math. \textbf{1} (1924), 83--93.
+
+\bibitem{Wik26}
+F.~Wikstr\"om, \emph{Bounds for the univalent {B}loch--{L}andau constant},
+  preprint, arXiv:2610.34580, 2026.
+
+\end{thebibliography}

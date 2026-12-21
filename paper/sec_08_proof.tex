@@ -1,0 +1,22 @@
+\section{Proof of the main theorems}\label{sec:proof}
+
+The three ranges of angles overlap. All their endpoints, measured in degrees, are rational, except $\theta_0=2\arcsin\frac{17}{40}$, the end of the range of Proposition~\ref{prop:near}.
+
+\begin{lemma}\label{lem:connector}
+$\theta_0>50.3^\circ$, that is, $\sin\bigl(\frac{503\pi}{3600}\bigr)<\frac{17}{40}$.
+\end{lemma}
+
+\begin{proof}
+Since $\pi<\frac{355}{113}$ and the sine increases on $[0,\frac\pi2]$, we have $\sin\frac{503\pi}{3600}<\sin x$ with $x=\frac{503}{3600}\cdot\frac{355}{113}=\frac{35713}{81360}$. For $0<x<1$ the Taylor series of $\sin x$ alternates with decreasing terms, so
+\[
+ \sin x\le x-\frac{x^3}6+\frac{x^5}{120}<\frac{424991}{10^6}<\frac{17}{40}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:circle}]
+Let $f\in\cS$ and $\theta\in(0,\pi]$. If $\theta\le\theta_0$, then $\re Q_f(z_\theta,\overline{z_\theta})\ge\sin^2(\theta/2)/80>0$ by Proposition~\ref{prop:near}. If $50.3^\circ\le\theta\le135^\circ$, then $\re Q_f(z_\theta,\overline{z_\theta})>0$ by Proposition~\ref{prop:middle}. If $135^\circ\le\theta\le180^\circ$, then $\re Q_f(z_\theta,\overline{z_\theta})>\frac1{2000}$ by Proposition~\ref{prop:far}. By Lemma~\ref{lem:connector} these three ranges cover $(0^\circ,180^\circ]$. Proposition~\ref{prop:reduction} now gives both theorems, and Proposition~\ref{prop:sharp} shows that the radius $\frac12$ cannot be enlarged.
+\end{proof}
+
+\begin{remark}\label{rem:quantitative}
+The proof gives more than $Q_f\ne0$. For distinct $z,w$ with $|z|=|w|=r\le\frac12$ and angular distance $\theta$, it gives $\re Q_f(z,w)\ge\sin^2(\theta/2)/80$ when $\theta\le\theta_0$, and $\re Q_f(z,w)>\frac1{2000}$ when $\theta\ge135^\circ$. On the middle range the bound is $\re Q_f>0$ (Proposition~\ref{prop:middle}). Figure~\ref{fig:bounds} compares these bounds with the values for a rotation of the Koebe function.\iflong{} Appendix~\ref{app:misc} shows that the constant $\frac1{80}$ cannot be replaced by any number larger than $\frac4{27}$.\fi
+\end{remark}\input{figures/fig_bounds}

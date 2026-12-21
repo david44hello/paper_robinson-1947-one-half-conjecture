@@ -1,0 +1,101 @@
+\section{The quotient through the odd Grunsky block}\label{sec:grunskyq}
+
+Fix $\theta\in(0,\pi]$, let $z=z_\theta=\frac12e^{i\theta/2}$ and $w=\bar z$ as in \eqref{eq:ztheta}, and let
+\[
+ s=2^{-1/2}e^{i\theta/4},\qquad t=\bar s ,
+\]
+so that $s^2=z$ and $t^2=w$. For $f\in\cS$ write $p=p(z)$ and $q=p(w)$. This section expresses $Q_f(z,w)$ as an explicit entire function of three complex numbers, the entries of a $2\times2$ complex symmetric matrix of norm at most $1$, and then shows that it suffices to understand this function on a three-parameter family of symmetric unitary matrices.
+
+\subsection{An exact formula}
+The coefficients of $a(s)$ have phases $n\theta/4$, so $a(t)=\overline{a(s)}$. Write $a(s)=u+iv$ with real vectors $u,v\in\ell^2$, so that $a(t)=u-iv$. By Lemma~\ref{lem:split}, $\log p$, $\log q$ and $a(s)^\T Oa(t)$ depend on the odd block $O$ only through the numbers $u^\T Ou$, $v^\T Ov$ and $u^\T Ov$. The vectors $u$ and $v$ are linearly independent over $\R$, because the first two coordinates of $a(s)$ have phases $\theta/4$ and $3\theta/4$, which differ by $\theta/2\in(0,\pi/2]$. Let $V$ be the real matrix whose two orthonormal columns are obtained from $u,v$ by the Gram--Schmidt process, and write $u=V\tilde u$ and $v=V\tilde v$ with $\tilde u=(l_{11},0)^\T$ and $\tilde v=(l_{21},l_{22})^\T$. Then
+\[
+ O_2=V^\T OV
+\]
+is a complex symmetric $2\times2$ matrix with $\|O_2\|\le\|O\|\le1$, and $u^\T Ou=\tilde u^\T O_2\tilde u$; similarly $v^\T Ov=\tilde v^\T O_2\tilde v$ and $u^\T Ov=\tilde u^\T O_2\tilde v$. The coordinates $l_{ij}$ depend only on $\theta$: by \eqref{eq:gram}, with $A_o=\artanh\frac12$ and $Z_o=\artanh z$,
+\[
+ u^\T u=\tfrac12(A_o+\re Z_o),\qquad v^\T v=\tfrac12(A_o-\re Z_o),\qquad u^\T v=\tfrac12\im Z_o .
+\]
+For every complex symmetric $2\times2$ matrix $M$ define
+\[
+ m_{uu}=\tilde u^\T M\tilde u,\qquad m_{vv}=\tilde v^\T M\tilde v,\qquad m_{uv}=\tilde u^\T M\tilde v,
+\]
+\[
+ \ell_1=2(m_{uu}-m_{vv})+4i\,m_{uv},\qquad \ell_2=2(m_{uu}-m_{vv})-4i\,m_{uv},\qquad m_+=m_{uu}+m_{vv},
+\]
+all of them linear in $M$, and
+\[
+ \chi=i\tan(\theta/4)\,e^{2m_+},\qquad
+ \Qrel(M)=1+\frac{e^{\ell_1}+e^{\ell_2}}2+\frac{(e^{\ell_1}-e^{\ell_2})(\chi+\chi^{-1})}4 .
+\]
+Since $\tan(\theta/4)>0$, $\chi$ never vanishes, and $\Qrel$ is an entire function of the three entries of $M$.
+
+\begin{proposition}\label{prop:qrel}
+For every $f\in\cS$ and $\theta\in(0,\pi]$, $Q_f(z_\theta,\overline{z_\theta})=\Qrel(O_2)$.
+\end{proposition}
+
+\begin{proof}
+Put $M=O_2$. Expanding $a(s)=u+iv$ and $a(t)=u-iv$ gives $a(s)^\T Oa(s)=m_{uu}-m_{vv}+2i\,m_{uv}$, $a(t)^\T Oa(t)=m_{uu}-m_{vv}-2i\,m_{uv}$ and $a(s)^\T Oa(t)=m_+$. By Lemma~\ref{lem:split}(iii), $p=e^{\ell_1}$ and $q=e^{\ell_2}$. By Lemma~\ref{lem:split}(i), and since $(s-t)/(s+t)=i\tan(\theta/4)$,
+\[
+ \frac{h(s)-h(t)}{h(s)+h(t)}=i\tan(\theta/4)\,e^{2m_+}=\chi .
+\]
+(Here $h(s)+h(t)\ne0$, because $h$ is odd and injective and $t\ne-s$.) Let $\varrho=h(s)/h(t)=(1+\chi)/(1-\chi)$; then $f(z)/f(w)=\varrho^2$, and since $zf'(z)=pf(z)$ and $wf'(w)=qf(w)$,
+\[
+ Q_f(z,w)=1+\frac{p\varrho^2-q}{\varrho^2-1}=1+\frac{p(1+\chi)^2-q(1-\chi)^2}{4\chi}=1+\frac{p+q}2+\frac{(p-q)(\chi+\chi^{-1})}4 .\qedhere
+\]
+\end{proof}
+
+Proposition~\ref{prop:qrel} replaces the unknown function $f$ by an unknown matrix $O_2$, about which this section uses only $\|O_2\|\le1$. Let
+\[
+ \mathcal B=\{M\in\C^{2\times2}:M=M^\T,\ \|M\|\le1\}.
+\]
+If, for a given $\theta$, $\re\Qrel>0$ on $\mathcal B$, then $\re Q_f(z_\theta,\overline{z_\theta})>0$ for every $f\in\cS$. This is a relaxation: not every $M\in\mathcal B$ comes from a univalent function, and $\re\Qrel$ can take negative values on $\mathcal B$ (Remark~\ref{rem:relaxation} gives an example at $\theta=60^\circ$). Section~\ref{sec:middle} strengthens the relaxation with information from the even block $E$.
+
+\subsection{Reduction to symmetric unitary matrices}
+The ball $\mathcal B$ has real dimension $6$. The next proposition shows that the real part of a function holomorphic near $\mathcal B$ attains its minimum over $\mathcal B$ at a symmetric unitary matrix; these matrices form a set of real dimension $3$.
+
+\begin{proposition}\label{prop:unitary}
+Let $\Phi$ be holomorphic on a neighbourhood of $\mathcal B$ in the space $\C^3$ of complex symmetric $2\times2$ matrices. Then the minimum of $\re\Phi$ over $\mathcal B$ is attained at a symmetric unitary matrix.
+\end{proposition}
+
+\begin{proof}
+Let $M_0\in\mathcal B$ be a point where $\re\Phi$ attains its minimum over the compact set $\mathcal B$. By Takagi's factorization \cite{Tak25}, \cite[Corollary~4.4.4]{HJ13}, $M_0=\mathcal U\operatorname{diag}(\sigma_1,\sigma_2)\mathcal U^\T$ with $\mathcal U$ unitary and $0\le\sigma_j\le\|M_0\|\le1$. For $\zeta=(\zeta_1,\zeta_2)$ the matrix $\mathcal U\operatorname{diag}(\zeta_1,\zeta_2)\mathcal U^\T$ is symmetric of norm $\max|\zeta_j|$, so $\phi(\zeta)=\Phi(\mathcal U\operatorname{diag}(\zeta_1,\zeta_2)\mathcal U^\T)$ is holomorphic on a neighbourhood of the closed bidisc $|\zeta_1|,|\zeta_2|\le1$, and $\re\phi\ge\re\Phi(M_0)=\re\phi(\sigma_1,\sigma_2)$ there. The function $\zeta_1\mapsto\re\phi(\zeta_1,\sigma_2)$ is harmonic, so by the minimum principle it takes the value $\re\phi(\sigma_1,\sigma_2)$ at some $\zeta_1$ with $|\zeta_1|=1$; repeating this in the second variable gives $\zeta$ with $|\zeta_1|=|\zeta_2|=1$ and $\re\phi(\zeta)=\re\Phi(M_0)$. The matrix $\mathcal U\operatorname{diag}(\zeta_1,\zeta_2)\mathcal U^\T$ is symmetric and unitary.
+\end{proof}
+
+\begin{lemma}\label{lem:chart}
+Every symmetric unitary $2\times2$ matrix is of the form
+\[
+ M(\alpha,\psi,\omega)=e^{i\psi}\begin{pmatrix}e^{i\omega}\cos\alpha& i\sin\alpha\\ i\sin\alpha& e^{-i\omega}\cos\alpha\end{pmatrix}
+\]
+with $\alpha\in[0,\pi/2]$ and $\psi,\omega\in[-\pi,\pi]$. Moreover $\overline{M(\alpha,\psi,\omega)}=M(\alpha,\pi-\psi,\pi-\omega)$.
+\end{lemma}
+
+\begin{proof}
+Each $M(\alpha,\psi,\omega)$ is symmetric, and a direct check shows that its rows are orthonormal. Conversely, let $\begin{psmallmatrix}a&b\\b&d\end{psmallmatrix}$ be symmetric and unitary. Then $|a|^2+|b|^2=|b|^2+|d|^2=1$ and $a\bar b+b\bar d=0$, so $|a|=|d|=\cos\alpha$ and $|b|=\sin\alpha$ for some $\alpha\in[0,\pi/2]$. If $0<\alpha<\pi/2$, choose $\psi$ with $b=ie^{i\psi}\sin\alpha$ and then $\omega$ with $a=e^{i(\psi+\omega)}\cos\alpha$; the relation $a\bar b=-b\bar d$ then forces $d=e^{i(\psi-\omega)}\cos\alpha$. If $\alpha=0$, then $b=0$ and $a,d$ are unimodular, and $\psi=\frac12(\arg a+\arg d)$, $\omega=\frac12(\arg a-\arg d)$ work. If $\alpha=\pi/2$, then $a=d=0$ and $b=ie^{i\psi}$ for some $\psi$. All angles may be reduced modulo $2\pi$ into $[-\pi,\pi]$. The last statement is a direct computation: both sides equal
+\[
+ e^{-i\psi}\begin{pmatrix}e^{-i\omega}\cos\alpha&-i\sin\alpha\\-i\sin\alpha&e^{i\omega}\cos\alpha\end{pmatrix}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:half}
+Let $\Phi$ be a function on $\mathcal B$ with $\Phi(\overline M)=\overline{\Phi(M)}$. Then the values of $\re\Phi$ on all symmetric unitary matrices are its values on the half chart
+\[
+ \mathcal H=\{M(\alpha,\psi,\omega):\ 0\le\alpha\le\pi/2,\ -\pi/2\le\psi\le\pi/2,\ -\pi\le\omega\le\pi\}.
+\]
+The function $\Qrel$ has this symmetry for every $\theta\in(0,\pi]$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:chart}, conjugation sends $M(\alpha,\psi,\omega)$ to $M(\alpha,\pi-\psi,\pi-\omega)$, and it does not change $\re\Phi$. If $\psi\in(\pi/2,\pi]$ then $\pi-\psi\in[0,\pi/2)$; if $\psi\in[-\pi,-\pi/2)$ then $\pi-\psi$ is congruent modulo $2\pi$ to a number in $(-\pi/2,0]$. In both cases the conjugate matrix lies in $\mathcal H$ after reducing the angles modulo $2\pi$. For $\Qrel$: the vectors $\tilde u,\tilde v$ are real, so $m_{uu},m_{vv},m_{uv},m_+$ are conjugated when $M$ is, $\ell_1(\overline M)=\overline{\ell_2(M)}$, $\ell_2(\overline M)=\overline{\ell_1(M)}$ and $\chi(\overline M)=-\overline{\chi(M)}$. Substituting these into the formula for $\Qrel$ gives $\Qrel(\overline M)=\overline{\Qrel(M)}$.
+\end{proof}
+
+\begin{corollary}\label{cor:chart}
+Let $\Phi$ be holomorphic on a neighbourhood of $\mathcal B$ with $\Phi(\overline M)=\overline{\Phi(M)}$. If $\re\Phi(M(\alpha,\psi,\omega))>0$ for all $(\alpha,\psi,\omega)\in[0,\pi/2]\times[-\pi/2,\pi/2]\times[-\pi,\pi]$, then $\re\Phi>0$ on $\mathcal B$.
+\end{corollary}
+
+\begin{proof}
+Combine Proposition~\ref{prop:unitary}, Lemma~\ref{lem:chart} and Lemma~\ref{lem:half}.
+\end{proof}
+
+\begin{remark}\label{rem:relaxation}
+The relaxation by $\Qrel$ alone can fail below $90^\circ$. For example, at $\theta=60^\circ$ the real symmetric unitary matrix $M=\begin{psmallmatrix}-\cos\alpha&-\sin\alpha\\ -\sin\alpha&\cos\alpha\end{psmallmatrix}$ with $\alpha=0.535$ gives $\re\Qrel(M)\approx-0.078$. This is why Section~\ref{sec:middle} uses $\Qrel$ alone only for $90^\circ\le\theta\le135^\circ$, and adds information from the even block below $90^\circ$.
+\end{remark}

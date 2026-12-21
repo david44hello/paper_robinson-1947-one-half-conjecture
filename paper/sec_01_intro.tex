@@ -1,0 +1,77 @@
+\section{Introduction}\label{sec:intro}
+
+Let $\cS$ be the class of functions $f(z)=z+a_2z^2+a_3z^3+\cdots$ that are holomorphic and injective (univalent) in the unit disc $\D=\{|z|<1\}$. In a study of univalent majorants, R.~M.~Robinson \cite[Section~2.7]{Rob47} considered the operator
+\[
+ \Gamma f(z)=\frac{f(z)+zf'(z)}2=\frac12\,\bigl(zf(z)\bigr)' ,
+\]
+which multiplies the coefficient $a_n$ by $\frac{n+1}2$, and asked for the largest $r$ such that $\Gamma f$ is univalent in $|z|<r$ for every $f\in\cS$. (Robinson writes $H=(zG)'$, which is $2\,\Gamma G$; the factor does not affect univalence.) Robinson proved that $\Gamma f$ is univalent in $|z|\le0.38$ (and even maps this disc onto a star-shaped domain), and observed that no radius larger than $\frac12$ can work: for the Koebe function $k(z)=z/(1-z)^2$ the derivative of $\Gamma k(z)=z/(1-z)^3$ vanishes at $z=-\frac12$. Robinson wrote \cite[p.~18]{Rob47}: ``It appears likely that the sharp radius is $1/2$. For it is easily seen that $|z|<1/2$ is the largest circle in which $H'(z)\ne0$ always holds.'' This is Robinson's one-half conjecture.
+
+Livingston \cite{Liv66} proved that the radius is $\frac12$ for close-to-convex functions, and hence for starlike ones. For the whole class $\cS$ an argument through starlikeness cannot reach $\frac12$: Barnard \cite{Bar75} showed that the radius of starlikeness of $\Gamma(\cS)$ is less than $0.445$, and Pearce \cite{Pea83} showed that it is at least $0.435$. Using the Grunsky inequalities, Barnard \cite{Bar78} proved that $\Gamma f$ is univalent in $|z|<0.49$ for every $f\in\cS$; in Barnard's words, ``the minimum lower bound over the class $\cS$ lies between $.49$ and $.5$'' \cite[p.~135]{Bar78}. We know of no later improvement of $0.49$ for the whole class $\cS$. We prove the conjecture (Table~\ref{tab:new}, Figure~\ref{fig:before-after}).
+
+\begin{theorem}\label{thm:main}
+For every $f\in\cS$, the function $\Gamma f$ is injective on the closed disc $|z|\le\frac12$. The radius $\frac12$ is sharp, as Robinson observed \cite[p.~18]{Rob47}.
+\end{theorem}
+
+Theorem~\ref{thm:main} follows from a statement about pairs of points on one circle. For $f\in\cS$ and distinct $z,w\in\D$ let
+\[
+ Q_f(z,w)=1+\frac{zf'(z)-wf'(w)}{f(z)-f(w)},
+\]
+so that $\Gamma f(z)-\Gamma f(w)=\frac12(f(z)-f(w))\,Q_f(z,w)$; Barnard \cite[(1)]{Bar78} uses the same quotient.
+
+\begin{theorem}\label{thm:circle}
+For every $f\in\cS$, every $r\in(0,\frac12]$ and all distinct $z,w$ with $|z|=|w|=r$,
+\[
+ \re Q_f(z,w)>0 .
+\]
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.45\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}@{}}
+\toprule
+Best result before this paper & New result\\
+\midrule
+univalent in $|z|\le0.38$, and the radius $\frac12$ cannot be enlarged (Robinson 1947 \cite{Rob47}); univalent in $|z|<0.49$ (Barnard 1978 \cite{Bar78}) & $\Gamma f$ is univalent in $|z|<\frac12$ for every $f\in\cS$, and even injective on $|z|\le\frac12$ (Theorem~\ref{thm:main})\\\addlinespace
+$Q_f(z,w)\ne0$ for $|z|=|w|<0.49$ \cite{Bar78} & $\re Q_f(z,w)>0$ for all distinct $z,w$ with \mbox{$|z|=|w|\le\frac12$} (Theorem~\ref{thm:circle})\\
+\bottomrule
+\end{tabular}
+\caption{What was known before, and what this paper proves.}\label{tab:new}
+\end{table}
+
+\begin{itemize}[leftmargin=*]
+\item Our proof does not use starlikeness; it cannot use $(\Gamma f)'\ne0$ on the circle $|z|=\frac12$, since $(\Gamma k)'(-\frac12)=0$ (Figure~\ref{fig:koebe}).
+\item The proof of Theorem~\ref{thm:circle} gives explicit lower bounds for small and for large angles: $\re Q_f(z,w)\ge\sin^2(\theta/2)/80$ when the angle $\theta$ between $z$ and $w$ is at most $2\arcsin\frac{17}{40}\approx50.3^\circ$, and $\re Q_f(z,w)>\frac1{2000}$ when $\theta\ge135^\circ$ (Remark~\ref{rem:quantitative} and Figure~\ref{fig:bounds}).
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/figure1.pdf}
+\caption{The colour at height $r$ says what is known for the closed disc of radius $r$. Green: $\Gamma f$ is injective on it for every $f\in\cS$. Grey: not known. Red (hatched): not injective for some $f\in\cS$ (the Koebe function, Proposition~\ref{prop:sharp}). (a) Green for $r<0.49$ \cite{Bar78}, grey for $0.49\le r\le\frac12$. (b) Green for all $r\le\frac12$. The angle scale of (b) concerns only the circle $|z|=|w|=\frac12$: three arguments cover the three marked ranges of the angle $\theta$ between two of its points.}\label{fig:before-after}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\toprule
+Part of the proof & Method & Computation\\
+\midrule
+Reduction to the circle, the formula for $Q_f$ through the Grunsky matrix, reduction to unitary matrices, sharpness (Robinson's observation) & analysis only (Sections~\ref{sec:reduction}, \ref{sec:tools}, \ref{sec:grunskyq}, \ref{sec:proof}) & none\\\addlinespace
+$0<\theta\le\theta_0$ & analysis, two polynomial positivity certificates ($72$ and $410$ coefficients), and two explicit inequalities on each of $256$ cells (Section~\ref{sec:near}) & exact rational arithmetic\\\addlinespace
+$135^\circ\le\theta\le180^\circ$ & analysis, and finite covers by rational cells (Section~\ref{sec:far}) & exact rational arithmetic\\\addlinespace
+$50.3^\circ\le\theta\le135^\circ$ & interval arithmetic on eleven bands of $\theta$, about $3\cdot10^5$ boxes (Section~\ref{sec:middle}) & Arb ball arithmetic\\
+\bottomrule
+\end{tabular}
+\caption{The parts of the proof and the computations they use.}\label{tab:verification}
+\end{table}
+
+\subsection*{The idea of the proof}
+By the argument principle, a function holomorphic near a closed disc and injective on its boundary circle is injective on the closed disc (Lemma~\ref{lem:circle}). So it suffices to show $Q_f(z,w)\ne0$ for distinct $z,w$ on the circle $|z|=\frac12$, and after a rotation of $f$ we may take $z=\frac12e^{i\theta/2}$ and $w=\bar z$ with $0<\theta\le\pi$ (Section~\ref{sec:reduction}). We show $\re Q_f(z,w)>0$, in three ranges of $\theta$.
+
+For $0<\theta\le\theta_0=2\arcsin\frac{17}{40}$ (Section~\ref{sec:near}) we move the midpoint of the pair to the origin by a disc automorphism, compare the resulting function with the rotated and dilated Koebe function $u\mapsto k(cu)/c$, $|c|\le1$, that has the same second coefficient, and bound the difference through the area theorem and de Branges' coefficient theorem. This gives $\re Q_f\ge\sin^2(\theta/2)/80$. The proof uses two polynomial positivity certificates and two explicit inequalities on each of $256$ cells, all checked in exact rational arithmetic.
+
+For the larger angles we use the Grunsky matrix of the odd square root $h(s)=\sqrt{f(s^2)}$. In Section~\ref{sec:grunskyq} we show that $Q_f(z,w)$ is an explicit entire function $\Qrel$ of the $2\times2$ compression $O_2$ of the odd block of this matrix, and the strong Grunsky inequality says $\|O_2\|\le1$. By Takagi's factorization and the minimum principle, $\re\Qrel$ is smallest at a symmetric unitary matrix, which leaves three real parameters. For $135^\circ\le\theta\le180^\circ$ (Section~\ref{sec:far}) explicit estimates of $zf'(z)/f(z)+wf'(w)/f(w)$ and of the rest of $Q_f$ give $\re Q_f>\frac1{2000}$. For $50.3^\circ\le\theta\le135^\circ$ (Section~\ref{sec:middle}) we prove positivity of an explicit function of four real variables by rigorous interval arithmetic: of $\re\Qrel$ itself for $\theta\ge90^\circ$, and, below $90^\circ$, of $\re\Qrel$ plus a correction controlled by the even block of the Grunsky matrix. Wikstr\"om \cite{Wik26} also combines a compression of the Grunsky matrix with interval arithmetic, for the univalent Bloch--Landau constant. Lemma~\ref{lem:connector} shows $\theta_0>50.3^\circ$, so the three ranges cover all angles (Section~\ref{sec:proof}). Table~\ref{tab:verification} lists the parts of the proof and the computations they use.
+
+Barnard's proof \cite{Bar78} splits $Q_f$ into $p(z)+p(w)$, where $p=zf'/f$, and a remainder controlled by the Grunsky inequalities. It bounds the two parts separately, with bounds that depend only on the common modulus $|z|=|w|$. We use this split as the main estimate only for large angles (Section~\ref{sec:far}), and there we bound $p(z)+p(w)$ as one quantity, through the odd square root, not term by term.
+
+
+Section~\ref{sec:tools} collects the classical tools, and Section~\ref{sec:proof} assembles the proof. \iflong Appendices~A--C give the formulas and data behind the computations for the three ranges; Appendix~D treats the Koebe function in the matrix picture and lists open questions.\fi

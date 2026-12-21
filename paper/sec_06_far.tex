@@ -1,0 +1,96 @@
+\section{Large angles: \texorpdfstring{$135^\circ\le\theta\le180^\circ$}{135 to 180 degrees}}\label{sec:far}
+
+\begin{proposition}\label{prop:far}
+For every $f\in\cS$ and every $\theta\in[135^\circ,180^\circ]$, $\re Q_f(z_\theta,\overline{z_\theta})>\frac1{2000}$.
+\end{proposition}
+
+The proof splits $Q_f=(p+q)+R_f$, where $p=p(z)$, $q=p(w)$ and $R_f=Q_f(z,w)-p-q$, and bounds the two parts separately: $\re(p+q)>\frac{277}{400}$ and $|R_f|<\frac{173}{250}$. Since $\frac{277}{400}-\frac{173}{250}=\frac1{2000}$, this proves the proposition. Throughout, $z=z_\theta$, $w=\bar z$ and $s,t$ are as in Section~\ref{sec:grunskyq}, and $c_\theta=\cos(\theta/2)$, so that $0\le c_\theta\le\sin\frac\pi8<\frac{383}{1000}$ (since $\sin\frac\pi8=\frac12\sqrt{2-\sqrt2}=0.38268\ldots$).
+
+\subsection{The sum \texorpdfstring{$p+q$}{p+q}}
+Let $A_o=\artanh\frac12$ and $Z_o=\artanh z$ as in Section~\ref{sec:grunskyq}, with $\varphi=\arg Z_o$, and put
+\[
+ \sigma_\pm=\tfrac12\bigl(A_o\pm|Z_o|\bigr),\qquad L=2A_o=\log3,\qquad d=4\sqrt{\sigma_+\sigma_-}.
+\]
+The vector $e^{-i\varphi/2}a(s)$ has bilinear square $e^{-i\varphi}Z_o=|Z_o|$, which is real, so its real and imaginary parts are orthogonal, with squared norms $\sigma_+$ and $\sigma_-$ (both are nonzero, since $\re a(s)$ and $\im a(s)$ are linearly independent; see Section~\ref{sec:grunskyq}). In the corresponding real orthonormal basis of the plane spanned by $\re a(s)$ and $\im a(s)$,
+\[
+ a(s)=e^{i\varphi/2}\bigl(\sqrt{\sigma_+},\,i\sqrt{\sigma_-}\bigr),\qquad a(t)=\overline{a(s)},
+\]
+and the odd block $O$ compresses to a complex symmetric matrix $O'=(O'_{jk})$ with $\|O'\|\le1$. By Lemma~\ref{lem:split}(iii),
+\[
+ \log p=e^{i\varphi}(L\xi_1+id\,\xi_2),\qquad \log q=e^{-i\varphi}(L\xi_1-id\,\xi_2),\qquad \xi_1=\frac{2(\sigma_+O'_{11}-\sigma_-O'_{22})}L,\quad \xi_2=O'_{12}.
+\]
+The rows of $O'$ have norm at most $1$, so $|O'_{11}|,|O'_{22}|\le\sqrt{1-|O'_{12}|^2}$; since $2(\sigma_++\sigma_-)=L$, this gives $|\xi_1|^2+|\xi_2|^2\le1$. Taking half the sum and half the difference of the two logarithms,
+\[
+ \frac{p+q}2=e^{U_*}\cos V_*,\qquad U_*=L\cos\varphi\,\xi_1-d\sin\varphi\,\xi_2,\qquad V_*=L\sin\varphi\,\xi_1+d\cos\varphi\,\xi_2 .
+\]
+The real orthogonal change of the complex variables $(\xi_1,\xi_2)$ to $\zeta_1=(L\sin\varphi\,\xi_1+d\cos\varphi\,\xi_2)/b_1$ and $\zeta_2=(d\cos\varphi\,\xi_1-L\sin\varphi\,\xi_2)/b_1$, still with $|\zeta_1|^2+|\zeta_2|^2\le1$, gives $V_*=b_1\zeta_1$ and $U_*=b_2\zeta_1+b_3\zeta_2$, where
+\[
+ b_1^2=L^2\sin^2\varphi+d^2\cos^2\varphi,\qquad b_2=\frac{(L^2-d^2)\sin\varphi\cos\varphi}{b_1},\qquad b_3=\frac{Ld}{b_1}
+\]
+are nonnegative, and $b_1\le L=\log3<\pi/2$. Indeed, $d\le2(\sigma_++\sigma_-)=L$ (by the inequality between the arithmetic and geometric means), which gives $b_1\le L$ and $L^2-d^2\ge0$; and $0\le\varphi\le\frac\pi2$ on our range of $\theta$ (the point $z$ lies in the closed first quadrant), so $b_2\ge0$. The function $-\log\cos v$ has a Taylor series with nonnegative coefficients (integrate the series of $\tan v$), so $|\log\cos v|\le-\log\cos|v|$ for $|v|<\pi/2$. Therefore $\ell_+=U_*+\log\cos V_*$, which satisfies $\frac{p+q}2=e^{\ell_+}$, obeys
+\begin{equation}\label{eq:Wbound}
+ |\ell_+|\le b_2r_1+b_3\sqrt{1-r_1^2}-\log\cos(b_1r_1),\qquad r_1=|\zeta_1|\in[0,1].
+\end{equation}
+
+\begin{lemma}\label{lem:Wcert}
+Let $L=\log3$. For $0\le c_\theta\le\frac{383}{1000}$ put $u_o=\frac12\artanh\frac{4c_\theta}5$, $v_o=\frac12\arctan\bigl(\frac43\sqrt{1-c_\theta^2}\bigr)$ and
+\[
+ b_1=\sqrt{L^2-4u_o^2},\qquad b_2=\frac{4u_ov_o}{b_1},\qquad b_3=\frac{L\sqrt{L^2-4u_o^2-4v_o^2}}{b_1}.
+\]
+Then $b_2r_1+b_3\sqrt{1-r_1^2}-\log\cos(b_1r_1)<\varpi=\frac{211}{200}$ for all $c_\theta\in[0,\frac{383}{1000}]$ and $r_1\in[0,1]$.
+\end{lemma}
+
+\begin{proof}
+Here $u_o=\re Z_o$ and $v_o=\im Z_o$ (from $\artanh z=\frac12\log\frac{1+z}{1-z}$), and these $b_1,b_2,b_3$ are the numbers of \eqref{eq:Wbound}, since $d^2=L^2-4|Z_o|^2$ and $|Z_o|\cos\varphi=u_o$, $|Z_o|\sin\varphi=v_o$. The left side increases with $b_1,b_2,b_3$. The interval $0\le c_\theta\le\frac{383}{1000}$ is divided into eleven cells with rational endpoints; on each cell rational upper bounds $b_1^+,b_2^+,b_3^+$ are computed from rational enclosures of $\artanh$, $\arctan$ and square roots. Write $r_1=\cos\gamma$ with $\gamma\in[0,\frac\pi2]$, and put $y_1=\varpi-b_2^+\cos\gamma-b_3^+\sin\gamma$ and $y_2=b_1^+\cos\gamma$. On every cell $b_1^+<\frac65$ and $b_2^++b_3^+<\varpi$, so $y_1>0$ and $0\le y_2<\frac65<\frac\pi2$. The inequality $b_2^+r_1+b_3^+\sqrt{1-r_1^2}-\log\cos(b_1^+r_1)<\varpi$ says that $e^{y_1}\cos y_2>1$, and it follows from \[ \Bigl(\sum_{j=0}^{8}\frac{y_1^j}{j!}\Bigr)\Bigl(1-\frac{y_2^2}2+\frac{y_2^4}{24}-\frac{y_2^6}{720}\Bigr)>1. \] Indeed, $1\le\sum_{j=0}^{8}y_1^j/j!\le e^{y_1}$ because $y_1\ge0$, so the display forces the second factor to be positive; that factor is at most $\cos y_2$ (the alternating Taylor polynomial of degree $6$, for $|y_2|\le\frac65$); hence $e^{y_1}\cos y_2$ is at least the left side of the display. With $t_\gamma=\tan(\gamma/2)\in[0,1]$ we have $\cos\gamma=(1-t_\gamma^2)/(1+t_\gamma^2)$ and $\sin\gamma=2t_\gamma/(1+t_\gamma^2)$; multiplied by $(1+t_\gamma^2)^{14}$, the left side minus $1$ becomes an explicit polynomial in $t_\gamma$ of degree $28$\iflong{} (the polynomial $N_\gamma$ of Appendix~\ref{app:far})\fi, and the display says that it is positive on $[0,1]$. On each cell this polynomial has positive Bernstein coefficients on each of at most eight subintervals. All of this is exact rational arithmetic \cite{Repo}.
+\end{proof}
+
+On the disc $|\ell_+|\le \varpi$ the harmonic function $\re e^{\ell_+}$ takes its minimum on the circle $\ell_+=-\varpi e^{-i\gamma}$, where its value $g(\gamma)=e^{-\varpi\cos\gamma}\cos(\varpi\sin\gamma)$ has derivative $\varpi e^{-\varpi\cos\gamma}\sin(\gamma-\varpi\sin\gamma)$. Since $g$ is even, it suffices to take $0\le\gamma\le\pi$; there the critical points are $\gamma=0$, $\gamma=\pi$ and the root $\gamma_*\in(0,\pi)$ of $\gamma=\varpi\sin\gamma$ (there is only one, since $\gamma-\varpi\sin\gamma$ is strictly convex on $[0,\pi]$ and vanishes at $0$), with $g(\gamma_*)=\cos\gamma_*\,e^{-\varpi\cos\gamma_*}$. Since $\varpi\sin\frac{57}{100}<\frac{57}{100}$ we have $\gamma_*<\frac{57}{100}$, so $\cos\gamma_*>\cos\frac{57}{100}>\frac{21}{25}$. The function $r\mapsto re^{-\varpi r}$ has no interior minimum, so on $[\frac{21}{25},1]$ it is at least the smaller of $\frac{21}{25}e^{-21\varpi/25}$ and $e^{-\varpi}$, and both exceed $\frac{277}{800}$ (compare $e^{21\varpi/25}<\frac{672}{277}$ and $e^{\varpi}<\frac{800}{277}$, using the Taylor polynomial of degree $12$ with its geometric tail). Hence, by Lemma~\ref{lem:Wcert},
+\begin{equation}\label{eq:psum}
+ \re(p+q)=2\re e^{\ell_+}>\tfrac{277}{400}.
+\end{equation}
+
+\subsection{The remainder \texorpdfstring{$R_f$}{R\_f}}
+Let $C(f)$ be the Grunsky matrix of $f$, $\alpha(z)=(z^n/\sqrt n)_{n\ge1}$ as in \eqref{eq:Kf}, and $\beta(z)=(\sqrt n\,z^n)_{n\ge1}$, so that $z\,\partial_z\alpha(z)=\beta(z)$.
+
+\begin{lemma}\label{lem:Rf}
+For $f\in\cS$ and distinct $z,w\in\D$, $Q_f(z,w)-p(z)-p(w)=\beta(z)^\T C(f)\alpha(w)+\beta(w)^\T C(f)\alpha(z)$.
+\end{lemma}
+
+\begin{proof}
+Apply $z\partial_z$ and $w\partial_w$ to \eqref{eq:Kf}, using \eqref{eq:kernel}:
+\begin{align*}
+ \beta(z)^\T C(f)\alpha(w)&=\frac{zf'(z)}{f(z)-f(w)}-\frac z{z-w}-p(z)+1,\\
+ \beta(w)^\T C(f)\alpha(z)&=-\frac{wf'(w)}{f(z)-f(w)}+\frac w{z-w}-p(w)+1 .
+\end{align*}
+The sum is $1+\frac{zf'(z)-wf'(w)}{f(z)-f(w)}-p(z)-p(w)$, since $\frac{-z+w}{z-w}+2=1$.
+\end{proof}
+
+Lemma~\ref{lem:Rf} is Barnard's identity \cite[(5)]{Bar78}, written in terms of the Grunsky matrix: the right side of Lemma~\ref{lem:Rf} is $\sum_{n,m\ge1}(n+m)\gamma_{nm}(f)z^nw^m$.
+
+For our pair, $\alpha(w)=\overline{\alpha(z)}$ and $\beta(w)=\overline{\beta(z)}$. For a real phase $\epsilon$ write $e^{i\epsilon/2}\beta(z)=\beta_r+i\beta_i$ and $e^{i\epsilon/2}\alpha(z)=\alpha_r+i\alpha_i$ with real vectors. The phases cancel in Lemma~\ref{lem:Rf}, which becomes $R_f=2(\beta_r^\T C(f)\alpha_r+\beta_i^\T C(f)\alpha_i)$ for every $\epsilon$. We take $\epsilon=\pi-\theta$, which makes $e^{i\epsilon/2}z=\frac i2$ purely imaginary. By \eqref{eq:cauchy}
+\[
+ |R_f|\le2\bigl(\|\beta_r\|\|\alpha_r\|+\|\beta_i\|\|\alpha_i\|\bigr)=\sqrt{(U_R+A_R)(V_R+B_R)}+\sqrt{(U_R-A_R)(V_R-B_R)},
+\]
+where $U_R=\|\beta(z)\|^2=\frac49$, $V_R=\|\alpha(z)\|^2=\log\frac43$, $A_R=\re\bigl(e^{i\epsilon}\beta(z)^\T\beta(z)\bigr)$ and $B_R=\re\bigl(e^{i\epsilon}\alpha(z)^\T\alpha(z)\bigr)$. With $z^2=-\frac14e^{-i\epsilon}$ and the sums $\beta^\T\beta=z^2/(1-z^2)^2$ and $\alpha^\T\alpha=-\log(1-z^2)$, these are
+\[
+ A_R=\re\frac{-4}{(4+e^{-i\epsilon})^2},\qquad B_R=\re\bigl(-e^{i\epsilon}\log(1+\tfrac14e^{-i\epsilon})\bigr),
+\]
+elementary functions of $c_\theta$ (with $\cos\epsilon=1-2c_\theta^2$ and $\sin\epsilon=2c_\theta\sqrt{1-c_\theta^2}$).
+
+\begin{lemma}\label{lem:Rcert}
+Let $U_R=\frac49$ and $V_R=\log\frac43$. For $0\le c_\theta\le\frac{383}{1000}$ put $e^{-i\epsilon}=1-2c_\theta^2-2ic_\theta\sqrt{1-c_\theta^2}$ and
+\[
+ A_R=\re\frac{-4}{(4+e^{-i\epsilon})^2},\qquad B_R=\re\bigl(-e^{i\epsilon}\log(1+\tfrac14e^{-i\epsilon})\bigr).
+\]
+Then $\sqrt{(U_R+A_R)(V_R+B_R)}+\sqrt{(U_R-A_R)(V_R-B_R)}<\frac{173}{250}$ for all $c_\theta\in[0,\frac{383}{1000}]$.
+\end{lemma}
+
+\begin{proof}
+The interval $0\le c_\theta\le\frac{383}{1000}$ is covered by $234$ cells; on each, rational interval enclosures of $A_R$ and $B_R$ (logarithms through $\log y=2\artanh\frac{y-1}{y+1}$, and the same enclosures of $\artanh$, $\arctan$ and square roots as before) give an upper bound for the left side below $\frac{173}{250}$. The largest of these upper bounds is $\frac{3459999249}{5\cdot10^9}=0.69199984\ldots$, below $\frac{173}{250}=0.692$ \cite{Repo}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:far}]
+By \eqref{eq:psum} and Lemma~\ref{lem:Rcert}, $\re Q_f\ge\re(p+q)-|R_f|>\frac{277}{400}-\frac{173}{250}=\frac1{2000}$.
+\end{proof}
+
+At $c_\theta=0$ ($\theta=180^\circ$) the left side in Lemma~\ref{lem:Rcert} is about $0.6912$, close to the bound $\frac{173}{250}=0.692$.\iflong{} Appendix~\ref{app:far} gives the cells of Lemma~\ref{lem:Wcert}, the real form of the functions of Lemma~\ref{lem:Rcert} and the enclosures used; the $234$ cells of Lemma~\ref{lem:Rcert} are in \cite{Repo}.\fi

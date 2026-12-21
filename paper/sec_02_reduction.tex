@@ -1,0 +1,73 @@
+\section{Reduction to pairs of points on the circle \texorpdfstring{$|z|=\tfrac12$}{|z|=1/2}}\label{sec:reduction}
+
+Throughout, $\D_r=\{z:|z|<r\}$ and $\overline{\D}_r=\{z:|z|\le r\}$, and $\D=\D_1$. For $f\in\cS$ and distinct points $z,w\in\D$ we have $f(z)\ne f(w)$, and we put
+\begin{equation}\label{eq:Q}
+ Q_f(z,w)=1+\frac{zf'(z)-wf'(w)}{f(z)-f(w)} .
+\end{equation}
+The quotient $Q_f$ is symmetric in $z$ and $w$.
+
+\begin{lemma}\label{lem:identity}
+For $f\in\cS$ and distinct $z,w\in\D$,
+\[
+ \Gamma f(z)-\Gamma f(w)=\tfrac12\bigl(f(z)-f(w)\bigr)\,Q_f(z,w).
+\]
+In particular $\Gamma f(z)=\Gamma f(w)$ if and only if $Q_f(z,w)=0$.
+\end{lemma}
+
+\begin{proof}
+By definition $2\bigl(\Gamma f(z)-\Gamma f(w)\bigr)=\bigl(f(z)-f(w)\bigr)+\bigl(zf'(z)-wf'(w)\bigr)$. Divide by $f(z)-f(w)$, which is not $0$ because $f$ is injective.
+\end{proof}
+
+The next lemma replaces the whole closed disc $\overline{\D}_{1/2}$ by its boundary circle. It is the classical fact, sometimes called Darboux's theorem and proved by the argument principle, that a function holomorphic near a closed disc and injective on its boundary circle is injective on the closed disc; for completeness we give the proof.
+
+\begin{lemma}\label{lem:circle}
+Let $\rho>0$, and let $G$ be holomorphic on a neighbourhood of $\overline{\D}_\rho$. If $G$ is injective on the circle $|z|=\rho$, then $G$ is injective on $\overline{\D}_\rho$.
+\end{lemma}
+
+\begin{proof}
+The restriction of $G$ to the circle is continuous and injective, so its image $J$ is a Jordan curve. By the Jordan curve theorem \cite[Corollaries~1.4 and~1.6]{HS18}, $\C\setminus J$ has exactly two components, a bounded one $\Omega$ and an unbounded one $\Omega'$, and $J$ is the boundary of each. For $c\notin J$ let $N(c)$ be the number of zeros of $G-c$ in $\D_\rho$, counted with multiplicity. Since $G-c$ has no zero on the circle, the argument principle \cite[Chapter~4, Section~5.2]{Ahl79} gives $N(c)=\operatorname{ind}_J(c)$, the winding number of $J$ about $c$. The winding number is $0$ on $\Omega'$ and constant on $\Omega$ \cite[Chapter~4, Section~2.1]{Ahl79}, and its value on $\Omega$ is $1$ or $-1$ \cite[Theorem~3.2]{HS18}.
+
+First, $G(\D_\rho)\subset\Omega$. Suppose instead that $G(z_1)\in J\cup\Omega'$ for some $z_1\in\D_\rho$. The function $G$ is not constant, so by the open mapping theorem $G(\D_\rho)$ is an open set containing $G(z_1)$. Every neighbourhood of a point of $J\cup\Omega'$ meets $\Omega'$, because $J$ is the boundary of $\Omega'$. Hence some $c'\in\Omega'$ has a preimage in $\D_\rho$, so $N(c')\ge1$, while $\operatorname{ind}_J(c')=0$, a contradiction.
+
+Consequently every $c\in G(\D_\rho)$ lies in $\Omega$ and has $N(c)\ge1$, so the winding number is $1$ on $\Omega$ and $N(c)=1$ for every $c\in\Omega$: each value in $\Omega$ is taken exactly once in $\D_\rho$, and with multiplicity one. Thus $G$ is injective on $\D_\rho$. It is injective on the circle by hypothesis, and $G(\D_\rho)\subset\Omega$ is disjoint from $J=G(\{|z|=\rho\})$. Hence $G$ is injective on $\overline{\D}_\rho$.
+\end{proof}
+
+Barnard reduces the problem to pairs with $|z|=|w|$ by the minimum principle \cite[p.~136]{Bar78}; Lemma~\ref{lem:circle} goes one step further and reduces it to pairs on the single circle $|z|=\tfrac12$. Two symmetries then fix the position of such a pair.
+
+\begin{lemma}\label{lem:normalize}
+Let $f\in\cS$ and let $\phi$ be real. The rotation $f_\phi(z)=e^{-i\phi}f(e^{i\phi}z)$ belongs to $\cS$, and $Q_{f_\phi}(z,w)=Q_f(e^{i\phi}z,e^{i\phi}w)$. For $0<r\le\frac12$ the dilation $F(u)=f(2ru)/(2r)$ belongs to $\cS$, and $Q_F(z,w)=Q_f(2rz,2rw)$.
+\end{lemma}
+
+\begin{proof}
+Both $f_\phi$ and $F$ are holomorphic and injective on $\D$ (for $F$ because $|2ru|<1$ when $|u|<1$), vanish at $0$ and have derivative $1$ there. For the rotation, $zf_\phi'(z)=e^{-i\phi}\,(e^{i\phi}z)\,f'(e^{i\phi}z)$, and the factor $e^{-i\phi}$ cancels between the numerator and the denominator of \eqref{eq:Q}. For the dilation, $zF'(z)=(2rz)f'(2rz)/(2r)$, and the factor $1/(2r)$ cancels in the same way.
+\end{proof}
+
+Two distinct points on the circle $|z|=\frac12$ have an angular distance $\theta\in(0,\pi]$; after naming them suitably they are $z=\frac12e^{i(\phi+\theta/2)}$ and $w=\frac12e^{i(\phi-\theta/2)}$ for some real $\phi$. By Lemma~\ref{lem:normalize}, $Q_f(z,w)=Q_{f_\phi}(z_\theta,\overline{z_\theta})$ with
+\begin{equation}\label{eq:ztheta}
+ z_\theta=\tfrac12e^{i\theta/2},\qquad 0<\theta\le\pi .
+\end{equation}
+So the values of $Q_f$ on pairs of distinct points of the circle, over all $f\in\cS$, are exactly the values $Q_f(z_\theta,\overline{z_\theta})$, over all $f\in\cS$ and $0<\theta\le\pi$. We measure $\theta$ in degrees when we name intervals of angles, so that $0<\theta\le180^\circ$. Figure~\ref{fig:pairs} shows this pair.\input{figures/fig_pairs}
+
+\begin{proposition}\label{prop:reduction}
+Suppose that $\re Q_f(z_\theta,\overline{z_\theta})>0$ for every $f\in\cS$ and every $\theta\in(0,\pi]$. Then Theorems~\ref{thm:main} and~\ref{thm:circle} hold.
+\end{proposition}
+
+\begin{proof}
+By the discussion above, $\re Q_f(z,w)>0$ for every $f\in\cS$ and all distinct $z,w$ with $|z|=|w|=\frac12$. For $0<r<\frac12$ and distinct $z,w$ with $|z|=|w|=r$, Lemma~\ref{lem:normalize} gives $Q_f(z,w)=Q_F\bigl(z/(2r),w/(2r)\bigr)$ with $F\in\cS$ and $|z/(2r)|=|w/(2r)|=\frac12$; so $\re Q_f(z,w)>0$ there too. This is Theorem~\ref{thm:circle}. In particular $Q_f(z,w)\ne0$ for distinct $z,w$ on the circle $|z|=\frac12$, so $\Gamma f$ is injective on that circle by Lemma~\ref{lem:identity}. The function $\Gamma f$ is holomorphic on $\D$, a neighbourhood of $\overline{\D}_{1/2}$, so Lemma~\ref{lem:circle} shows that $\Gamma f$ is injective on $\overline{\D}_{1/2}$. This is Theorem~\ref{thm:main}.
+\end{proof}
+
+The constant $\frac12$ cannot be enlarged; this is Robinson's observation \cite[p.~18]{Rob47}, and we record it with its short proof.
+
+\begin{proposition}\label{prop:sharp}
+For the Koebe function $k(z)=z/(1-z)^2$,
+\[
+ \Gamma k(z)=\frac{z}{(1-z)^3},\qquad (\Gamma k)'(z)=\frac{1+2z}{(1-z)^4}.
+\]
+Hence $(\Gamma k)'(-\frac12)=0$, and $\Gamma k$ is not injective on $\D_r$ for any $r>\frac12$.
+\end{proposition}
+
+\begin{proof}
+Since $zk(z)=z^2/(1-z)^2$, we get $(zk(z))'=2z/(1-z)^3$, which is $2\,\Gamma k(z)$; differentiating once more gives $(\Gamma k)'$. A nonconstant holomorphic function $g$ with $g'(z_0)=0$ at an interior point $z_0$ takes every value near $g(z_0)$ at least twice near $z_0$ \cite[Chapter~4, Section~3.3]{Ahl79}, so $\Gamma k$ is not injective on any disc containing $z_0=-\frac12$. For $r>\frac12$ the disc $\D_r$ contains $-\frac12$.
+\end{proof}
+
+Near the diagonal $z=w$ no positive lower bound uniform in $\theta$ exists: as $z$ and $w$ tend to $-\frac12$ along the circle, $Q_k(z,w)$ tends to $0$. In the normalized position \eqref{eq:ztheta} this happens for the rotation $k_\pi(z)=-k(-z)$ as $\theta\to0$, and Section~\ref{sec:near} gives the lower bound $\re Q_f(z_\theta,\overline{z_\theta})\ge\sin^2(\theta/2)/80$ for small $\theta$, which tends to $0$ at the same rate, like $\sin^2(\theta/2)$ (see \eqref{eq:Qk}). Figure~\ref{fig:koebe} shows the image of the circle $|z|=r$ under $\Gamma k$ for $r=0.3$, $r=\frac12$ and $r=0.6$.\input{figures/fig_koebe}

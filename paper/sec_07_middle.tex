@@ -1,0 +1,165 @@
+\section{Middle angles: \texorpdfstring{$50.3^\circ\le\theta\le135^\circ$}{50.3 to 135 degrees}}\label{sec:middle}
+
+In this section $\theta\in(0,\pi]$, $z=z_\theta$, $w=\bar z$, $s$, $t$, $p$, $q$ and $O_2$ are as in Section~\ref{sec:grunskyq}. We prove:
+
+\begin{proposition}\label{prop:middle}
+For every $f\in\cS$ and every $\theta\in[50.3^\circ,135^\circ]$, $\re Q_f(z_\theta,\overline{z_\theta})>0$.
+\end{proposition}
+
+For $90^\circ\le\theta\le135^\circ$ the relaxation of Section~\ref{sec:grunskyq} suffices. For smaller angles it can fail (Remark~\ref{rem:relaxation} gives an example at $\theta=60^\circ$), and below $90^\circ$ we add a correction term built from the even block $E$ of the Grunsky matrix of $h$. Both cases end in the positivity of an explicit elementary function of four real variables on a compact box, which is verified with rigorous interval arithmetic.
+
+\subsection{Two quantities controlled by the even block}
+Let $b_e(s)=(\sqrt n\,s^n)_{n\ \mathrm{even}}$; it is $s\,\frac{d}{ds}a_e(s)$. For a complex symmetric $2\times2$ matrix $M$ let $\chi$, $m_{uv}$, $\ell_1$, $\ell_2$ be as in Section~\ref{sec:grunskyq}, and define
+\begin{gather*}
+ \Delta(M)=\frac{i\theta}2-\Log(1+\chi)+\Log(1-\chi),\qquad U(M)=\Delta(M)+4i\,m_{uv},\\
+ R(M)=\Qrel(M)-e^{\ell_1}-e^{\ell_2},
+\end{gather*}
+where $\Log$ is the principal logarithm.
+
+\begin{lemma}\label{lem:branches}
+The functions $\Delta$, $U$ and $R$ are holomorphic on the neighbourhood $\{\|M\|<\pi/\log 9\}$ of $\mathcal B$, and $iU(\overline M)=\overline{iU(M)}$, $R(\overline M)=\overline{R(M)}$.
+\end{lemma}
+
+\begin{proof}
+Only $\Delta$ needs an argument. With $\tilde u,\tilde v$ as in Section~\ref{sec:grunskyq}, $m_+=(\tilde u+i\tilde v)^\T M(\tilde u-i\tilde v)$ and $\|\tilde u\pm i\tilde v\|^2=\|a(s)\|^2=\artanh\frac12=\frac12\log3$, so $|m_+|\le\frac12\|M\|\log3$. For $\|M\|<\pi/\log9$ this gives $|2\im m_+|<\pi/2$, hence $\re e^{2m_+}>0$ and $\im\chi=\tan(\theta/4)\re e^{2m_+}>0$. So $1+\chi$ lies in the open upper half-plane and $1-\chi$ in the open lower half-plane, away from the cut of $\Log$. The symmetries follow from $\chi(\overline M)=-\overline{\chi(M)}$, from the fact that $m_{uu}$, $m_{vv}$ and $m_{uv}$ are conjugated when $M$ is, from $e^{\ell_1(\overline M)}=\overline{e^{\ell_2(M)}}$, and from Lemma~\ref{lem:half}.
+\end{proof}
+
+\begin{lemma}\label{lem:even}
+Let $f\in\cS$ and $\theta\in(0,\pi]$, and let $E$ be the even block of the Grunsky matrix of $h$. Then
+\begin{align}
+ U(O_2)&=\bigl(a_e(s)-a_e(t)\bigr)^\T E\,\bigl(a_e(s)+a_e(t)\bigr),\label{eq:Ueven}\\
+ R(O_2)&=b_e(s)^\T E\,a_e(t)+b_e(t)^\T E\,a_e(s).\label{eq:Reven}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:split}(ii) with $t=s$, $2a_e(s)^\T Ea_e(s)=K_f(z,z)=\log f'(z)-2\log(f(z)/z)$, with the branches that vanish at $0$. Since $E$ is symmetric, the right side of \eqref{eq:Ueven} is $a_e(s)^\T Ea_e(s)-a_e(t)^\T Ea_e(t)$, and using $\log p=\log f'-\log(f/z)$ it equals
+\[
+ \tfrac12\bigl(\log p(z)-\log p(w)\bigr)+\Delta_f,\qquad \Delta_f=\log\frac{h(t)}t-\log\frac{h(s)}s .
+\]
+Here $\frac12(\log p-\log q)=\frac12(\ell_1-\ell_2)=4i\,m_{uv}$. It remains to show $\Delta_f=\Delta(O_2)$. Both have the same exponential, $e^{\Delta_f}=\frac st\cdot\frac{h(t)}{h(s)}=e^{i\theta/2}\frac{1-\chi}{1+\chi}=e^{\Delta(O_2)}$. By the proof of Lemma~\ref{lem:branches}, $\arg(1+\chi)\in(0,\pi)$ and $\arg(1-\chi)\in(-\pi,0)$, so the imaginary part of $\Log(1+\chi)-\Log(1-\chi)$ lies in $(0,2\pi)$ and is an argument of $\varrho=(1+\chi)/(1-\chi)$. Since $\im\varrho=2\im\chi/|1-\chi|^2>0$, this argument lies in $(0,\pi)$. Hence $\im\Delta(O_2)\in(\theta/2-\pi,\theta/2)\subset(-\pi,\pi)$. On the other hand, $|\log p(\zeta)|=2|a(\sigma)^\T Oa(\sigma)|\le2\artanh|\zeta|$ for $\zeta=\sigma^2\in\D$ by Lemma~\ref{lem:split}(iii) and \eqref{eq:cauchy}, so $|p(\zeta)-1|\le e^{2\artanh|\zeta|}-1=2|\zeta|/(1-|\zeta|)$. Integrating $\zeta\frac{d}{d\zeta}\log(f(\zeta)/\zeta)=p(\zeta)-1$ along the radius gives $|\log(f(\zeta)/\zeta)|\le-2\log(1-|\zeta|)$, which is $2\log2$ at $|\zeta|=\frac12$. Since $\log(h(s)/s)=\frac12\log(f(z)/z)$, we get $|\Delta_f|\le2\log2<\pi$. Two numbers with the same exponential and imaginary parts in $(-\pi,\pi)$ are equal.
+
+For \eqref{eq:Reven}: the coordinates of index $2n$ of $a_e(s)$ and $b_e(s)$ are $\alpha(z)_n/\sqrt2$ and $\sqrt2\,\beta(z)_n$, and $E=C(f)$ by \eqref{eq:Kf}, so $b_e(s)^\T Ea_e(t)=\beta(z)^\T C(f)\alpha(w)$, and likewise with $s,t$ exchanged. By Lemma~\ref{lem:Rf} the right side of \eqref{eq:Reven} is $Q_f(z,w)-p-q$, which equals $R(O_2)$ by Proposition~\ref{prop:qrel}.
+\end{proof}
+
+\subsection{A bound from the Grunsky inequality}
+Write $a_e(s)=u_e+iv_e$ and $b_e(s)=\beta_0+i\beta_1$ with real vectors $u_e,v_e,\beta_0,\beta_1$; since all coefficients are real multiples of $s^n$, $a_e(t)=u_e-iv_e$ and $b_e(t)=\beta_0-i\beta_1$. Expanding \eqref{eq:Ueven} and \eqref{eq:Reven} gives, for $f\in\cS$,
+\begin{equation}\label{eq:UR}
+ iU(O_2)=-4\,u_e^\T Ev_e,\qquad R(O_2)=2\bigl(\beta_0^\T Eu_e+\beta_1^\T Ev_e\bigr).
+\end{equation}
+Let $\mathcal W$ be the operator with columns $u_e,v_e,\beta_0,\beta_1$, and let $G(\theta)=\mathcal W^\T\mathcal W$ be their real $4\times4$ Gram matrix. With
+\[
+ S(a,c)=\frac12\begin{pmatrix}a+\re c&\im c\\ \im c&a-\re c\end{pmatrix},
+\]
+summing the geometric series as in \eqref{eq:gram} gives
+\[
+ G(\theta)=\begin{pmatrix}S(A_e,Z_e)&S(L_e,L_z)\\ S(L_e,L_z)&S(M_e,M_z)\end{pmatrix},\qquad
+ \begin{aligned}
+ A_e&=-\tfrac12\log\tfrac34, & Z_e&=-\tfrac12\log(1-z^2),\\
+ L_e&=\tfrac13, & L_z&=z^2/(1-z^2),\\
+ M_e&=\tfrac89, & M_z&=2z^2/(1-z^2)^2 .
+ \end{aligned}
+\]
+For instance $\|b_e(s)\|^2=\sum_{m\ge1}2m\,4^{-m}=\frac89$ and $b_e(s)^\T b_e(s)=\sum_{m\ge1}2m\,z^{2m}=2z^2/(1-z^2)^2$.
+
+\begin{lemma}\label{lem:cap}
+Let $\lambda,\mu$ be real, let $J=\lambda J_1+\mu J_2$ with
+\[
+ J_1=\begin{pmatrix}0&-2&0&0\\-2&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix},\qquad
+ J_2=\begin{pmatrix}0&0&-1&0\\0&0&0&-1\\-1&0&0&0\\0&-1&0&0\end{pmatrix},
+\]
+let $P$ be a real symmetric positive definite $4\times4$ matrix, and put $K=\frac12(P+JP^{-1}J)$ and $C_P(\theta)=\tr\bigl(G(\theta)K\bigr)$. Then for every $f\in\cS$ and $\theta\in(0,\pi]$,
+\[
+ \bigl|\lambda\,iU(O_2)-\mu R(O_2)\bigr|\le C_P(\theta).
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:UR}, $\lambda iU(O_2)-\mu R(O_2)=\sum_{j,k}J_{jk}\,\mathcal W_k^\T E\mathcal W_j=\tr(E\,\mathcal WJ\mathcal W^\T)$, where $\mathcal W_1,\dots,\mathcal W_4$ are the columns of $\mathcal W$. Put $\Xi_1=\mathcal WP^{1/2}$ and $\Xi_2=\mathcal WJP^{-1/2}$, so that $\Xi_1\Xi_2^\T=\mathcal WJ\mathcal W^\T$; their columns $x_j,y_j$ are real vectors in $\ell^2$. By \eqref{eq:cauchy} applied to $E$,
+\[
+ |\tr(E\,\Xi_1\Xi_2^\T)|=\Bigl|\sum_jy_j^\T Ex_j\Bigr|\le\sum_j\|x_j\|\,\|y_j\|\le\frac12\sum_j\bigl(\|x_j\|^2+\|y_j\|^2\bigr)=\frac12\tr\bigl(\Xi_1^\T\Xi_1+\Xi_2^\T\Xi_2\bigr),
+\]
+and $\Xi_1^\T\Xi_1+\Xi_2^\T\Xi_2=P^{1/2}GP^{1/2}+P^{-1/2}JGJP^{-1/2}$ has trace $\tr\bigl(G(P+JP^{-1}J)\bigr)=2C_P(\theta)$.
+\end{proof}
+
+Lemma~\ref{lem:cap} holds for all real $\lambda$, $\mu$ and all positive definite $P$; Lemma~\ref{lem:verified}(i) uses the following choice: $\lambda=\frac45$, $\mu=\frac12$ and
+\[
+ P=\frac1{10000}\begin{pmatrix}16946&3451&-992&2537\\3451&30184&856&-108\\-992&856&2733&-344\\2537&-108&-344&879\end{pmatrix}.
+\]
+Its leading principal minors are
+\[
+ \frac{8473}{5000},\qquad \frac{499588663}{10^8},\qquad \frac{1317395036843}{10^{12}}\qquad\text{and}\qquad \frac{125044355055249}{2\cdot10^{15}},
+\]
+all positive, so $P$ is positive definite. The matrix $K$ is then an explicit rational matrix, and $C_P(\theta)$ is the following linear combination with rational coefficients of the nine numbers $A_e$, $\re Z_e$, $\im Z_e$, $L_e$, $\re L_z$, $\im L_z$, $M_e$, $\re M_z$, $\im M_z$: \[ \begin{aligned} C_P(\theta)={}&\tfrac{130963453301025393}{55575268913444000}A_e-\tfrac{183920349380321459}{277876344567220000}\re Z_e+\tfrac{95947301639073811}{277876344567220000}\im Z_e\\ &-\tfrac{917139083085913}{8336290337016600}L_e-\tfrac{6145773526217781}{69469086141805000}\re L_z+\tfrac{282896396731486619}{833629033701660000}\im L_z\\ &+\tfrac{225798938136139847}{1250443550552490000}M_e+\tfrac{3679103289741521}{39696620652460000}\re M_z-\tfrac{10747725795500707}{312610887638122500}\im M_z. \end{aligned} \]
+
+\subsection{The corrected function}
+For $\theta\in(0,\pi]$ and a complex symmetric $2\times2$ matrix $M$ define
+\[
+ F(M)=\Qrel(M)+\tfrac45\,iU(M)-\tfrac12R(M)-C_P(\theta).
+\]
+
+\begin{proposition}\label{prop:support}
+For every $\theta\in(0,\pi]$:
+\begin{enumerate}
+\item $F$ is holomorphic on a neighbourhood of $\mathcal B$, and $F(\overline M)=\overline{F(M)}$;
+\item for every $f\in\cS$, $\re F(O_2)\le\re Q_f(z_\theta,\overline{z_\theta})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (i) is Lemma~\ref{lem:branches} together with Lemma~\ref{lem:half} for $\Qrel$; $C_P(\theta)$ is a real constant. For (ii), $F(O_2)=Q_f(z_\theta,\overline{z_\theta})+\bigl(\tfrac45iU(O_2)-\tfrac12R(O_2)\bigr)-C_P(\theta)$ by Proposition~\ref{prop:qrel}, and the real part of the middle term is at most $C_P(\theta)$ by Lemma~\ref{lem:cap}.
+\end{proof}
+
+So $\re F>0$ on $\mathcal B$ implies $\re Q_f(z_\theta,\overline{z_\theta})>0$ for every $f\in\cS$, and by Corollary~\ref{cor:chart} it is enough to check it on the three-dimensional half chart. Lemma~\ref{lem:cap} uses the Grunsky inequality for the even block, which the relaxation of Section~\ref{sec:grunskyq} ignores.
+
+\subsection{The verified inequalities}
+For $\theta\in[50.3^\circ,135^\circ]$ and $(\alpha,\psi,\omega)\in\mathcal X=[0,\frac\pi2]\times[-\frac\pi2,\frac\pi2]\times[-\pi,\pi]$, let
+\[
+ \Phi_F(\theta,\alpha,\psi,\omega)=\re F\bigl(M(\alpha,\psi,\omega)\bigr),\qquad \Phi_{\mathrm{rel}}(\theta,\alpha,\psi,\omega)=\re\Qrel\bigl(M(\alpha,\psi,\omega)\bigr),
+\]
+where $F$ and $\Qrel$ are taken at the angle $\theta$. Both are explicit elementary functions of four real variables: they involve $\exp$, $\cos$, $\sin$, $\tan$, $\artanh$, $\log$, $\arctan$ and the principal logarithm, and the entries of the rational matrix $K$.
+
+\begin{lemma}\label{lem:verified}
+\begin{enumerate}
+\item $\Phi_F>0$ on $[50.3^\circ,90^\circ]\times\mathcal X$.
+\item $\Phi_{\mathrm{rel}}>0$ on $[90^\circ,135^\circ]\times\mathcal X$.
+\end{enumerate}
+\end{lemma}
+
+The proof of Lemma~\ref{lem:verified} is the exhaustive verification described next. Each part is split into closed bands of $\theta$ (Table~\ref{tab:trees}), and each band $I$ gives a box $I\times\mathcal X$ in $\R^4$, enlarged outward to machine-representable endpoints. A box is accepted if a rigorous lower bound for the function on it is strictly positive; otherwise it is bisected. Three lower bounds are used, and any one of them suffices: the interval extension of the function on the box, the second-order Taylor form and a variant of it. The Taylor form says that, for every point $\mathbf x$ of the box,
+\[
+ \Phi(\mathbf x)\ge\Phi(\mathbf x_0)-\sum_i|\partial_i\Phi(\mathbf x_0)|\,r_i-\frac12\sum_{i,j}\sup_{\mathrm{box}}|\partial_i\partial_j\Phi|\,r_ir_j ,
+\]
+where $\mathbf x_0$ is the centre of the box, $r_i$ its half-widths, and the suprema are enclosures over the whole box; in the verification $\Phi(\mathbf x_0)$ is replaced by a rigorous lower bound and $|\partial_i\Phi(\mathbf x_0)|$ by a rigorous upper bound, both computed at $\mathbf x_0$. (The variant keeps the sign of the diagonal second derivatives: $+\frac12\sum_i\min(0,\inf_{\mathrm{box}}\partial_i^2\Phi)\,r_i^2-\sum_{j<i}\sup_{\mathrm{box}}|\partial_i\partial_j\Phi|\,r_ir_j$ in place of the last sum; like the second-order form above, it follows from the integral form of Taylor's theorem.)
+
+The verification uses the ball arithmetic library Arb \cite{Joh17} at 128 bits of precision. For each band the subdivision of the box into leaves is stored as data in \cite{Repo}; the verification checks that the leaves partition the box exactly and that the box contains $I\times\mathcal X$, and computes a lower bound on every leaf, bisecting further where needed. A band is accepted only when every leaf and every needed sub-leaf has a strictly positive lower bound.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+band of $\theta$ & function & boxes checked\\
+\midrule
+$[50.3^\circ,55^\circ]$ & $\Phi_F$ & 36{,}762\\
+$[55^\circ,60^\circ]$ & $\Phi_F$ & 42{,}121\\
+$[60^\circ,70^\circ]$ & $\Phi_F$ & 43{,}457\\
+$[70^\circ,80^\circ]$ & $\Phi_F$ & 63{,}128\\
+$[80^\circ,90^\circ]$ & $\Phi_F$ & 63{,}302\\
+$[90^\circ,95^\circ]$ & $\Phi_{\mathrm{rel}}$ & 8{,}986\\
+$[95^\circ,100^\circ]$ & $\Phi_{\mathrm{rel}}$ & 8{,}128\\
+$[100^\circ,105^\circ]$ & $\Phi_{\mathrm{rel}}$ & 7{,}562\\
+$[105^\circ,115^\circ]$ & $\Phi_{\mathrm{rel}}$ & 13{,}517\\
+$[115^\circ,125^\circ]$ & $\Phi_{\mathrm{rel}}$ & 12{,}519\\
+$[125^\circ,135^\circ]$ & $\Phi_{\mathrm{rel}}$ & 12{,}024\\
+\midrule
+total & & 311{,}506\\
+\bottomrule
+\end{tabular}
+\caption{The eleven bands of Lemma~\ref{lem:verified} and the number of boxes checked in each.}\label{tab:trees}
+\end{table}
+
+\iflong{} Appendix~\ref{app:trees} writes $\Phi_F$ and $\Phi_{\mathrm{rel}}$ explicitly in $\theta,\alpha,\psi,\omega$ and describes the check.\fi
+
+\begin{proof}[Proof of Proposition~\ref{prop:middle}]
+Let $f\in\cS$. For $\theta\in[90^\circ,135^\circ]$, Lemma~\ref{lem:verified}(ii) and Corollary~\ref{cor:chart}, applied to the entire function $\Phi=\Qrel$, give $\re\Qrel>0$ on $\mathcal B$, so $\re Q_f(z_\theta,\overline{z_\theta})=\re\Qrel(O_2)>0$ by Proposition~\ref{prop:qrel}. For $\theta\in[50.3^\circ,90^\circ]$, Lemma~\ref{lem:verified}(i) and Corollary~\ref{cor:chart}, applied to $\Phi=F$ (by Proposition~\ref{prop:support}(i)), give $\re F>0$ on $\mathcal B$, so $\re Q_f(z_\theta,\overline{z_\theta})\ge\re F(O_2)>0$ by Proposition~\ref{prop:support}(ii).
+\end{proof}

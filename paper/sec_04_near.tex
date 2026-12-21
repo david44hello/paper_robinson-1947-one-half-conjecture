@@ -1,0 +1,331 @@
+\section{Small angles: \texorpdfstring{$0<\theta\le\theta_0$}{0 < theta <= theta0}}\label{sec:near}
+
+Let $\theta_0=2\arcsin\frac{17}{40}$, about $50.30^\circ$. This section proves the following bound.
+
+\begin{proposition}\label{prop:near}
+For every $f\in\cS$ and every $\theta\in(0,\theta_0]$,
+\[
+ \re Q_f(z_\theta,\overline{z_\theta})\ge\frac{\sin^2(\theta/2)}{80}.
+\]
+\end{proposition}
+
+As at the end of Section~\ref{sec:reduction}, the quotient of the Koebe function is of the exact order $\sin^2(\theta/2)$ here, by \eqref{eq:Qk} below. So the bound of Proposition~\ref{prop:near} cannot hold with a fixed positive constant in place of $\sin^2(\theta/2)/80$, and every estimate must keep track of this order.
+
+The proof compares $f$ with explicit functions in $\cS$, one for each complex number $c$ with $|c|\le1$. We move the midpoint of the pair to the origin by a disc automorphism. The resulting Koebe transform of $f$ has a second coefficient $2c$ with $|c|\le1$, and we compare it with the function $u/(1-cu)^2$, which has the same second coefficient; for $c=1$ this is the Koebe function. Three facts then give the proposition. First, the quotient of the comparison function exceeds that of the Koebe function by a definite multiple of $1-\re c$ (Lemma~\ref{lem:model}). Second, the area theorem bounds all the remaining coefficients of the Koebe transform in terms of $1-|c|^2\le2(1-\re c)$, so the difference between $f$ and its comparison function can be estimated to first and second order in these coefficients (Lemmas~\ref{lem:firstvar} and~\ref{lem:second}). Third, two explicit inequalities, checked on each of $256$ cells in exact rational arithmetic, show that the gain of the first fact outweighs the losses in the second (Lemma~\ref{lem:cells}).
+
+\subsection{The pair seen from its midpoint}\label{sec4:midpoint}
+Let $0<\theta\le\theta_0$ and put
+\[
+ \tau=\tfrac12\cos\tfrac\theta2,\qquad y=\tfrac12\sin\tfrac\theta2,\qquad\text{so that}\quad z_\theta=\tau+iy,\quad \tau^2+y^2=\tfrac14 .
+\]
+By Lemma~\ref{lem:normalize} with $\phi=\pi$, the function $g(z)=-f(-z)$ belongs to $\cS$, and
+\[
+ Q_f(z_\theta,\overline{z_\theta})=Q_g(-\tau-iy,-\tau+iy).
+\]
+As $f\mapsto g$ is a bijection of $\cS$ and $Q$ is symmetric, Proposition~\ref{prop:near} is equivalent to
+\begin{equation}\label{sec4:goal}
+ \re Q_f(-\tau+iy,-\tau-iy)\ge\frac{y^2}{20}\qquad(f\in\cS,\ 0<y\le y_0),\qquad y_0=\tfrac{17}{80},
+\end{equation}
+because $\sin^2(\theta/2)/80=y^2/20$ and $\theta\le\theta_0$ means $y\le y_0$. From $\tau^2=\frac14-y^2\ge\frac{1311}{6400}>\bigl(\frac{9}{20}\bigr)^2$ we have $\frac{9}{20}<\tau<\frac12$, and we put
+\[
+ \Psi=1-\tau^2\in\bigl[\tfrac34,1\bigr],\qquad \tau_1=\frac\tau \Psi\le\frac23 .
+\]
+
+Fix $f\in\cS$. By \eqref{eq:koebetransform} with $a=-\tau$, the Koebe transform
+\[
+ f_{-\tau}(u)=\frac{f\bigl(\frac{u-\tau}{1-\tau u}\bigr)-f(-\tau)}{\Psi\,f'(-\tau)}=u+Au^2+\cdots
+\]
+belongs to $\cS$, and Bieberbach's inequality, the case $n=2$ of \eqref{eq:debranges}, gives $|A|\le2$ \cite[Chapter~2]{Dur83}. We write $c=A/2$, so $|c|\le1$, and
+\[
+ \varkappa=2(1-\re c)\in[0,4],\qquad \eta=1-|c|^2\in[0,1].
+\]
+The quantity $\varkappa $ measures how far $f_{-\tau}$ is from the Koebe function in its second coefficient. The quantity $\eta$ controls all the other coefficients, as follows. Since $f_{-\tau}(u)/u$ has no zero in $\D$, the function
+\[
+ G_\tau(\zeta)=\Bigl(f_{-\tau}\bigl(\zeta^{-2}\bigr)\Bigr)^{-1/2}=\zeta-c\,\zeta^{-1}+\sum_{j\ge2}b_{2j-1}\,\zeta^{1-2j}\qquad(|\zeta|>1),
+\]
+with the branch that behaves like $\zeta$ at infinity, is holomorphic and odd. It is injective: $G_\tau(\zeta_1)=G_\tau(\zeta_2)$ forces $\zeta_2^2=\zeta_1^2$, and $\zeta_2=-\zeta_1$ would give $G_\tau(\zeta_1)=0$, which is impossible. The area theorem \eqref{eq:area} for $G_\tau$ reads $|c|^2+\sum_{j\ge2}(2j-1)|b_{2j-1}|^2\le1$, that is,
+\begin{equation}\label{sec4:area}
+ \sum_{j\ge2}(2j-1)\,|b_{2j-1}|^2\le\eta .
+\end{equation}
+Since $\re c=1-\frac \varkappa 2$ and $|c|\ge|\re c|$, we have $\eta\le \varkappa-\frac{\varkappa^2}{4}$. In particular $\varkappa=0$ forces $c=1$, $\eta=0$ and $b_{2j-1}=0$ for all $j$, that is, $f_{-\tau}=k$. When $\varkappa >0$ we put
+\begin{equation}\label{sec4:rho}
+ \rho=\frac\eta \varkappa\in\Bigl[0,1-\frac \varkappa 4\Bigr],\qquad\text{so that}\quad \varkappa\le4(1-\rho)\quad\text{and}\quad |c-\rho|=1-\rho ;
+\end{equation}
+the last identity is the definition $\eta=\rho \varkappa $ written out. Thus $\rho$ measures how much of the defect $\varkappa $ is available to the coefficients $b_{2j-1}$.
+
+Now we express $Q_f$ through $f_{-\tau}$. For small $\xi$ put
+\[
+ \Pi(\xi)=\frac{f(-\tau+\xi)-f(-\tau)}{f'(-\tau)}=\sum_{n\ge1}\pi_n\xi^n .
+\]
+The automorphism $u\mapsto\frac{u-\tau}{1-\tau u}$ sends $u=\xi/(\Psi+\tau\xi)$ to $-\tau+\xi$, so $\Pi(\xi)=\Psi\,f_{-\tau}\bigl(\xi/(\Psi+\tau\xi)\bigr)$. Since $f_{-\tau}(u)=u\bigl(1-cu+\sum_{j\ge2}b_{2j-1}u^j\bigr)^{-2}$ by the definition of $G_\tau$, a short computation gives
+\begin{equation}\label{sec4:Pi}
+ \Pi=\frac{N}{(1-\nu\xi+B)^2},\qquad N(\xi)=\xi(1+\tau_1\xi),\qquad B(\xi)=\sum_{j\ge2}\frac{b_{2j-1}\,\xi^j}{\Psi\,(\Psi+\tau\xi)^{j-1}},
+\end{equation}
+with $\nu=(c-\tau)/\Psi$. In particular $\pi_1=1$ and $\pi_2=(2c-\tau)/\Psi$. Figure~\ref{fig:near} shows the pair and its midpoint in the variables $z$ and $u$.
+
+\begin{lemma}\label{lem:Qformula}
+Let $\Pi_o(\xi)=\bigl(\Pi(\xi)-\Pi(-\xi)\bigr)/(2\xi)$, $Q_0=2(1-2\tau c)/\Psi$, and
+\[
+ \Upsilon(\xi)=\sum_{j\ge1}\bigl[(2j+2\tau\pi_2)\,\pi_{2j+1}-2\tau(j+1)\,\pi_{2j+2}\bigr]\xi^{2j-2}.
+\]
+Then $Q_f(-\tau+\xi,-\tau-\xi)=Q_0+\xi^2\,\Upsilon(\xi)/\Pi_o(\xi)$. In particular, at $\xi=iy$,
+\begin{equation}\label{sec4:QDT}
+ Q_f(-\tau+iy,-\tau-iy)=Q_0-y^2T,\qquad T=\frac{\Upsilon(iy)}{\Pi_o(iy)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $f(-\tau\pm\xi)-f(-\tau)=f'(-\tau)\Pi(\pm\xi)$ and $f'(-\tau\pm\xi)=f'(-\tau)\Pi'(\pm\xi)$,
+\begin{align*}
+ Q_f(-\tau+\xi,-\tau-\xi)&=1+\frac{(-\tau+\xi)\Pi'(\xi)+(\tau+\xi)\Pi'(-\xi)}{\Pi(\xi)-\Pi(-\xi)}\\
+ &=1+\frac{\sum_{m\ge0}(2m+1)\pi_{2m+1}\xi^{2m}-2\tau\sum_{m\ge1}m\,\pi_{2m}\xi^{2m-2}}{\Pi_o(\xi)} ,
+\end{align*}
+where we collected the odd and even powers and divided numerator and denominator by $2\xi$. Subtract $Q_0=2-2\tau\pi_2$: the constant term of the resulting numerator is $1+\pi_1-2\tau\pi_2-Q_0=0$, and its coefficient of $\xi^{2j}$, $j\ge1$, is $(2j+2-Q_0)\pi_{2j+1}-2\tau(j+1)\pi_{2j+2}$, which is the $j$th coefficient of $\Upsilon$ because $2-Q_0=2\tau\pi_2$.
+\end{proof}
+
+The number $Q_0=2+zf''(z)/f'(z)$ at $z=-\tau$ is the diagonal value of $Q_f$. For fixed $\tau$ it depends only on $c$, and so does $\pi_2$.\input{figures/fig_near}
+
+\subsection{The comparison function}\label{sec4:model}
+For $|c|\le1$ the function $u/(1-cu)^2=k(cu)/c$ (read as $u$ when $c=0$) belongs to $\cS$. It is what $f_{-\tau}$ would be if all $b_{2j-1}$ were $0$. We mark with a hat every quantity computed with $b_{2j-1}=0$ for all $j$ and the same $\tau$ and $c$; thus $\hat\Pi=N/(1-\nu\xi)^2$, and $\hat T$, $\hat Q=Q_0-y^2\hat T$ are given by \eqref{sec4:QDT} with $\hat\Pi$ in place of $\Pi$. As $Q_0$ and $\pi_2$ depend only on $c$,
+\begin{equation}\label{sec4:diff}
+ Q_f(-\tau+iy,-\tau-iy)-\hat Q=-y^2\bigl(T-\hat T\bigr).
+\end{equation}
+Here $\hat\Pi=N/(1-\nu\xi)^2$, which is \eqref{sec4:Pi} with $B=0$, and $\hat\Pi_o(iy)=(\hat\Pi(iy)-\hat\Pi(-iy))/(2iy)$ is the first formula below; $\hat T=\hat\Upsilon(iy)/\hat\Pi_o(iy)$ by Lemma~\ref{lem:Qformula}. With $\nu(\nu+2\tau_1)=(c^2-\tau^2)/\Psi^2$,
+\begin{equation}\label{sec4:hat}
+\begin{gathered}
+ \hat\Pi_o(iy)=\frac{1-\nu(\nu+2\tau_1)y^2}{(1+\nu^2y^2)^2},\qquad
+ \hat Q=\frac{Q_0-y^2\bigl(6\nu^2+8\tau_1\nu-4\tau\nu^3-6\tau\tau_1\nu^2\bigr)}{(1+\nu^2y^2)\bigl(1-\nu(\nu+2\tau_1)y^2\bigr)},\\
+ \hat T=\frac{-4\tau\nu^3+\bigl(6+\frac{2\tau^2}{\Psi}\bigr)\nu^2+\frac{4\tau}{\Psi^2}\nu-Q_0\,(\nu^4+2\tau_1\nu^3)\,y^2}{1-2\tau_1\nu y^2-(\nu^4+2\tau_1\nu^3)\,y^4}.
+\end{gathered}
+\end{equation}
+Since $|c-\tau|\le1+\tau$ we have $|\nu|\le1/(1-\tau)\le2$, and $|\nu(\nu+2\tau_1)|\le(1+\tau^2)/\Psi^2\le\frac{20}9$. For $\frac9{20}\le\tau\le\frac12$ and $y^2=\frac14-\tau^2\le\frac{19}{400}$ the denominators in \eqref{sec4:hat} therefore stay away from $0$, and $\hat Q$, $\hat T$ are holomorphic functions of $c$ on a neighbourhood of the closed disc $|c|\le1$. For $c=1$ we obtain the Koebe value
+\begin{equation}\label{eq:Qk}
+ Q_k=\frac{\frac12-\tau}{\frac34\bigl(\frac54+2\tau\bigr)}=\frac{y^2}{(\frac12+\tau)\frac34(\frac54+2\tau)}\ge\frac{16}{27}\,y^2 ,
+\end{equation}
+using $y^2=(\frac12-\tau)(\frac12+\tau)$ and $\tau\le\frac12$. As $f_{-\tau}=k$ when $f=k$, this is the quotient of the Koebe function itself at the pair $-\tau\pm iy$.
+
+\begin{lemma}\label{lem:model}
+Let $\frac9{20}\le\tau<\frac12$, $\Psi=1-\tau^2$, $\tau_1=\tau/\Psi$ and $y^2=\frac14-\tau^2$. For $|c|\le1$ put $\nu=(c-\tau)/\Psi$, $Q_0=2(1-2\tau c)/\Psi$ and
+\[
+ \hat Q(\tau,c)=\frac{Q_0-y^2\bigl(6\nu^2+8\tau_1\nu-4\tau\nu^3-6\tau\tau_1\nu^2\bigr)}{(1+\nu^2y^2)\bigl(1-\nu(\nu+2\tau_1)y^2\bigr)},\qquad
+ Q_k(\tau)=\frac{\frac12-\tau}{\frac34\bigl(\frac54+2\tau\bigr)} .
+\]
+If $c\ne1$, $\varkappa=2(1-\re c)$, $\eta=1-|c|^2$ and $\rho=\eta/\varkappa $, then
+\[
+ \re\hat Q(\tau,c)\ge Q_k(\tau)+\varkappa\,m(\rho)\ge\frac{16}{27}y^2+\varkappa\,m(\rho),\qquad m(\rho)=\frac{22}{25}+\frac{21}{100}\rho .
+\]
+\end{lemma}
+
+\begin{proof}
+First let $|c|=1$ and $c_1=\re c$, so $\varkappa=2(1-c_1)$ and $\eta=\rho=0$. We claim
+\begin{equation}\label{sec4:circle}
+ \re\hat Q\ge Q_k+\tfrac{13}{10}\varkappa-\tfrac{21}{200}\varkappa^2=Q_k+(1-c_1)\Bigl(\tfrac{109}{50}+\tfrac{21}{50}c_1\Bigr).
+\end{equation}
+Let $\mathcal P(c)$ and $\mathcal J(c)$ be $\Psi^4$ times the numerator and the denominator of $\hat Q$ in \eqref{sec4:hat}, so that $\hat Q=\mathcal P/\mathcal J$ and $\mathcal J(c)=\bigl(\Psi^2+(c-\tau)^2y^2\bigr)\bigl(\Psi^2-(c^2-\tau^2)y^2\bigr)$. Since $\Psi\nu=c-\tau$ and $\Psi\tau_1=\tau$, they are polynomials in $c$ of degrees $3$ and $4$ whose coefficients are polynomials in $\tau$ with rational coefficients. On $|c|=1$ we have $c^i\bar c^{\,l}=c^{i-l}$ and $\re c^n=\mathcal T_n(c_1)$, the Chebyshev polynomial, so $\mathcal A=\re\bigl(\mathcal P\,\overline{\mathcal J}\bigr)$ and $|\mathcal J|^2>0$ are polynomials in $(\tau,c_1)$, and $\re\hat Q=\mathcal A/|\mathcal J|^2$. With $Q_k=n_k/d_k$, $n_k=\frac12-\tau$, $d_k=\frac34(\frac54+2\tau)$, the polynomial $d_k\mathcal A-n_k|\mathcal J|^2$ vanishes at $c_1=1$, because $\hat Q=Q_k$ at $c=1$. So
+\[
+ \mathcal F(\tau,c_1)=\frac{d_k\mathcal A-n_k|\mathcal J|^2}{1-c_1}-d_k\,|\mathcal J|^2\Bigl(\tfrac{109}{50}+\tfrac{21}{50}c_1\Bigr)
+\]
+is a polynomial, of degree $11$ in $\tau$ and $5$ in $c_1$, and \eqref{sec4:circle} is equivalent to $\mathcal F\ge0$ on $[\frac9{20},\frac12]\times[-1,1]$. Substitute $\tau=(\frac9{20}+\frac{s_\tau}2)/(1+s_\tau)$ and $c_1=(s_c-1)/(s_c+1)$, which map $s_\tau,s_c\in[0,\infty]$ onto these intervals, and multiply by $(1+s_\tau)^{11}(1+s_c)^5$. The result is a polynomial in $s_\tau$ and $s_c$ whose $72$ coefficients, computed exactly in \cite{Repo}, are all positive. Hence $\mathcal F>0$ on the rectangle, and \eqref{sec4:circle} holds.
+
+Now let $|c|\le1$. For fixed $\tau$ the function $\re\hat Q$ is harmonic in $c$ near the closed disc. On the circle, $\varkappa^2=4(1-\re c)^2=6-8\re c+2\re(c^2)$, and the right-hand side is harmonic and equals $\varkappa^2+2\eta$ inside. So $\re\hat Q-Q_k-\frac{13}{10}\varkappa+\frac{21}{200}(\varkappa^2+2\eta)$ is harmonic, and by \eqref{sec4:circle} it is nonnegative on $|c|=1$, hence on the whole disc. Finally $\eta=\rho \varkappa $ and $\varkappa\le4(1-\rho)$ give $\frac{21}{200}(\varkappa^2+2\eta)\le \varkappa\bigl(\frac{21}{50}-\frac{21}{100}\rho\bigr)$, and $\frac{13}{10}-\frac{21}{50}=\frac{22}{25}$. The second inequality is \eqref{eq:Qk}.
+\end{proof}
+
+\subsection{Majorants}\label{sec4:majorants}
+The rest of the proof bounds the difference in \eqref{sec4:diff}. Split $T-\hat T=\dot T+(T-\hat T-\dot T)$, where $\dot T$ is the part of first order in the coefficients $b_{2j-1}$ (Section~\ref{sec4:first}); then
+\[
+ \re Q_f(-\tau+iy,-\tau-iy)\ge\re\hat Q-y^2|\dot T|-y^2|T-\hat T-\dot T| .
+\]
+Lemma~\ref{lem:model} bounds $\re\hat Q$ from below. Lemmas~\ref{lem:firstvar} and~\ref{lem:second} bound the other two terms, through the majorants of Lemma~\ref{lem:majorants}. These two lemmas assume upper bounds (\emph{caps}) $|\nu|\le\nu^+$ and $\eta\le\eta^+$; Lemma~\ref{lem:nucap} gives them on each cell of values of $\rho$. Lemma~\ref{lem:cells} states that, on each of $256$ cells, the two losses are smaller than the margin by which the bound of Lemma~\ref{lem:model} exceeds $y^2/20$.
+
+For power series $F(\xi)=\sum F_n\xi^n$ and $Z(x)$ with nonnegative coefficients $[x^n]Z$ we write $F\ll Z$ if $|F_n|\le[x^n]Z$ for every $n$. Then $|F(\xi)|\le Z(|\xi|)$ wherever $Z$ converges, the relation is preserved by sums and products, and $(1-F)^{-1}\ll(1-Z)^{-1}$ if $F(0)=Z(0)=0$. All majorants below are rational functions of $x$ with nonnegative coefficients; their denominators are products of $1-\frac23x$, $1-2x$, $1-\nu^+x$ with $\nu^+\le2$, and of the function $\mathcal Y$ of Lemma~\ref{lem:second}, so they converge for $|x|\le\frac14$, beyond $y_0=\frac{17}{80}$. For such a majorant $Z$ with $[x]Z=[x^2]Z=0$, put
+\[
+ \mathfrak h[Z](x)=\frac{Z(x)-Z(-x)}{2x},\qquad
+ \mathfrak w[Z](x)=\frac{xZ_{\mathrm{odd}}'(x)+\frac73Z_{\mathrm{odd}}(x)}{x^3}+\frac{Z_{\mathrm{even}}'(x)}{2x^3},
+\]
+where $Z_{\mathrm{odd}}$ and $Z_{\mathrm{even}}$ are the odd and even parts of $Z$. In terms of coefficients,
+\[
+ \mathfrak h[Z]=\sum_{j\ge1}\bigl([x^{2j+1}]Z\bigr)x^{2j},\qquad
+ \mathfrak w[Z]=\sum_{j\ge1}\Bigl[\bigl(2j+\tfrac{10}3\bigr)[x^{2j+1}]Z+(j+1)[x^{2j+2}]Z\Bigr]x^{2j-2};
+\]
+both increase with $x\ge0$. The weights $2j+\frac{10}3$ and $j+1$ bound the factors $2j+2\tau\pi_2$ and $2\tau(j+1)$ in the coefficients of $\Upsilon$ in Lemma~\ref{lem:Qformula}, because $2\tau\le1$ and $|\pi_2|\le\frac{10}3$ (proof of Lemma~\ref{lem:majorants}(i)). In the closed form, $xZ_{\mathrm{odd}}'(x)$ gives the part $2j+1$ of the weight $2j+\frac{10}3$, and $\frac73Z_{\mathrm{odd}}(x)$ gives the rest.
+
+\begin{lemma}\label{lem:majorants}
+Let $\frac9{20}\le\tau\le\frac12$ and $0<y\le y_0$.
+\begin{enumerate}
+\item Let $\Delta\Pi=\sum_{n\ge3}\Delta\pi_n\xi^n\ll Z$, and let $\Delta\Pi_o$ and $\Delta\Upsilon$ be formed from the $\Delta\pi_n$ by the linear rules of Lemma~\ref{lem:Qformula}, with the coefficient $\pi_2=(2c-\tau)/\Psi$ kept fixed. Then $|\Delta\Pi_o(iy)|\le\mathfrak h[Z](y)$ and $|\Delta\Upsilon(iy)|\le\mathfrak w[Z](y)$. This applies to the difference of two functions of the form \eqref{sec4:Pi} with the same $\tau$ and $c$, and to their derivatives with respect to the $b_{2j-1}$.
+\item For every $f\in\cS$, $|\Pi_o(iy)-1|\le\varsigma(y)$, where $\varsigma(y)=\dfrac{16y^2}{3(1-4y^2)^2}+\dfrac{4y^2}{1-4y^2}$.
+\item $B\ll\sqrt\eta\,B_1$ and $B^2\ll\eta\,B_2$, where
+\[
+ B_1(x)=\frac{16}{15}\,\frac{x^2}{1-2x},\qquad
+ B_2(x)=\frac{256}{243}\,\frac{x^4}{(1-\frac23x)^2}+\frac{4096}{3645}\,\frac{x^5}{(1-\frac23x)^2(1-2x)} .
+\]
+\item If $|\nu|\le\nu^+\le2$, then $|\hat T|\le T^+$ and $|\hat\Pi_o(iy)|\ge\hat\Pi_-$, where
+\[
+ T^+=\frac{2(\nu^+)^3+\frac{20}3(\nu^+)^2+\frac{32}9\nu^++\frac{16}3\bigl((\nu^+)^4+\frac43(\nu^+)^3\bigr)y_0^2}{1-\frac43\nu^+y_0^2-\bigl((\nu^+)^4+\frac43(\nu^+)^3\bigr)y_0^4},\quad
+ \hat\Pi_-=\frac{1-\min\bigl(\frac{20}9,(\nu^+)^2+\frac43\nu^+\bigr)y_0^2}{\bigl(1+(\nu^+)^2y_0^2\bigr)^2}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For fixed $\pi_2$, $\Pi_o-1$ and $\Upsilon$ are linear in $(\pi_n)_{n\ge3}$, and the coefficients of $\Upsilon$ in Lemma~\ref{lem:Qformula} are bounded by $2j+\frac{10}3$ and $j+1$, because $2\tau\le1$ and $|\pi_2|\le(2+\tau)/\Psi\le\frac{10}3$. Two functions of the form \eqref{sec4:Pi} with the same $\tau$ and $c$ have the same $\pi_1=1$ and $\pi_2$, so their difference starts at $\xi^3$.
+
+(ii) We have $\Pi(\xi)=\Psi f_{-\tau}(u)$ with $u=(\xi/\Psi)(1+\tau_1\xi)^{-1}$, and the coefficients of $f_{-\tau}$ satisfy \eqref{eq:debranges}. Expanding,
+\[
+ |\pi_n|\le \Psi^{1-n}\sum_{l=1}^n l\binom{n-1}{l-1}\tau^{n-l}=\frac{n+\tau}{(1+\tau)(1-\tau)^{n-1}}\le\frac23\Bigl(n+\frac12\Bigr)2^{n-1};
+\]
+the last bound is the value at $\tau=\frac12$, and the middle expression increases with $\tau$ for $n\ge2$. Since $\Pi_o(\xi)-1=\sum_{j\ge1}\pi_{2j+1}\xi^{2j}$, summing $\frac23(2j+\frac32)(4y^2)^j$ over $j\ge1$ gives $\varsigma(y)$.
+
+(iii) Each $1/(\Psi+\tau\xi)$ is $\ll\frac43(1-\frac23x)^{-1}$, because $\Psi\ge\frac34$ and $\tau_1\le\frac23$. By \eqref{sec4:area}, $|b_{2j-1}|\le\sqrt{\eta/(2j-1)}\le\sqrt{\eta/3}$, so
+\[
+ B\ll\sqrt{\eta/3}\,\Bigl(\frac43x\Bigr)^2\sum_{j\ge2}\Bigl(\frac43x\Bigr)^{j-2}\Bigl(1-\frac23x\Bigr)^{1-j}=\sqrt{\eta/3}\,\frac{16}9\,\frac{x^2}{1-2x},
+\]
+and $\frac{16}{9\sqrt3}<\frac{16}{15}$. For $B^2$ we first collect terms of equal total degree:
+\[
+ B^2=\sum_{n\ge4}\frac{C_n\,\xi^n}{\Psi^2(\Psi+\tau\xi)^{n-2}},\qquad C_n=\sum_{j=2}^{n-2}b_{2j-1}b_{2n-2j-1}.
+\]
+By the Cauchy--Schwarz inequality and \eqref{sec4:area}, $|C_n|\le\eta/\sqrt{3(2n-5)}$, which is $\eta/3$ for $n=4$ and less than $\frac4{15}\eta$ for $n\ge5$. Bounding $\Psi^{-2}(\Psi+\tau\xi)^{2-n}$ by $(\frac43)^n(1-\frac23x)^{2-n}$ as before, the term $n=4$ gives the first part of $B_2$, and the geometric series over $n\ge5$ gives the second. Here \eqref{sec4:area} is applied once to each product $C_n$, not separately to each factor of $B\cdot B$.
+
+(iv) In \eqref{sec4:hat} use $|\nu|\le\nu^+$, $2\tau\le1$, $\tau^2/\Psi\le\frac13$, $\tau/\Psi^2\le\frac89$, $|Q_0|\le\frac{16}3$, $|2\tau_1\nu|\le\frac43\nu^+$ and $y\le y_0$; the bound $\frac{20}9$ is the one shown before Lemma~\ref{lem:model}. Term by term, the numerators and denominators of $\hat T$ and of $\hat\Pi_o(iy)$ then satisfy \begin{align*} \Bigl|-4\tau\nu^3+\bigl(6+\tfrac{2\tau^2}\Psi\bigr)\nu^2+\tfrac{4\tau}{\Psi^2}\nu-Q_0(\nu^4+2\tau_1\nu^3)y^2\Bigr|&\le2(\nu^+)^3+\tfrac{20}3(\nu^+)^2+\tfrac{32}9\nu^+\\ &\qquad+\tfrac{16}3\bigl((\nu^+)^4+\tfrac43(\nu^+)^3\bigr)y_0^2,\\ \bigl|1-2\tau_1\nu y^2-(\nu^4+2\tau_1\nu^3)y^4\bigr|&\ge1-\tfrac43\nu^+y_0^2-\bigl((\nu^+)^4+\tfrac43(\nu^+)^3\bigr)y_0^4,\\ \bigl|1-\nu(\nu+2\tau_1)y^2\bigr|&\ge1-\min\bigl(\tfrac{20}9,(\nu^+)^2+\tfrac43\nu^+\bigr)y_0^2,\\ \bigl|1+\nu^2y^2\bigr|^2&\le\bigl(1+(\nu^+)^2y_0^2\bigr)^2, \end{align*} and $T^+$ and $\hat\Pi_-$ are the quotients of the right-hand sides. Since $\nu^+\le2$, the denominator of $T^+$ is at least $1-\frac83y_0^2-\frac{80}3y_0^4>\frac45$.
+\end{proof}
+
+\subsection{The first variation in the coefficients \texorpdfstring{$b_{2j-1}$}{b(2j-1)}}\label{sec4:first}
+Replace $B$ by $\lambda B$ in \eqref{sec4:Pi}, $0\le\lambda\le1$. At $\lambda=1$ this is $f$; at $\lambda=0$ it is the comparison function. The intermediate functions need not be univalent: we use them only as formal power series. A dot denotes the derivative at $\lambda=0$. Then $\dot\Pi=-2NB/(1-\nu\xi)^3=\sum_{j\ge2}b_{2j-1}\Pi_j$ with
+\[
+ \Pi_j(\xi)=-\frac{2\,\xi^{j+1}(1+\tau_1\xi)^{2-j}}{\Psi^j(1-\nu\xi)^3},
+\]
+and correspondingly $\dot T=\sum_{j\ge2}b_{2j-1}T_j$, where $T_j=(\Upsilon_j-\hat T\,\Pi_{j,o})/\hat\Pi_o$, with $\Upsilon_j$ and $\Pi_{j,o}$ formed from $\Pi_j$ by the linear rules of Lemma~\ref{lem:Qformula} ($\pi_2$ kept fixed). Since $Q_0$ does not depend on the $b_{2j-1}$, \eqref{sec4:QDT} gives $T_j=-y^{-2}\,\partial Q_f(-\tau+iy,-\tau-iy)/\partial b_{2j-1}$ at $\lambda=0$, and differentiating the first formula for $Q_f(-\tau+\xi,-\tau-\xi)$ in the proof of Lemma~\ref{lem:Qformula}, at $\xi=iy$ and $\lambda=0$, gives the closed form used in Lemma~\ref{lem:firstvar}.
+
+\begin{lemma}\label{lem:firstvar}
+\begin{enumerate}
+\item Let $\frac9{20}\le\tau<\frac12$, $|c|\le1$, and let $\Psi,\tau_1,y,\nu,\hat Q(\tau,c)$ be as in Lemma~\ref{lem:model}. Put $\xi=iy$, $\varkappa=2(1-\re c)$, $\hat\Pi(\xi)=\xi(1+\tau_1\xi)/(1-\nu\xi)^2$, and for $j\ge2$
+\begin{gather*}
+ \Pi_j(\xi)=-\frac{2\,\xi^{j+1}(1+\tau_1\xi)^{2-j}}{\Psi^j(1-\nu\xi)^3},\\
+ T_j=-\frac1{y^2}\cdot\frac{(-\tau+\xi)\Pi_j'(\xi)+(\tau+\xi)\Pi_j'(-\xi)-\bigl(\hat Q(\tau,c)-1\bigr)\bigl(\Pi_j(\xi)-\Pi_j(-\xi)\bigr)}{\hat\Pi(\xi)-\hat\Pi(-\xi)} .
+\end{gather*}
+Then
+\begin{equation}\label{sec4:finite}
+ \sum_{j=2}^{5}\frac{|T_j|^2}{2j-1}\le20+130\,\varkappa .
+\end{equation}
+\item If moreover $0<y\le y_0$ and $|\nu|\le\nu^+\le2$, then $\bigl(\sum_{j\ge6}|T_j|^2/(2j-1)\bigr)^{1/2}\le N_6$, where
+\[
+ N_6=\frac{\mathfrak w[Z_6](y_0)+T^+\,\mathfrak h[Z_6](y_0)}{\hat\Pi_-},\qquad
+ Z_6(x)=\frac{20}{33}\Bigl(\frac43\Bigr)^6\frac{x^7}{(1-\frac23x)^3(1-2x)(1-\nu^+x)^3}.
+\]
+\item Under the hypotheses of (ii), $|\dot T|\le\sqrt\eta\,\sqrt{20+N_6^2+130\varkappa}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The four functions $T_2,\dots,T_5$ are rational functions of $\tau$ and $c$: they are computed from $\Pi_j$ in the field of rational functions of $\tau,c$ extended by $\xi$ with $\xi^2=\tau^2-\frac14$ (that is, $\xi=iy$). Since $\hat Q$ does not involve $\xi$, the numerator and the denominator in (i) are odd in $\xi$, so each $T_j$ is even in $\xi$ and lies in the field of rational functions of $\tau,c$ itself. Recall the polynomial $\mathcal J(c)=\bigl(\Psi^2+(c-\tau)^2y^2\bigr)\bigl(\Psi^2-(c^2-\tau^2)y^2\bigr)$ of the proof of Lemma~\ref{lem:model}, $\Psi^4$ times the denominator of $\hat Q$ in \eqref{sec4:hat}, and put $\mathcal D_5=(4-7\tau^2)^4\,\mathcal J(c)^2$. Then each $T_j\mathcal D_5$, $2\le j\le5$, is a polynomial in $\tau$ and $c$ with rational coefficients: the factor $\mathcal J^2$ comes from the powers of $1-\nu\xi$ in $\Pi_j$ and from $\hat Q$ and $\hat\Pi_o$, and the factor $4-7\tau^2=4\Psi^2(1+\tau_1^2y^2)$ from the powers of $1+\tau_1\xi$. Since $4-7\tau^2\ge\frac94$ and, as shown before Lemma~\ref{lem:model}, $\mathcal J(c)\ne0$ near the closed disc, the $T_j$ are holomorphic in $c$ there. On $|c|=1$, with $c_1=\re c$ and $130\varkappa=260(1-c_1)$, inequality \eqref{sec4:finite} follows from the positivity of
+\[
+ \bigl[20+260(1-c_1)\bigr]\,|\mathcal D_5|^2-\sum_{j=2}^5\frac{|T_j\mathcal D_5|^2}{2j-1},
+\]
+written as a polynomial in $(\tau,c_1)$ as in the proof of Lemma~\ref{lem:model}. It has degree $40$ in $\tau$ and $9$ in $c_1$, and after the substitution used there all its $410$ coefficients, computed exactly in \cite{Repo}, are positive. Inside the disc, $\sum_{j=2}^5|T_j|^2/(2j-1)$ is subharmonic in $c$ and $20+260(1-\re c)$ is harmonic, so \eqref{sec4:finite} extends from the circle to the disc.
+
+For $j\ge6$ we bound each $\Pi_j$ directly. Since $(1+\tau_1\xi)^{-1}\ll(1-\frac23x)^{-1}$, $\Psi^{-j}\le(\frac43)^j$ and $(1-\nu\xi)^{-3}\ll(1-\nu^+x)^{-3}$, we have $\Pi_j\ll Z^{(j)}$, where $Z^{(j)}(x)=2(\frac43)^jx^{j+1}(1-\frac23x)^{2-j}(1-\nu^+x)^{-3}$. Lemma~\ref{lem:majorants}(i), applied to $\Pi_j$, and Lemma~\ref{lem:majorants}(iv) give $|T_j|\le\bigl(\mathfrak w[Z^{(j)}](y_0)+T^+\,\mathfrak h[Z^{(j)}](y_0)\bigr)/\hat\Pi_-$. Now $1/\sqrt{2j-1}\le\frac{10}{33}$ for $j\ge6$, and summing the geometric series gives $\frac{10}{33}\sum_{j\ge6}Z^{(j)}=Z_6$. Since $\mathfrak h$ and $\mathfrak w$ are linear in $Z$ and all these series have nonnegative coefficients, adding the bounds over $j\ge6$ gives $\sum_{j\ge6}|T_j|/\sqrt{2j-1}\le N_6$. The $\ell^2$ norm is at most this $\ell^1$ norm. Finally, by the Cauchy--Schwarz inequality and \eqref{sec4:area},
+\[
+ |\dot T|\le\Bigl(\sum_{j\ge2}(2j-1)|b_{2j-1}|^2\Bigr)^{1/2}\Bigl(\sum_{j\ge2}\frac{|T_j|^2}{2j-1}\Bigr)^{1/2}\le\sqrt\eta\,\bigl(20+130\varkappa+N_6^2\bigr)^{1/2}. \qedhere
+\]
+\end{proof}
+
+\subsection{The second-order remainder}\label{sec4:second} The next lemma bounds the last term in the estimate at the start of Section~\ref{sec4:majorants}, the part $T-\hat T-\dot T$ of order at least two in the coefficients $b_{2j-1}$.
+
+\begin{lemma}\label{lem:second}
+Let $\frac9{20}\le\tau\le\frac12$, $0<y\le y_0$, and suppose $|\nu|\le\nu^+\le2$, $\eta\le\eta^+\le1$ and $(20+N_6^2+130\varkappa)^{1/2}\le n^+$. Put $\mathcal Y(x)=1-\nu^+x-\sqrt{\eta^+}\,B_1(x)$, $N_+(x)=x(1+\frac23x)$ and
+\[
+ Z_1=N_+B_1\Bigl[\frac1{(1-\nu^+x)^2\mathcal Y}+\frac1{(1-\nu^+x)\mathcal Y^2}\Bigr],\qquad
+ Z_2=N_+B_2\Bigl[\frac2{(1-\nu^+x)^3\mathcal Y}+\frac1{(1-\nu^+x)^2\mathcal Y^2}\Bigr].
+\]
+Then $|\Pi_o(iy)|\ge\Pi_-=\max\bigl(1-\varsigma(y_0),\ \hat\Pi_--\sqrt{\eta^+}\,\mathfrak h[Z_1](y_0)\bigr)$, and if $\Pi_->0$,
+\[
+ |T-\hat T-\dot T|\le\eta\,\Lambda,\qquad
+ \Lambda=\frac{\mathfrak w[Z_2](y_0)+T^+\,\mathfrak h[Z_2](y_0)+n^+\,\mathfrak h[Z_1](y_0)}{\Pi_-}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\nu^+\le2$ and $\eta^+\le1$, $\mathcal Y(\frac14)\ge\frac12-\frac2{15}>0$; as $1-\mathcal Y$ has nonnegative coefficients, $1/\mathcal Y$ and hence $Z_1,Z_2$ converge for $|x|\le\frac14$. Expand $(1-\nu\xi+B)^{-2}$ in powers of $B$:
+\[
+ \Pi-\hat\Pi=N\sum_{n\ge1}(-1)^n(n+1)\frac{B^n}{(1-\nu\xi)^{n+2}},\qquad
+ \Pi-\hat\Pi-\dot\Pi=N\sum_{n\ge2}(-1)^n(n+1)\frac{B^n}{(1-\nu\xi)^{n+2}} .
+\]
+In the first sum bound one factor $B$ by $\sqrt\eta\,B_1$ and the others by $\sqrt{\eta^+}B_1$; in the second, bound $B^2$ by $\eta B_2$ first, and the other factors by $\sqrt{\eta^+}B_1$ (Lemma~\ref{lem:majorants}(iii)). With $N\ll N_+$ and $(1-\nu\xi)^{-1}\ll(1-\nu^+x)^{-1}$, the two sums
+\[
+ \sum_{m\ge0}(m+2)q^m=\frac1{1-q}+\frac1{(1-q)^2},\quad \sum_{m\ge0}(m+3)q^m=\frac2{1-q}+\frac1{(1-q)^2}\quad\text{at }q=\sqrt{\eta^+}B_1/(1-\nu^+x)
+\]
+give $\Pi-\hat\Pi\ll\sqrt\eta\,Z_1$ and $\Pi-\hat\Pi-\dot\Pi\ll\eta\,Z_2$. By Lemma~\ref{lem:majorants}(i), $|\Pi_o-\hat\Pi_o|\le\sqrt\eta\,\mathfrak h[Z_1](y)$, which with Lemma~\ref{lem:majorants}(ii),(iv) gives the lower bound $\Pi_-$; here $\varsigma$ and $\mathfrak h[Z_1]$ increase with $y$, and Lemma~\ref{lem:majorants}(iv) holds for every $y\le y_0$. Write $\Upsilon=\hat\Upsilon+\dot\Upsilon+R_\Upsilon$ and $\Pi_o=\hat\Pi_o+\dot\Pi_o+R_\Pi$. Since $\dot T=(\dot\Upsilon-\hat T\dot\Pi_o)/\hat\Pi_o$, a direct computation gives the identity
+\[
+ T-\hat T-\dot T=\frac{R_\Upsilon-\hat T R_\Pi-\dot T\,(\Pi_o-\hat\Pi_o)}{\Pi_o} .
+\]
+Here $|R_\Upsilon|\le\eta\,\mathfrak w[Z_2](y)$ and $|R_\Pi|\le\eta\,\mathfrak h[Z_2](y)$ by Lemma~\ref{lem:majorants}(i), $|\hat T|\le T^+$ by Lemma~\ref{lem:majorants}(iv), $|\dot T|\le\sqrt\eta\,n^+$ by Lemma~\ref{lem:firstvar}(iii), and $|\Pi_o-\hat\Pi_o|\le\sqrt\eta\,\mathfrak h[Z_1](y)$. Inserting these bounds into the identity, with $|\Pi_o(iy)|\ge\Pi_->0$, gives $|T-\hat T-\dot T|\le\eta\bigl(\mathfrak w[Z_2](y)+T^+\mathfrak h[Z_2](y)+n^+\mathfrak h[Z_1](y)\bigr)/\Pi_-$, which is at most $\eta\,\Lambda$ because $\mathfrak h[Z]$ and $\mathfrak w[Z]$ increase with $y$ and $y\le y_0$.
+\end{proof}
+
+\subsection{The cells and the proof of Proposition~\ref{prop:near}}\label{sec4:cells}
+The caps $\nu^+$ and $\eta^+$ of Lemmas~\ref{lem:firstvar} and~\ref{lem:second} can be chosen in terms of $\rho$ alone.
+
+\begin{lemma}\label{lem:nucap}
+Let $\frac9{20}\le\tau\le\frac12$, $\varkappa >0$ and $\rho\ge\rho_-$. Then $|\nu|\le\max\bigl(\frac{20}{29},\,2-\frac83\rho_-\bigr)$ and $\eta\le4\rho(1-\rho)$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{sec4:rho}, $|c-\tau|\le|\rho-\tau|+1-\rho$, which is $1-\tau$ if $\rho\ge\tau$ and $1+\tau-2\rho\le1+\tau-2\rho_-$ if $\rho\le\tau$. So $|\nu|\le\max\bigl(1/(1+\tau),\,(1+\tau-2\rho_-)/(1-\tau^2)\bigr)$. The first term decreases in $\tau$ and is at most $\frac{20}{29}$; the second increases in $\tau$, since the numerator of its derivative is $(1-\tau)^2+4\tau(1-\rho_-)\ge0$, and is at most $2-\frac83\rho_-$. Finally $\eta=\rho \varkappa\le4\rho(1-\rho)$ by \eqref{sec4:rho}.
+\end{proof}
+
+We divide $[0,1]$ into the $256$ cells $[\frac i{256},\frac{i+1}{256}]$, $0\le i\le255$. The next lemma states in full what is computed on these cells, with the quantities of Lemmas~\ref{lem:majorants}--\ref{lem:second} taken at the caps of each cell.
+
+\begin{lemma}\label{lem:cells}
+Let $y_0=\frac{17}{80}$. For real $x$ let $N_+(x)=x\bigl(1+\tfrac23x\bigr)$ and
+\[
+ B_1(x)=\frac{16}{15}\,\frac{x^2}{1-2x},\qquad
+ B_2(x)=\frac{256}{243}\,\frac{x^4}{(1-\frac23x)^2}+\frac{4096}{3645}\,\frac{x^5}{(1-\frac23x)^2(1-2x)},
+\]
+let $\varsigma=\frac{16y_0^2}{3(1-4y_0^2)^2}+\frac{4y_0^2}{1-4y_0^2}$, and for a rational function $Z$ with odd and even parts $Z_{\mathrm{odd}}(x)=\frac12(Z(x)-Z(-x))$ and $Z_{\mathrm{even}}(x)=\frac12(Z(x)+Z(-x))$ let
+\[
+ \mathfrak h[Z]=\frac{Z_{\mathrm{odd}}(y_0)}{y_0},\qquad
+ \mathfrak w[Z]=\frac{y_0Z_{\mathrm{odd}}'(y_0)+\frac73Z_{\mathrm{odd}}(y_0)}{y_0^3}+\frac{Z_{\mathrm{even}}'(y_0)}{2y_0^3}.
+\]
+For $0\le\rho_-<\rho_+\le1$ define, in this order,\allowdisplaybreaks
+\begin{gather*}
+ \nu^+=\max\bigl(\tfrac{20}{29},\,2-\tfrac83\rho_-\bigr),\qquad
+ \eta^+=\min\Bigl(1,\,4\max_{\rho_-\le\rho\le\rho_+}\rho(1-\rho)\Bigr),\qquad
+ \varkappa^+=4(1-\rho_-),\\
+ T^+=\frac{2(\nu^+)^3+\frac{20}3(\nu^+)^2+\frac{32}9\nu^++\frac{16}3\bigl((\nu^+)^4+\frac43(\nu^+)^3\bigr)y_0^2}{1-\frac43\nu^+y_0^2-\bigl((\nu^+)^4+\frac43(\nu^+)^3\bigr)y_0^4},\\
+ \hat\Pi_-=\frac{1-\min\bigl(\frac{20}9,(\nu^+)^2+\frac43\nu^+\bigr)y_0^2}{\bigl(1+(\nu^+)^2y_0^2\bigr)^2},\\
+ Z_6(x)=\frac{20}{33}\Bigl(\frac43\Bigr)^6\frac{x^7}{(1-\frac23x)^3(1-2x)(1-\nu^+x)^3},\qquad
+ N_6=\frac{\mathfrak w[Z_6]+T^+\,\mathfrak h[Z_6]}{\hat\Pi_-},\\
+ \mathcal Y(x)=1-\nu^+x-\sqrt{\eta^+}\,B_1(x),\\
+ Z_1=N_+B_1\Bigl[\frac1{(1-\nu^+x)^2\mathcal Y}+\frac1{(1-\nu^+x)\mathcal Y^2}\Bigr],\qquad
+ Z_2=N_+B_2\Bigl[\frac2{(1-\nu^+x)^3\mathcal Y}+\frac1{(1-\nu^+x)^2\mathcal Y^2}\Bigr],\\
+ \Pi_-=\max\bigl(1-\varsigma,\ \hat\Pi_--\sqrt{\eta^+}\,\mathfrak h[Z_1]\bigr),\qquad n^+=\bigl(20+N_6^2+130\varkappa^+\bigr)^{1/2},\\
+ \Lambda=\frac{\mathfrak w[Z_2]+T^+\,\mathfrak h[Z_2]+n^+\,\mathfrak h[Z_1]}{\Pi_-},\\
+ \delta=\frac{1}{y_0^2}\Bigl(\frac{22}{25}+\frac{21}{100}\rho_-\Bigr)-\rho_+\Lambda .
+\end{gather*}
+Then for each of the $256$ intervals $[\rho_-,\rho_+]=[\frac i{256},\frac{i+1}{256}]$, $0\le i\le255$: the functions $1-\nu^+x$ and $\mathcal Y$ are positive at $x=\pm y_0$, $\Pi_->0$, and for every $\varkappa\in[0,\varkappa^+]$
+\[
+ \tfrac{293}{540}+\delta\,\varkappa>0\qquad\text{and}\qquad\bigl(\tfrac{293}{540}+\delta\,\varkappa\bigr)^2-\rho_+\,\varkappa\,(20+N_6^2+130\varkappa)>0 .
+\]
+\end{lemma}
+
+The numbers in Lemma~\ref{lem:cells} are the caps of Lemmas~\ref{lem:firstvar} and~\ref{lem:second} for a cell, with $m(\rho_-)=\frac{22}{25}+\frac{21}{100}\rho_-$; by Lemma~\ref{lem:nucap} and \eqref{sec4:rho}, they are valid for every $f$ whose $\rho$ lies in the cell.
+
+\begin{proof}
+This is a finite computation in exact rational arithmetic. We replace each of the square roots $\sqrt{\eta^+}$ and $n^+$ by a rational upper bound; every quantity above moves in the unfavourable direction when a square root is increased, so this proves a slightly stronger statement. For each cell we compute the coefficients of $Z_1$, $Z_2$ and $Z_6$ up to degree $96$ by exact recurrences, bound the rest of each series by Cauchy's estimate on the circle $|x|=\frac14$, and so obtain rational upper bounds for $\mathfrak h[Z]$ and $\mathfrak w[Z]$. We then form $T^+$, $\hat\Pi_-$, $\Pi_-$, $N_6$, $\Lambda$ and $\delta$, and check the two inequalities on the whole interval $[0,\varkappa^+]$: the affine one at both endpoints, and the quadratic one at both endpoints and, when it is convex with its vertex inside the interval, at the vertex. These finitely many checks cover every $\varkappa\in[0,\varkappa^+]$, not only sample points, and both inequalities hold in all $256$ cells. Over all cells and all $\varkappa\in[0,\varkappa^+]$, the smallest value of the quadratic left side $(\frac{293}{540}+\delta \varkappa)^2-\rho_+\varkappa (20+N_6^2+130\varkappa)$, with these upper bounds for $\mathfrak h[Z]$ and $\mathfrak w[Z]$, is about $0.1557$, in the cell $[\frac{227}{256},\frac{228}{256}]$. The computation is in \cite{Repo}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:near}]
+We prove \eqref{sec4:goal}. Let $f\in\cS$ and $0<y\le y_0$. If $\varkappa=0$, then $f_{-\tau}=k$, so $Q_f(-\tau+iy,-\tau-iy)=Q_k\ge\frac{16}{27}y^2$ by \eqref{eq:Qk}. Let $\varkappa >0$, and choose a cell with $\rho_-\le\rho\le\rho_+$; then $\varkappa\le4(1-\rho)\le \varkappa^+$, and by Lemma~\ref{lem:nucap} the caps of the cell are valid. By \eqref{sec4:diff} and Lemmas~\ref{lem:model}, \ref{lem:firstvar} and~\ref{lem:second},
+\[
+ \re Q_f\ge\re\hat Q-y^2|\dot T|-y^2|T-\hat T-\dot T|
+ \ge\tfrac{16}{27}y^2+\varkappa\,m(\rho)-y^2\sqrt{\rho \varkappa\,(20+N_6^2+130\varkappa)}-y^2\rho \varkappa\,\Lambda ,
+\]
+where we used $\eta=\rho \varkappa $. Divide by $y^2$, and use $y\le y_0$, $\rho_-\le\rho\le\rho_+$, $\Lambda\ge0$ (the series in $\Lambda$ have nonnegative coefficients, $T^+,n^+\ge0$ and $\Pi_->0$) and the monotonicity of $m$:
+\[
+ \frac{\re Q_f}{y^2}-\frac1{20}\ge\frac{293}{540}+\delta\,\varkappa-\sqrt{\rho_+\varkappa\,(20+N_6^2+130\varkappa)} ,
+\]
+since $\frac{16}{27}-\frac1{20}=\frac{293}{540}$. By Lemma~\ref{lem:cells} the right-hand side is positive: the first inequality there says that $\frac{293}{540}+\delta \varkappa $ is positive, and the second that its square exceeds the square of the root. Hence $\re Q_f>y^2/20$, which is \eqref{sec4:goal}.
+\end{proof}
+
+\iflong
+Appendix~\ref{app:near} shows how the polynomials of Lemmas~\ref{lem:model} and~\ref{lem:firstvar} are formed, and gives the formulas the computation evaluates and the data of the cell where the computed margin is smallest.
+\fi

@@ -1,0 +1,76 @@
+\section{Classical tools}\label{sec:tools}
+
+This section collects the results from the theory of univalent functions that the proof uses.
+
+\subsection{Disc automorphisms and coefficients}
+For $f\in\cS$ and $a\in\D$ the \emph{Koebe transform}
+\begin{equation}\label{eq:koebetransform}
+ f_a(u)=\frac{f\bigl(\frac{u+a}{1+\bar a u}\bigr)-f(a)}{(1-|a|^2)f'(a)}
+\end{equation}
+again belongs to $\cS$ \cite[Chapter~2]{Dur83}: it is $f$ composed with a disc automorphism, followed by an affine normalization, and $f'(a)\ne0$ because $f$ is injective. The coefficients of every $f(z)=z+\sum_{n\ge2}a_nz^n$ in $\cS$ satisfy
+\begin{equation}\label{eq:debranges}
+ |a_n|\le n\qquad(n\ge2)
+\end{equation}
+by de Branges' theorem \cite{deB85}. For a function $g(\zeta)=\zeta+b_0+\sum_{n\ge1}b_n\zeta^{-n}$ that is holomorphic and injective in $|\zeta|>1$, the area theorem of Gronwall \cite{Gro14}, \cite[Chapter~2]{Dur83} states
+\begin{equation}\label{eq:area}
+ \sum_{n\ge1}n|b_n|^2\le1 .
+\end{equation}
+Section~\ref{sec:near} applies \eqref{eq:koebetransform}--\eqref{eq:area} to the Koebe transform of $f$ at the midpoint of a pair of points on the circle $|z|=\frac12$.
+
+\subsection{The Grunsky matrix}
+Let $g\in\cS$. The function $(g(s)-g(t))/(s-t)$, extended by $g'(s)$ on the diagonal, has no zero on $\D\times\D$ and equals $1$ at the origin, and so does $g(s)/s$ on $\D$. Hence these functions have logarithms that are holomorphic on $\D\times\D$ (or $\D$) and vanish at the origin. With these branches, the \emph{Grunsky kernel} of $g$ is the holomorphic function on $\D\times\D$
+\begin{equation}\label{eq:kernel}
+ K_g(s,t)=\log\frac{g(s)-g(t)}{s-t}-\log\frac{g(s)}{s}-\log\frac{g(t)}{t}=\sum_{n,m\ge1}\gamma_{nm}\,s^nt^m ;
+\end{equation}
+the double series converges absolutely on $\D\times\D$ \cite[Section~2.2]{Hor90}, and it starts at $n,m\ge1$ because $K_g$ vanishes when $s=0$ or $t=0$. Its coefficients $\gamma_{nm}=\gamma_{mn}$ are the Grunsky coefficients of $g$, and the matrix
+\[
+ C(g)=\bigl(\sqrt{nm}\,\gamma_{nm}\bigr)_{n,m\ge1}
+\]
+is the \emph{Grunsky matrix} of $g$. Putting $G(\zeta)=1/g(1/\zeta)$ turns \eqref{eq:kernel} into the Grunsky kernel of a function $G$ univalent in $|\zeta|>1$, and the strong Grunsky inequality \cite{Gru39}, \cite[Theorem~3.1]{Pom75} for $G$ says that $C(g)$ is a complex symmetric operator on $\ell^2$ of norm at most $1$. In particular, for all $x,y\in\ell^2$,
+\begin{equation}\label{eq:cauchy}
+ \bigl|x^\T C(g)\,y\bigr|\le\|x\|\,\|y\| ,
+\end{equation}
+where $x^\T y=\sum_nx_ny_n$ is the bilinear (not Hermitian) product and $\|x\|^2=\sum_n|x_n|^2$. The same bound holds for every principal block of $C(g)$ and for every compression $V^\T C(g)V$ by a matrix $V$ with orthonormal columns.
+
+\subsection{The odd square root}
+For $f\in\cS$ let
+\[
+ h(s)=\sqrt{f(s^2)}=s\exp\Bigl(\tfrac12\log\frac{f(s^2)}{s^2}\Bigr)\qquad(s\in\D),
+\]
+with the logarithm that vanishes at $s=0$. Then $h$ is odd, $h(s)^2=f(s^2)$, and $h\in\cS$: if $h(s)=h(t)$ then $f(s^2)=f(t^2)$, so $t=\pm s$, and $t=-s$ forces $h(s)=-h(s)=0$, so $s=0=t$. Because $h$ is odd, $K_h(-s,-t)=K_h(s,t)$, so $\gamma_{nm}(h)=0$ unless $n+m$ is even. The Grunsky matrix of $h$ therefore splits into the block $O$ of odd indices and the block $E$ of even indices, and both are complex symmetric contractions. For $s\in\D$ put
+\[
+ a(s)=\Bigl(\frac{s^n}{\sqrt n}\Bigr)_{n\ \mathrm{odd}},\qquad a_e(s)=\Bigl(\frac{s^n}{\sqrt n}\Bigr)_{n\ \mathrm{even}},
+\]
+so that $\sum_{n,m\ \mathrm{odd}}\gamma_{nm}(h)s^nt^m=a(s)^\T O\,a(t)$, and similarly for the even indices. We also write
+\[
+ p(z)=\frac{zf'(z)}{f(z)}\qquad(z\in\D),
+\]
+which has no zero in $\D$ and equals $1$ at $z=0$, and $\log p$ for its logarithm that vanishes at $0$.\needspace{6\baselineskip}
+
+\begin{lemma}\label{lem:split}
+Let $f\in\cS$, let $h$ be its odd square root, and let $s,t\in\D$ with $z=s^2$ and $w=t^2$. Then:
+\begin{enumerate}
+\item $\displaystyle 2\,a(s)^\T O\,a(t)=K_h(s,t)-K_h(s,-t)$, and for $s\ne\pm t$
+ \[\exp\bigl(2\,a(s)^\T O\,a(t)\bigr)=\frac{h(s)-h(t)}{h(s)+h(t)}\cdot\frac{s+t}{s-t};\]
+\item $\displaystyle 2\,a_e(s)^\T E\,a_e(t)=K_h(s,t)+K_h(s,-t)=K_f(z,w)$;
+\item $\log p(z)=2\,a(s)^\T O\,a(s)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In $K_h(s,t)-K_h(s,-t)=\sum\gamma_{nm}s^nt^m(1-(-1)^m)$ only odd $m$ survive, and then only odd $n$; this is $2a(s)^\T Oa(t)$. Since $h(-t)/(-t)=h(t)/t$, the terms $\log(h(s)/s)$ and $\log(h(t)/t)$ cancel in the difference, which leaves the logarithm of the displayed product. The same computation with the sum keeps the even indices; there $h(s)^2-h(t)^2=f(z)-f(w)$, $s^2-t^2=z-w$ and $2\log(h(s)/s)=\log(f(z)/z)$, which gives (ii), because both sides of (ii) are holomorphic on $\D\times\D$, vanish at the origin, and have the same exponential. For (iii) let $t\to s$ in (i): the product tends to $s\,h'(s)/h(s)$, and differentiating $h(s)^2=f(s^2)$ gives $s\,h'(s)/h(s)=s^2f'(s^2)/f(s^2)=p(z)$. Both sides of (iii) are holomorphic in $s$ and vanish at $s=0$, so the branches agree.
+\end{proof}
+
+Comparing coefficients in (ii) shows that the even block is the Grunsky matrix of $f$ itself: $E_{2n,2m}=\sqrt{nm}\,\gamma_{nm}(f)$, that is, $E=C(f)$ after the index $2n$ is renamed $n$. With $\alpha(z)=(z^n/\sqrt n)_{n\ge1}$ this reads
+\begin{equation}\label{eq:Kf}
+ K_f(z,w)=\alpha(z)^\T C(f)\,\alpha(w)\qquad(z,w\in\D).
+\end{equation}
+
+On the circle $|z|=\frac12$, that is $|s|^2=\frac12$, the vectors $a(s)$ and $a_e(s)$ have the following norms and bilinear squares:
+\begin{equation}\label{eq:gram}
+\begin{aligned}
+ \|a(s)\|^2&=\artanh\tfrac12, & a(s)^\T a(s)&=\artanh z,\\
+ \|a_e(s)\|^2&=-\tfrac12\log\tfrac34, & a_e(s)^\T a_e(s)&=-\tfrac12\log(1-z^2).
+\end{aligned}
+\end{equation}
+These follow from $\sum_{n\ \mathrm{odd}}x^n/n=\artanh x$ and $\sum_{n\ \mathrm{even}}x^n/n=-\frac12\log(1-x^2)$, with $x=|s|^2$ or $x=s^2$.
