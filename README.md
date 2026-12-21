@@ -28,3 +28,15 @@ These results are verified in Lean 4 given the stated hypotheses described below
 
 - **Manuscript (`paper/Goel_Robinson_one_half_conjecture_v3.05.pdf` and LaTeX source in `paper/`):** Copyright (C) Dave Goel 2026. All rights reserved.
 - **Repository code and Lean 4 formalization (`lean/`, `robinson-1947-one-half-conjecture/`):** Copyright (C) Dave Goel 2026. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), and [`NOTICE`](NOTICE).
+
+<!-- TIMESTAMP_PROOFS_START -->
+## Cryptographic Timestamp Proofs
+
+Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
+
+- **`v3.05`** — [`timestamps/v3.05/TIMESTAMP_PROOF.md`](timestamps/v3.05/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3.05/SHA256SUMS.txt`](timestamps/v3.05/SHA256SUMS.txt) (152 files: PDF, source archive, lean/, supplemental files) | RFC 3161 (DigiCert): `2026-12-21 00:58:03 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-21 00:58 UTC`)
+
+Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
+
+*Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
+<!-- TIMESTAMP_PROOFS_END -->
