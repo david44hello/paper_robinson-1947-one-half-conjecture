@@ -1,0 +1,46 @@
+\documentclass[11pt]{amsart}
+\input{preamble}
+\hypersetup{pdftitle={Robinson's (1947) one-half conjecture is true},pdfauthor={Dave Goel},pdfkeywords={univalent functions, Robinson's conjecture, radius of univalence, Grunsky inequalities, computer-assisted proof}}
+\title[Robinson's one-half conjecture]{Robinson's (1947) one-half conjecture is true}
+\author{Dave Goel}
+\email{david44hello@gmail.com}
+\subjclass[2020]{Primary 30C45; Secondary 30C55, 65G30}
+\keywords{univalent function, radius of univalence, Robinson's conjecture, Grunsky inequalities, interval arithmetic}
+\date{}
+\newif\iflong \longfalse
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\enlargethispage{24pt}
+\begin{center}\vspace{-1.2\baselineskip}\small \href{https://doi.org/10.5281/zenodo.23953160}{November 4, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/RMRMZ.UMGKY}{mathpreprints.org/RMRMZ.UMGKY}\end{center}\vspace{0.3\baselineskip}
+
+\begin{abstract}
+Let $\cS$ be the class of univalent functions $f(z)=z+a_2z^2+\cdots$ in the unit disc. In 1947 Robinson asked for the largest $r$ such that $\Gamma f=\frac12(f+zf')$ is univalent in $|z|<r$ for every $f\in\cS$. Robinson proved $r\ge0.38$, observed that the Koebe function gives $r\le\frac12$, and conjectured $r=\frac12$. Barnard proved $r\ge0.49$ in 1978. We prove Robinson's conjecture: for every $f\in\cS$, $\Gamma f$ is injective on the closed disc $|z|\le\frac12$. By the argument principle it suffices to show that $Q_f(z,w)=1+(zf'(z)-wf'(w))/(f(z)-f(w))$ does not vanish for distinct $z,w$ with $|z|=|w|=\frac12$; we prove that $\re Q_f>0$ there. For $z$ and $w$ close together we compare the Koebe transform of $f$ at their midpoint with a rotated and dilated Koebe function, using the area theorem and de Branges' theorem. For the other pairs we express $Q_f$ through the Grunsky matrix of the odd square root of $f$ and reduce the problem, by the minimum principle, to inequalities in at most four real variables. Both parts end in finite computations in exact rational or rigorous interval arithmetic.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-04, 22:37 UTC} --- v2.00: \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v2.00}{GitHub v2.00}
+\item \textbf{2026-11-16, 21:39 UTC} --- v3.03: \href{https://doi.org/10.5281/zenodo.23953160}{doi:10.5281/zenodo.23953160} (latest \href{https://doi.org/10.5281/zenodo.23953159}{23953159}) $\cdot$ \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v3.03}{GitHub v3.03}
+\item \textbf{2026-11-17, 05:02 UTC} --- v3.04: \href{https://doi.org/10.5281/zenodo.24297234}{doi:10.5281/zenodo.24297234} $\cdot$ \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v3.04}{GitHub v3.04}
+\item \textbf{2026-12-21, 00:58 UTC} --- v3.05: \href{https://doi.org/10.5281/zenodo.25467382}{doi:10.5281/zenodo.25467382} $\cdot$ \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v3.05}{GitHub v3.05}
+\item \textbf{2026-12-23, 04:21 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25551577}{doi:10.5281/zenodo.25551577} $\cdot$ \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v4}{GitHub v4}
+\end{itemize}
+An expanded version of this paper, with further results, is~\cite{Goel26}, at \url{https://doi.org/10.5281/zenodo.23953148}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v3.04/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 117 of 153 checked statements are proved unconditionally (Lemmas~2.1, 2.3, 4.2, 4.3, 4.7, 5.3, 5.4, 7.2, and~8.1, Propositions~2.5 and~5.2, for given Grunsky coefficients Lemmas~3.1 and~6.3 and Proposition~5.1, Corollary~5.5, Remark~5.6, Parts~i and~iv of~Lemma~4.4, Parts~i and~ii of~Lemma~4.5, Part~i of~Proposition~7.5, and single proof steps, among them the last steps of~Propositions~6.1 and~7.1 from bounds of the second group), and 36 (Theorems~1.1 and~1.2, Propositions~2.4, 4.1, 6.1, and~7.1, Lemmas~2.2, 4.6, 7.3, 7.4, and~7.6, the other parts of~Lemmas~4.4 and~4.5 and of~Proposition~7.5, Remark~8.2, and single proof steps) are proved from six cited theorems, namely the argument principle and the Jordan curve theorem, de~Branges' theorem, the area theorem, Grunsky's inequality, and the expansion of functions of two variables into power series, and from fourteen bounds that the programs of this paper enclose, for~Lemmas~4.8, 6.2, 6.4, and~7.6, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Lemmas~4.8, 6.2, and~6.4 are not formalized as stated.}
+\input{sec_01_intro}
+\input{sec_02_reduction}
+\input{sec_03_tools}
+\input{sec_04_near}
+\input{sec_05_grunsky_q}
+\input{sec_06_far}
+\input{sec_07_middle}
+\input{sec_08_proof}
+\section*{Data and code availability}
+The programs of Sections~\ref{sec:near}, \ref{sec:far} and~\ref{sec:middle}, their input data and their outputs are in the repository \cite{Repo}.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

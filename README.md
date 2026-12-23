@@ -2,31 +2,27 @@
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
 
-## Preprint
+**Version:** v4  
+**Permanent record:** https://mathpreprints.org/RMRMZ.UMGKY  
+**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25551577  
+**Preprint (Zenodo, all versions):** https://doi.org/10.5281/zenodo.23953159
 
-- **Focused edition (`v3.05`, 27 pages):** [Goel_Robinson_one_half_conjecture_v3.05.pdf](paper/Goel_Robinson_one_half_conjecture_v3.05.pdf) · [Goel_Robinson_one_half_conjecture_v3.05.tex](paper/Goel_Robinson_one_half_conjecture_v3.05.tex)
-- **Focused edition Zenodo DOI (latest concept):** https://doi.org/10.5281/zenodo.23953159 (`v3.05`: https://doi.org/10.5281/zenodo.25467382)
 - **Expanded companion (with further results):** https://doi.org/10.5281/zenodo.23953148
-- **Timestamp proofs:** [`timestamps/`](https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/main/timestamps)
 
 ## Lean 4 Verification
 
-These results are verified in Lean 4 given the stated hypotheses described below, checked with `lake comparator` using `nanoda` 0.4.32 (153 selected statements on tag `v3.04`: [`lean/`](https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v3.04/lean)):
-
-- Of `153` checked statements (covering Theorem 1.1 on closed half-disc injectivity and sharpness and Theorem 1.2 on strict positivity), `117` are proved outright in Lean 4 using only Lean's three standard axioms (zero custom axioms).
-- The remaining `36` follow from explicit external hypotheses consisting of six cited classical theorems (the argument principle, the Jordan curve theorem, de Branges' theorem, the area theorem, Grunsky's inequality, and bidisc power-series bounds; Theorem 1.2 uses the latter four while Theorem 1.1 adds the first two) together with fourteen computer-checked numerical bounds covering Lemmas 4.8, 6.2, 6.4, and 7.6 (archived in [`robinson-1947-one-half-conjecture/`](robinson-1947-one-half-conjecture/) and verified outside Lean).
-- On tag `v3.04`, the standalone `lake comparator` check using `nanoda` 0.4.32 covers all `153` selected statements from the archived comparison roster.
+Lean 4 source: https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v3.04/lean (checked with `lake comparator` using `nanoda` 0.4.32). 117 of 153 checked statements are proved unconditionally (Lemmas 2.1, 2.3, 4.2, 4.3, 4.7, 5.3, 5.4, 7.2, and 8.1, Propositions 2.5 and 5.2, for given Grunsky coefficients Lemmas 3.1 and 6.3 and Proposition 5.1, Corollary 5.5, Remark 5.6, Parts i and iv of Lemma 4.4, Parts i and ii of Lemma 4.5, Part i of Proposition 7.5, and single proof steps, among them the last steps of Propositions 6.1 and 7.1 from bounds of the second group), and 36 (Theorems 1.1 and 1.2, Propositions 2.4, 4.1, 6.1, and 7.1, Lemmas 2.2, 4.6, 7.3, 7.4, and 7.6, the other parts of Lemmas 4.4 and 4.5 and of Proposition 7.5, Remark 8.2, and single proof steps) are proved from six cited theorems, namely the argument principle and the Jordan curve theorem, de Branges' theorem, the area theorem, Grunsky's inequality, and the expansion of functions of two variables into power series, and from fourteen bounds that the programs of this paper enclose, for Lemmas 4.8, 6.2, 6.4, and 7.6, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Lemmas 4.8, 6.2, and 6.4 are not formalized as stated.
 
 ## Repository Contents
 
-- [`paper/`](paper/) — Focused edition `v3.05` manuscript PDF (`Goel_Robinson_one_half_conjecture_v3.05.pdf`, 27 pages) and complete LaTeX source (`Goel_Robinson_one_half_conjecture_v3.05.tex`, sections, figures, and bibliography).
+- [`paper/`](paper/) — the preprint `Goel_Robinson_one_half_conjecture_v4.pdf` (27 pages) and its LaTeX source (`Goel_Robinson_one_half_conjecture_v4.tex`, sections, figures, and bibliography).
 - [`lean/`](lean/) — Lean 4 formalization of Theorems 1.1 and 1.2 and the other claims of the paper (74 files, preserved byte-identically from tag `v3.04`).
 - [`robinson-1947-one-half-conjecture/`](robinson-1947-one-half-conjecture/) — programs, data, and `MANIFEST.sha256` for the paper's computer-checked inequalities (75 files, preserved byte-identically from tag `v3.04`).
 - [`timestamps/`](timestamps/) — cryptographic timestamp proofs (`RFC 3161` + `OpenTimestamps`).
 
 ## Rights
 
-- **Manuscript (`paper/Goel_Robinson_one_half_conjecture_v3.05.pdf` and LaTeX source in `paper/`):** Copyright (C) Dave Goel 2026. All rights reserved.
+- **Manuscript (`paper/Goel_Robinson_one_half_conjecture_v4.pdf` and LaTeX source in `paper/`):** Copyright (C) Dave Goel 2026. All rights reserved.
 - **Repository code and Lean 4 formalization (`lean/`, `robinson-1947-one-half-conjecture/`):** Copyright (C) Dave Goel 2026. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), and [`NOTICE`](NOTICE).
 
 <!-- TIMESTAMP_PROOFS_START -->
