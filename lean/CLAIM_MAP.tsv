@@ -1,0 +1,29 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1.1: Gamma f is injective on the closed disc of radius 1/2 for every f in S, and for the Koebe function and 1/2 < r <= 1 it is not injective on |z| < r	Section 1	Robinson.theorem_1_1	PROVED GIVEN Check_7_6_i, Check_7_6_ii	Lemmas 7.6(i) and 7.6(ii) of the paper are hypotheses. They are checked by computer outside Lean. The sharpness, for the Koebe function and radii up to 1, has no hypothesis.	yes
+Theorem 1.2: Re Q_f(z, w) > 0 for distinct z, w with |z| = |w| = r and 0 < r <= 1/2	Section 1	Robinson.theorem_1_2	PROVED GIVEN Check_7_6_i, Check_7_6_ii	Lemmas 7.6(i) and 7.6(ii) of the paper are hypotheses. They are checked by computer outside Lean.	yes
+Proposition 4.1: Re Q_f >= sin^2(theta/2)/80 for 0 < theta <= theta_0 = 2 arcsin(17/40)	Section 4	Robinson.proposition_4_1	PROVED	No hypothesis from the literature and no computer check. Lemma 4.8 is proved in Lean, the theorem of de Branges is not used.	yes
+Proposition 6.1: Re Q_f > 1/2000 for theta from 135 to 180 degrees	Section 6	Robinson.proposition_6_1	PROVED	No hypothesis from the literature and no computer check. Lemmas 6.2 and 6.4 are proved in Lean.	yes
+Proposition 7.1: Re Q_f > 0 for theta from 50.3 to 135 degrees	Section 7	Robinson.proposition_7_1	PROVED GIVEN Check_7_6_i, Check_7_6_ii	Lemmas 7.6(i) and 7.6(ii) of the paper are hypotheses. They are checked by computer outside Lean.	yes
+Remark 8.2: Re Q_f(z, w) >= sin^2(theta/2)/80 for 0 < theta <= theta_0, and Re Q_f(z, w) > 1/2000 for theta from 135 to 180 degrees, for all pairs z, w at angular distance theta on a circle of radius 0 < r <= 1/2	Section 8	Robinson.remark_8_2	PROVED	No hypothesis from the literature and no computer check. The middle range of the remark is Proposition 7.1.	yes
+The area theorem for functions that are univalent in |z| > 1	Section 3	Robinson.PlaneDegree.area_theorem	PROVED	Not compared. The paper cites it. Four files of the proof are from the public library https://github.com/openai/math (Apache License 2.0).	no
+The strong Grunsky inequality for functions that are univalent in |z| > 1	Section 3	Robinson.PlaneDegree.strong_grunsky_inequality	PROVED	Not compared. The paper cites it. The Faber polynomials bring it from the same inequality as the area theorem.	no
+Sections 3.3 and 5.1: the odd square root of f, its Grunsky coefficients, and the symmetric contraction O_2	Sections 3 and 5	Robinson.grunsky_data	PROVED	Not compared. Existence, uniqueness, symmetry and parity of the coefficients, and the bound of the norm of O_2.	no
+Proposition 5.1: Q_f at the normalized pair is Q_rel(O_2) for 0 < theta <= pi	Section 5	Robinson.proposition_5_1	PROVED	Not compared. No hypothesis from the literature.	no
+Proposition 5.2: the real part of a function that is holomorphic near the ball of symmetric contractions has its minimum at a symmetric unitary matrix	Section 5	Robinson.proposition_5_2	PROVED	Not compared. No hypothesis from the literature. Takagi's factorization is proved for 2 x 2 matrices.	no
+Corollary 5.5: positivity on the half chart of symmetric unitary matrices gives positivity on the whole ball	Section 5	Robinson.corollary_5_5	PROVED	Not compared. No hypothesis from the literature. The function commutes with complex conjugation.	no
+Lemma 7.3: U(O_2) and R(O_2) through the even block of the Grunsky matrix	Section 7	Robinson.lemma_7_3	PROVED	Not compared. The Grunsky inequality fixes the branch of a logarithm, as in the paper.	no
+Lemma 7.4: |lambda i U(O_2) - mu R(O_2)| <= C_P(theta) for every positive definite P	Section 7	Robinson.lemma_7_4	PROVED	Not compared. 	no
+Proposition 7.5, second part: Re F(O_2) <= Re Q_f	Section 7	Robinson.proposition_7_5_ii	PROVED	Not compared. The first part of the proposition is in the library.	no
+Lemma 4.8: the inequalities on 256 cells	Section 4	Robinson.Cells.lemma_4_8	PROVED	Not compared. Lean's kernel computes the inequalities with rational numbers. Pi_- is the second of the two lower bounds in Lemma 4.6, which makes the inequalities sharper than the printed ones.	no
+Lemma 6.2: the inequality for the sector	Section 6	Robinson.Proofs.lem_6_2_proved	PROVED	Not compared. After a proof by another mathematician (private communication, 2026).	no
+Lemma 6.4: the bound for the remainder	Section 6	Robinson.Proofs.lem_6_4_proved	PROVED	Not compared. After a proof by another mathematician (private communication, 2026).	no
+Lemma 4.4(ii): |Pi_o(iy) - 1| <= sigma(y)	Section 4	Robinson.Paper.lem_4_4_ii	PROVED GIVEN DeBrangesTheorem	Not compared. No other theorem of the library uses it.	no
+Lemma 5.3: the chart of symmetric unitary matrices	Section 5	Robinson.Paper.lem_5_3	PROVED	Not compared. 	no
+Remark 5.6: the relaxation is negative at 60 degrees for one symmetric unitary matrix	Section 5	Robinson.Paper.rem_5_6	PROVED	Not compared. 	no
+Proposition 7.5, first part: F is holomorphic near the ball and commutes with conjugation	Section 7	Robinson.Paper.prop_7_5_i	PROVED	Not compared. 	no
+Lemma 8.1: theta_0 is larger than 50.3 degrees	Section 8	Robinson.Paper.lem_8_1	PROVED	Not compared. 	no
+Lemma 7.6(i) from the first five bands of Table 3	Section 7	Robinson.check_7_6_i_of_bands	PROVED GIVEN the five bands	Not compared. 	no
+Lemma 7.6(ii) from the last six bands of Table 3	Section 7	Robinson.check_7_6_ii_of_bands	PROVED GIVEN the six bands	Not compared. 	no
+Lemma 7.6(i): Phi_F > 0 for 50.3 to 90 degrees	Section 7		CHECKED BY COMPUTER	Interval arithmetic, outside Lean. Hypothesis Check_7_6_i.	no
+Lemma 7.6(ii): Phi_rel > 0 for 90 to 135 degrees	Section 7		CHECKED BY COMPUTER	Interval arithmetic, outside Lean. Hypothesis Check_7_6_ii.	no
+The theorem of de Branges	Section 3		PUBLISHED THEOREM	Not proved and not needed. Only Lemma 4.4(ii) in the library has it as a hypothesis.	no
