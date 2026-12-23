@@ -1,0 +1,10 @@
+Copyright (C) Dave Goel 2026--now.
+
+This product includes software of the library openai/math (https://github.com/openai/math), commit
+25d68c071b4859f800ddbe07a3d51f37830104d2, licensed under the Apache License, Version 2.0 (LICENSE):
+
+- lean/Robinson/PlaneDegree/LogIncrement.lean, Degree.lean and UnivalentArea.lean: the files with the same names in
+  lean/OAI/Analysis/IntegralMeans/.
+- lean/Robinson/PlaneDegree/InjectiveDeriv.lean: five lemmas of lean/OAI/Analysis/StrictMeans/DiskAutomorphisms.lean.
+
+Only the lines of the module system, the imports and the comments at the top were changed.
