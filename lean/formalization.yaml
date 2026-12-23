@@ -1,0 +1,184 @@
+version: v0.4
+project:
+  name: >-
+    Robinson's (1947) one-half conjecture is true
+  description: >-
+    Six compared theorems of the paper: Theorems 1.1 and 1.2, Propositions 4.1, 6.1 and 7.1, and Remark 8.2. S
+    is the class of functions f that are holomorphic and injective in the unit disc with f(0) = 0 and f'(0) =
+    1, Gamma f = (f + z f')/2, Q_f(z,w) = 1 + (z f'(z) - w f'(w))/(f(z) - f(w)), and z_t = exp(i t/2)/2.
+    (Hypotheses) The two parts of Lemma 7.6 of the paper, which are checked by computer outside Lean, are
+    named hypotheses (interval arithmetic for two explicit functions of four real variables). Lean has not
+    computed them. So the conjecture is proved from these two statements, not without hypotheses. No published
+    theorem is assumed. (Theorem 1.1) Given both, Gamma f is injective on |z| <= 1/2 for every f in S. Without
+    hypothesis: the Koebe function k is in S, and Gamma k is not injective on |z| < r for 1/2 < r <= 1.
+    (Theorem 1.2) Given both, Re Q_f(z,w) > 0 for every f in S and distinct z, w with |z| = |w| = r, 0 < r <=
+    1/2. (Proposition 4.1) Without hypothesis: Re Q_f(z_t, conj z_t) >= sin^2(t/2)/80 for every f in S and 0 <
+    t <= 2 arcsin(17/40). (Proposition 6.1) Without hypothesis: Re Q_f(z_t, conj z_t) > 1/2000 for every f in
+    S and t from 135 to 180 degrees. (Proposition 7.1) Given Lemmas 7.6(i) and 7.6(ii), Re Q_f(z_t, conj z_t)
+    > 0 for every f in S and t from 50.3 to 135 degrees. (Remark 8.2) For every f in S and z, w at angular
+    distance t on a circle of radius r, 0 < r <= 1/2, without hypothesis: Re Q_f(z,w) >= sin^2(t/2)/80 for 0
+    < t <= 2 arcsin(17/40), and Re Q_f(z,w) > 1/2000 for t from 135 to 180 degrees. (In the library, not
+    compared) The area theorem and the strong Grunsky inequality for functions G univalent in |z| > 1 with
+    G(z) = z + b_0 + b_1/z + ..., for 0 < t <= pi the formula Q_f(z_t, conj z_t) = Q_rel(O_2) with a 2 x 2
+    compression O_2 of the Grunsky matrix of the odd square root of f, the reduction to symmetric unitary
+    matrices, the bound from the even block, and Lemma 4.8, whose inequalities on 256 cells Lean's kernel
+    computes. The step from Theorem 1.2 to Theorem 1.1 uses the minimum principle and the open mapping
+    theorem.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.CV]
+  msc2020: [30C45, 30C55, 65G30]
+sources:
+- title: "Robinson's (1947) one-half conjecture is true"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.23953159
+  type: paper
+  location: https://doi.org/10.5281/zenodo.23953159
+  relationship: formalizes
+  note: >-
+    Preprint, first version November 4, 2026. The formalization covers Theorems 1.1 and 1.2 and the steps that the
+    description lists, with the numbers of version 4. The two parts of Lemma 7.6 are checked by computer
+    outside Lean and are hypotheses.
+- title: "A proof of the Bieberbach conjecture"
+  authors: [Louis de Branges]
+  id: 10.1007/BF02392821
+  type: article
+  location: https://doi.org/10.1007/BF02392821
+  relationship: background
+  note: >-
+    Acta Mathematica 154 (1985), 137-152. The paper cites the inequality on page 137. No compared theorem needs it. Only
+    Lemma 4.4(ii) in the library has it as a hypothesis.
+- title: "Some remarks on conformal representation"
+  authors: [T. H. Gronwall]
+  id: 10.2307/1968044
+  type: article
+  location: https://doi.org/10.2307/1968044
+  relationship: background
+  note: >-
+    Annals of Mathematics (2) 16 (1914/15), 72-76. The area theorem, in the form of Theorem 2.1 of I. Hotta, Loewner
+    theory for quasiconformal extensions: old and new, arXiv:1402.6006. It is proved here.
+- title: "Koeffizientenbedingungen für schlicht abbildende meromorphe Funktionen"
+  authors: [Helmut Grunsky]
+  id: 10.1007/BF01580272
+  type: article
+  location: https://doi.org/10.1007/BF01580272
+  relationship: background
+  note: >-
+    Mathematische Zeitschrift 45 (1939), 29-61. The strong Grunsky inequality, in the form of Ch. Pommerenke, Univalent
+    Functions, Vandenhoeck and Ruprecht, 1975, Theorem 3.1. It is proved here.
+- title: "Univalent majorants"
+  authors: [Raphael M. Robinson]
+  id: 10.1090/S0002-9947-1947-0019114-6
+  type: article
+  location: https://doi.org/10.1090/S0002-9947-1947-0019114-6
+  relationship: background
+  note: >-
+    Transactions of the American Mathematical Society 61 (1947), 1-35. The conjecture is on page 18.
+related_formalizations:
+- id: https://github.com/openai/math
+  relationship: builds-on
+  note: >-
+    A public library, Apache License 2.0, commit 25d68c071b4859f800ddbe07a3d51f37830104d2. Four files in
+    lean/Robinson/PlaneDegree are from it (winding numbers, areas of images, the derivative of an injective function). The
+    proofs of the area theorem and of the strong Grunsky inequality use them.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Robinson's (1947) one-half conjecture is true
+  abstract: >-
+    Let S be the class of functions f(z) = z + a_2 z^2 + ... that are holomorphic and injective in the unit
+    disc. In 1947 R. M. Robinson asked for the largest r such that (f + z f')/2 is injective in |z| < r for
+    every f in S. Robinson proved r >= 0.38, observed that the Koebe function gives r <= 1/2, and conjectured
+    r = 1/2. Barnard proved r >= 0.49 in 1978. The paper proves the conjecture. This entry formalizes its two
+    main theorems and the lower bounds for small, middle and large angles from which they follow. The library
+    also proves the formula that expresses a difference quotient through a 2 x 2 compression of the Grunsky
+    matrix, and the reduction to symmetric unitary matrices. The proofs are given Lemma 7.6 of the paper,
+    which is checked by computer outside Lean. The area theorem, the strong Grunsky inequality and Lemma 4.8,
+    a computation on 256 cells, are proved in Lean. The theorem of de Branges, which the paper cites, is not
+    needed.
+status:
+  scope: >-
+    Partial: Theorems 1.1 and 1.2, Propositions 4.1, 6.1 and 7.1 and Remark 8.2 of the paper. Known gaps:
+    Lemma 7.6(i) (hypothesis Check_7_6_i) and Lemma 7.6(ii) (hypothesis Check_7_6_ii) of the paper are checked
+    by computer outside Lean and are not proved in Lean. Theorem 1.2, the first part of Theorem 1.1 and
+    Proposition 7.1 use both. Propositions 4.1 and 6.1, Remark 8.2 and the sharpness in Theorem 1.1 have no
+    hypothesis. The theorem of de Branges, which the paper cites, is not proved and not needed. Only Lemma
+    4.4(ii) in the library has it as a hypothesis (DeBrangesTheorem). Proved in the library and not compared:
+    the area theorem, the strong Grunsky inequality, the existence and uniqueness of the Grunsky coefficients,
+    Propositions 5.1, 5.2 and 7.5, Corollary 5.5, Remark 5.6, Lemmas 4.8, 5.3, 6.2, 6.4, 7.3, 7.4 and 8.1, and
+    the other lemmas of Sections 2 to 8 except Lemma 2.2. Lemma 2.2, on functions that are injective on one
+    circle, is not proved. For Theorem 1.1 Lean uses another statement in its place, for functions that are
+    injective on every circle up to the radius and have no critical point inside. Proposition 2.4, the
+    reduction to one pair of points, has no statement of its own. Its steps are part of the proofs of Theorems
+    1.1 and 1.2. The middle range of Remark 8.2 is Proposition 7.1. Not in Lean: the comparison with earlier
+    results in the introduction, the figures and the tables. CLAIM_MAP.tsv and WHAT_TO_READ.md give the
+    details.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Lemmas 7.6(i) and 7.6(ii) of the paper are hypotheses and not theorems. The paper proves them by computer.
+    Theorem 1.1 is proved from Theorem 1.2 by the minimum principle, the open mapping theorem and compactness,
+    where the paper uses the argument principle and the Jordan curve theorem. The area theorem and the strong
+    Grunsky inequality, which the paper cites, are proved in the library. The theorem of de Branges, which the
+    paper uses for one of two lower bounds in Lemma 4.6, is not used: the other bound is enough. A function on
+    the unit disc is a function on the complex plane of which only the values on the disc are used. Angles in
+    the names of ranges are in degrees. The sharpness in Theorem 1.1 is stated for radii up to 1.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Robinson
+  statements:
+  - source: "Theorem 1.1: Gamma f is injective on the closed disc of radius 1/2 for every f in S, and for the Koebe function and 1/2 < r <= 1 it is not injective on |z| < r. Proved given Check_7_6_i, Check_7_6_ii."
+    lean: Robinson.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2: Re Q_f(z, w) > 0 for every f in S and distinct z, w with |z| = |w| = r and 0 < r <= 1/2. Proved given Check_7_6_i, Check_7_6_ii."
+    lean: Robinson.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 4.1: Re Q_f >= sin^2(theta/2)/80 for every f in S and 0 < theta <= theta_0 = 2 arcsin(17/40). Proved."
+    lean: Robinson.proposition_4_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 6.1: Re Q_f > 1/2000 for every f in S and theta from 135 to 180 degrees. Proved."
+    lean: Robinson.proposition_6_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 7.1: Re Q_f > 0 for every f in S and theta from 50.3 to 135 degrees. Proved given Check_7_6_i, Check_7_6_ii."
+    lean: Robinson.proposition_7_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Remark 8.2: Re Q_f(z, w) >= sin^2(theta/2)/80 for 0 < theta <= theta_0, and Re Q_f(z, w) > 1/2000 for theta from 135 to 180 degrees, for every f in S and all pairs z, w at angular distance theta on a circle of radius 0 < r <= 1/2. Proved."
+    lean: Robinson.remark_8_2
+    module: RegistryChallenge
+    status: proved

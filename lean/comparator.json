@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "Robinson.theorem_1_1",
+    "Robinson.theorem_1_2",
+    "Robinson.proposition_4_1",
+    "Robinson.proposition_6_1",
+    "Robinson.proposition_7_1",
+    "Robinson.remark_8_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
