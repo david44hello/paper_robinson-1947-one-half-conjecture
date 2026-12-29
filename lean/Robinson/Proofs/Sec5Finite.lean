@@ -1,15 +1,9 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-module
-
-public import Robinson.Defs.Objects
-
-/-!
-# Elementary facts of Section 5
-
-The coordinates `l₁₁`, `l₂₁`, `l₂₂`, the function `Q_rel`, its symmetry, and Remark 5.6.
+/-
+Robinson/Proofs/Sec5Finite.lean — proofs of sec5_s_sq, sec5_coords, sec5_tan_identity,
+sec5_qrel_algebra, sec5_chi_qrel_entire, lem_5_4_qrel, rem_5_6.
+Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-
-@[expose] public section
+import Robinson.Defs.Matrix2
 
 namespace Robinson.Proofs
 
@@ -861,8 +855,7 @@ private theorem rem_5_6_neg_form :
       -0.0785 < (Qrel (deg 60)
         (-!![(Real.cos 0.535 : ℂ), (Real.sin 0.535 : ℂ); (Real.sin 0.535 : ℂ), -(Real.cos 0.535 : ℂ)])).re ∧
       (Qrel (deg 60)
-        (-!![(Real.cos 0.535 : ℂ), (Real.sin 0.535 : ℂ); (Real.sin 0.535 : ℂ), -(Real.cos 0.535 : ℂ)])).re < -0.0775 :=
-            by
+        (-!![(Real.cos 0.535 : ℂ), (Real.sin 0.535 : ℂ); (Real.sin 0.535 : ℂ), -(Real.cos 0.535 : ℂ)])).re < -0.0775 := by
   have hθ0 : 0 < deg 60 := by rw [deg60]; positivity
   have hθπ : deg 60 ≤ Real.pi := by rw [deg60]; linarith [Real.pi_pos]
   obtain ⟨h11pos, h22pos, h11, h21, hsum⟩ := sec5_coords_proved (deg 60) hθ0 hθπ
@@ -890,8 +883,7 @@ theorem rem_5_6_proved :
       -0.0785 < (Qrel (deg 60)
         (!![-(Real.cos 0.535 : ℂ), -(Real.sin 0.535 : ℂ); -(Real.sin 0.535 : ℂ), (Real.cos 0.535 : ℂ)])).re ∧
       (Qrel (deg 60)
-        (!![-(Real.cos 0.535 : ℂ), -(Real.sin 0.535 : ℂ); -(Real.sin 0.535 : ℂ),
-            (Real.cos 0.535 : ℂ)])).re < -0.0775 := by
+        (!![-(Real.cos 0.535 : ℂ), -(Real.sin 0.535 : ℂ); -(Real.sin 0.535 : ℂ), (Real.cos 0.535 : ℂ)])).re < -0.0775 := by
   have h := rem_5_6_neg_form
   rw [rem_matrix_eq] at h
   exact h

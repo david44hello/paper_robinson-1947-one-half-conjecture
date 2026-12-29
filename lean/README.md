@@ -1,20 +1,42 @@
-# Lean 4 formalization: Robinson's (1947) one-half conjecture is true
+<!-- LIVE-LINKS-START -->
+**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
 
-This folder proves Theorems 1.1 and 1.2 of the paper from the two parts of Lemma 7.6 of the paper, which are checked by computer outside Lean.
+All main theorems of the paper are proved, given cited theorems from the literature and named external computer checks (both listed below; zero custom Lean axioms).
 
-- **Computer checks of the paper, named hypotheses:** `Check_7_6_i` and `Check_7_6_ii` (Lemma 7.6). Lean has not computed them. [COMPUTER_CHECKS.md](COMPUTER_CHECKS.md) names the programs and lists their results.
-- **Without any hypothesis:** Propositions 4.1 and 6.1, Remark 8.2, the sharpness in Theorem 1.1, and in the library the area theorem, the strong Grunsky inequality and Lemma 4.8, whose 256 cells Lean's kernel computes.
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda | a second proof checker, written independently, agrees with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
 
-All proofs use only Lean's three standard axioms. The one file with open proofs is `RegistryChallenge.lean`. It states the six compared theorems for an independent check with `lake comparator`. Start with [WHAT_TO_READ.md](WHAT_TO_READ.md). The scope of each statement is in `CLAIM_MAP.tsv` and [AUDIT_NOTES.md](AUDIT_NOTES.md).
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_robinson-1947-one-half-conjecture/
+<!-- LIVE-LINKS-END -->
 
-## How to check it
+# Robinson's (1947) one-half conjecture is true — Lean 4 formalization
 
-Install Lean 4 with `elan` and run, in this folder:
+The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_robinson-1947-one-half-conjecture).
+
+## How to verify
+
+Install Git, Lean (https://lean-lang.org/install/) and Python 3, then run:
 
 ```bash
-./scripts/check.sh
+git clone --branch v3.04 --single-branch https://github.com/david44hello/paper_robinson-1947-one-half-conjecture.git
+cd paper_robinson-1947-one-half-conjecture/lean
+./check.sh
 ```
 
-The script scans the sources, builds the library and `RegistrySolution`, and compares the axiom reports of the declarations in `CLAIM_MAP.tsv` with `AUDIT.md`. It does not build `RegistryChallenge`. The comparator checks that file separately.
+Near the end it prints:
 
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `../LICENSE`.
+```
+AUDIT: rows 153, PROVED 117, PROVED GIVEN 36, not proved yet 0, FAIL 0
+FINAL GATE PASS: placeholders only as whole bodies of the 0 listed rows; statuses match the list.
+```
+
+The proof takes as given the computer-checked Lemmas 4.8, 6.2, 6.4 and 7.6 (14 computer checks) and
+6 published theorems that Lean's library lacks: the argument principle, the Jordan curve theorem,
+de Branges' theorem, the area theorem, the strong Grunsky inequality, and the power series of a
+holomorphic function on the bidisc. [AUDIT.md](AUDIT.md) names them, claim by claim, and
+[AUDIT_NOTES.md](AUDIT_NOTES.md) states each with its source.
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

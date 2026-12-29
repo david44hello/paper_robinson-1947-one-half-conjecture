@@ -1,16 +1,9 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-module
-
-public import Robinson.Defs.Basic
-public import Robinson.Defs.Grunsky
-
-/-!
-# Proof of Lemma 3.1
-
-Also the sums over the odd and the even block, and the formula `K_f(z, w) = α(z)ᵀ C(f) α(w)`.
+/-
+Robinson/Proofs/Lem31.lean — proofs of sec3_block_sums, lem_3_1_i, lem_3_1_ii, lem_3_1_iii, eq_Kf.
+Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-
-@[expose] public section
+import Robinson.Defs.Basic
+import Robinson.Defs.Grunsky
 
 namespace Robinson.Proofs
 
@@ -240,7 +233,7 @@ theorem root_mul_deriv {f h : ℂ → ℂ} (hf : InS f) (hh : IsOddRoot f h) {s 
   have hdf : DifferentiableAt ℂ f (s ^ 2) :=
     hf.differentiableOn.differentiableAt (isOpen_ball.mem_nhds (sq_in_ball hs))
   have h1 := hdh.hasDerivAt.fun_pow 2
-  have h2 := hdf.hasDerivAt.comp s (h := fun x => x ^ 2) (hasDerivAt_pow 2 s)
+  have h2 := hdf.hasDerivAt.comp s (hasDerivAt_pow 2 s)
   have heq : (fun x => f (x ^ 2)) =ᶠ[𝓝 s] (fun x => h x ^ 2) := by
     filter_upwards [isOpen_ball.mem_nhds hs] with x hx
     exact (hh.2.2.1 x hx).symm
@@ -342,8 +335,7 @@ theorem kq_mul {f h : ℂ → ℂ} (hf : InS f) (hh : IsOddRoot f h) {s t : ℂ}
   have h2 : s + t ≠ 0 := fun e => hst' (by linear_combination e)
   have h3 : s ^ 2 - t ^ 2 ≠ 0 := sub_ne_zero.2 hsq
   unfold kernelQuot
-  rw [ite_eq_right hst, ite_eq_right hst', ite_eq_right hsq, quotA_neg hh ht, hh.2.1 t ht, ← quotA_sq hh hs,
-      ← quotA_sq hh ht,
+  rw [ite_eq_right hst, ite_eq_right hst', ite_eq_right hsq, quotA_neg hh ht, hh.2.1 t ht, ← quotA_sq hh hs, ← quotA_sq hh ht,
     ← hh.2.2.1 s hs, ← hh.2.2.1 t ht, sub_neg_eq_add, sub_neg_eq_add]
   generalize (if s = 0 then 1 else s / h s) = A
   generalize (if t = 0 then 1 else t / h t) = B
@@ -362,8 +354,7 @@ theorem kq_diag_ratio {f h : ℂ → ℂ} (hf : InS f) (hh : IsOddRoot f h) {s :
     have h2s : s + s ≠ 0 := by rw [← two_mul]; exact mul_ne_zero two_ne_zero h0
     unfold kernelQuot pfun
     rw [ite_eq_left (rfl : s = s), ite_eq_right hss, ite_eq_right h0, ite_eq_right (neg_ne_zero.2 h0),
-      ite_eq_right (pow_ne_zero 2 h0), hh.2.1 s hs, hdf, ← hh.2.2.1 s hs, sub_neg_eq_add, sub_neg_eq_add,
-          neg_div_neg_eq]
+      ite_eq_right (pow_ne_zero 2 h0), hh.2.1 s hs, hdf, ← hh.2.2.1 s hs, sub_neg_eq_add, sub_neg_eq_add, neg_div_neg_eq]
     field_simp
 
 /-! ## The parity of the Grunsky coefficients of the odd root -/
@@ -601,7 +592,7 @@ end Lem31
 
 open Lem31
 
-/-! ## The statements of the paper -/
+/-! ## The rows -/
 
 set_option linter.unusedVariables false in
 theorem sec3_block_sums_proved (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h) (γ : ℕ → ℕ → ℂ)

@@ -1,17 +1,10 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-module
-
-public import Robinson.Defs.Objects
-public import Robinson.ComputerChecked
-public import Robinson.Proofs.Arith
-
-/-!
-# Proofs of Lemma 7.2 and Proposition 7.5(i)
-
-Also Lemma 7.6 from the eleven bands.
+/-
+Robinson/Proofs/Sec7Hol.lean — proofs of lem_7_2, sec7_UR_zero, prop_7_5_i, lem_7_6_i, lem_7_6_ii.
+Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-
-@[expose] public section
+import Robinson.Defs.Matrix2
+import Robinson.ComputerChecked
+import Robinson.Proofs.Arith
 
 namespace Robinson.Proofs
 
@@ -19,16 +12,36 @@ open Robinson Complex Metric Filter Topology
 open ComplexConjugate
 open scoped Matrix
 
-/-! ## Lemma 7.6: the eleven bands cover the two ranges of angles -/
+/-! ## Lemma 7.6: the bands of Table 3 cover the two angle ranges -/
 
 theorem lem_7_6_i_proved (h1 : Check_7_6_band01) (h2 : Check_7_6_band02) (h3 : Check_7_6_band03) (h4 : Check_7_6_band04)
-    (h5 : Check_7_6_band05) : ∀ θ : ℝ, 50.3 ≤ θ → θ ≤ 90 → ∀ α ψ ω : ℝ, InX α ψ ω → 0 < PhiS θ α ψ ω :=
-  check_7_6_i_of_bands h1 h2 h3 h4 h5
+    (h5 : Check_7_6_band05) : ∀ θ : ℝ, 50.3 ≤ θ → θ ≤ 90 → ∀ α ψ ω : ℝ, InX α ψ ω → 0 < PhiS θ α ψ ω := by
+  intro θ ha hb α ψ ω hX
+  rcases le_total θ 55 with h55 | h55
+  · exact h1 θ ha h55 α ψ ω hX
+  rcases le_total θ 60 with h60 | h60
+  · exact h2 θ h55 h60 α ψ ω hX
+  rcases le_total θ 70 with h70 | h70
+  · exact h3 θ h60 h70 α ψ ω hX
+  rcases le_total θ 80 with h80 | h80
+  · exact h4 θ h70 h80 α ψ ω hX
+  · exact h5 θ h80 hb α ψ ω hX
 
 theorem lem_7_6_ii_proved (h6 : Check_7_6_band06) (h7 : Check_7_6_band07) (h8 : Check_7_6_band08)
     (h9 : Check_7_6_band09) (h10 : Check_7_6_band10) (h11 : Check_7_6_band11) :
-    ∀ θ : ℝ, 90 ≤ θ → θ ≤ 135 → ∀ α ψ ω : ℝ, InX α ψ ω → 0 < PhiP θ α ψ ω :=
-  check_7_6_ii_of_bands h6 h7 h8 h9 h10 h11
+    ∀ θ : ℝ, 90 ≤ θ → θ ≤ 135 → ∀ α ψ ω : ℝ, InX α ψ ω → 0 < PhiP θ α ψ ω := by
+  intro θ ha hb α ψ ω hX
+  rcases le_total θ 95 with h95 | h95
+  · exact h6 θ ha h95 α ψ ω hX
+  rcases le_total θ 100 with h100 | h100
+  · exact h7 θ h95 h100 α ψ ω hX
+  rcases le_total θ 105 with h105 | h105
+  · exact h8 θ h100 h105 α ψ ω hX
+  rcases le_total θ 115 with h115 | h115
+  · exact h9 θ h105 h115 α ψ ω hX
+  rcases le_total θ 125 with h125 | h125
+  · exact h10 θ h115 h125 α ψ ω hX
+  · exact h11 θ h125 hb α ψ ω hX
 
 /-! ## Elementary facts: `tan(θ/4) > 0`, `χ ≠ 0` -/
 

@@ -1,15 +1,9 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-module
-
-public import Robinson.Defs.NearP
-
-/-!
-# Majorants (Section 4)
-
-The rules for majorants, the coefficient form of `𝔥` and `𝔴`, and Lemma 4.4(i).
+/-
+Robinson/Proofs/Majorants.lean — proofs of sec4_majorant_rules, sec4_hw_coeff, lem_4_4_i,
+sec4_majorant_conv.
+Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-
-@[expose] public section
+import Robinson.Defs.NearP
 
 namespace Robinson.Proofs
 
@@ -444,7 +438,7 @@ theorem sec4_hw_coeff_proved (Z : ℕ → ℝ) (hZ : ∀ n, 0 ≤ Z n) (hZ1 : Z 
 private lemma norm_Iy_pow (y : ℝ) (hy : 0 < y) (n : ℕ) : ‖(I * (y : ℂ)) ^ n‖ = y ^ n := by
   rw [norm_pow, norm_mul, Complex.norm_I, one_mul, Complex.norm_of_nonneg hy.le]
 
-/-- `|π₂| = |2c - τ|/Ψ ≤ (2 + τ)/Ψ ≤ 10/3` for `τ ∈ [9/20, 1/2]`, `|c| ≤ 1`. -/
+/-- `|π₂| = |2c - τ|/v ≤ (2 + τ)/v ≤ 10/3` for `τ ∈ [9/20, 1/2]`, `|c| ≤ 1`. -/
 private lemma p2_norm_le (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) (c : ℂ) (hc : ‖c‖ ≤ 1) :
     ‖(2 * c - (τ : ℂ)) / (vτ τ : ℂ)‖ ≤ 10 / 3 := by
   have hv : 0 < vτ τ := by

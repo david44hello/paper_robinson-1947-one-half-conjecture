@@ -1,17 +1,10 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-module
-
-public import Robinson.Defs.Objects
-public import Robinson.Defs.Far
-
-/-!
-# Arithmetic
-
-The leading principal minors of the matrix `P` of Section 7, the number `L = log 3`, the bound for
-`cos(θ/2)` and the margin `1/2000` of Section 6.
+/-
+Robinson/Proofs/Arith.lean — proofs of sec7_P_minors, tab3_totals, sec6_margin_arith,
+sec6_cover_bound_arith, sec6_L_log3, sec6_c_bound.
+Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-
-@[expose] public section
+import Robinson.Defs.Matrix2
+import Robinson.Defs.Far
 
 namespace Robinson.Proofs
 
@@ -19,9 +12,19 @@ open Robinson Complex Metric Filter Topology
 open ComplexConjugate
 open scoped Matrix
 
-/-! ## Arithmetic -/
+/-! ## Pure arithmetic rows -/
+
+theorem tab3_totals_proved :
+    36762 + 42121 + 43457 + 63128 + 63302 + 8986 + 8128 + 7562 + 13517 + 12519 + 12024 = 311506 := by
+  norm_num
 
 theorem sec6_margin_arith_proved : (277 / 400 : ℝ) - 173 / 250 = 1 / 2000 := by
+  norm_num
+
+theorem sec6_cover_bound_arith_proved :
+    (3459999249 : ℝ) / (5 * 10 ^ 9) < 173 / 250 ∧
+      (0.69199984 : ℝ) < 3459999249 / (5 * 10 ^ 9) ∧ (3459999249 : ℝ) / (5 * 10 ^ 9) < 0.69199985 ∧
+      (173 / 250 : ℝ) = 0.692 := by
   norm_num
 
 /-! ## `L = 2 A_o = log 3 < π/2` -/

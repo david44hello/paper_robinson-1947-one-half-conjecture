@@ -1,15 +1,8 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-module
-
-public import Robinson.Defs.Basic
-
-/-!
-# The Koebe function
-
-It belongs to the class `𝒮`, and it shows that the radius `½` is sharp (Proposition 2.5).
+/-
+Robinson/Proofs/Koebe.lean — proofs of koebe_mem_S, prop_2_5, intro_koebe_critical_on_circle.
+Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-
-@[expose] public section
+import Robinson.Defs.Basic
 
 namespace Robinson.Proofs
 
@@ -150,7 +143,7 @@ lemma Gam_koebe_not_injOn {r : ℝ} (hr : 1 / 2 < r) : ¬ Set.InjOn (Gam koebe) 
       div_eq_div_iff (pow_ne_zero 3 (one_sub_ne_zero hz1)) (pow_ne_zero 3 (one_sub_ne_zero hw1))]
     exact hid
 
-/-! ### The statements of the paper -/
+/-! ### The rows -/
 
 theorem koebe_mem_S_proved : InS koebe where
   differentiableOn := fun _ hz =>

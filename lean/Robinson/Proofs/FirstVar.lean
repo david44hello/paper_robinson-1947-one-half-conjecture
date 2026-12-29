@@ -1,13 +1,8 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-module
-
-public import Robinson.Proofs.NearP_B
-
-/-!
-# The first variation in the coefficients `b_{2j-1}` (Section 4)
+/-
+Robinson/Proofs/FirstVar.lean — proofs of sec4_first_variation.
+Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-
-@[expose] public section
+import Robinson.Proofs.NearP_B
 
 namespace Robinson.Proofs
 
@@ -17,8 +12,8 @@ open scoped Matrix
 
 /-! ### The function `B` on `|ξ| < 1/4`
 
-From `L = 1 - νξ + B = (1 + τ₁ξ) φ(u(ξ))`, `u(ξ) = ξ/(Ψ + τξ)`: `B(ξ) = (1 + τ₁ξ) φ(u(ξ)) - 1 + νξ`. So `B` is
-holomorphic on `|ξ| < 1/4`, `B(0) = 0`, `B'(0) = τ₁ - c/Ψ + ν = 0`, and `B` is bounded there (`|u| ≤ 2/5`). -/
+From `L = 1 - νξ + B = (1 + βξ) φ(u(ξ))`, `u(ξ) = ξ/(v + τξ)`: `B(ξ) = (1 + βξ) φ(u(ξ)) - 1 + νξ`. So `B` is
+holomorphic on `|ξ| < 1/4`, `B(0) = 0`, `B'(0) = β - c/v + ν = 0`, and `B` is bounded there (`|u| ≤ 2/5`). -/
 
 private lemma fv_Bser_eq {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) {φ : ℂ → ℂ}
     (hφ : IsSqrtQuot (fT f τ) φ) {w : ℂ} (hw : w ∈ ball (0 : ℂ) (1 / 4)) :
@@ -74,13 +69,13 @@ private lemma fv_deriv_Bser_zero {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 :
   field_simp
   ring
 
-private lemma fv_Bser_bound (hArea : AreaTheorem) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
+private lemma fv_Bser_bound (hDB : FactDeBranges) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
     (h2 : τ < 1 / 2) {φ : ℂ → ℂ} (hφ : IsSqrtQuot (fT f τ) φ) :
     ∃ M : ℝ, 0 < M ∧ ∀ w ∈ ball (0 : ℂ) (1 / 4), ‖Bser τ φ w‖ ≤ M := by
   have hcont : ContinuousOn φ (closedBall (0 : ℂ) (2 / 5)) :=
     hφ.1.continuousOn.mono (closedBall_subset_ball (by norm_num))
   obtain ⟨C, hC⟩ := (isCompact_closedBall (0 : ℂ) (2 / 5)).exists_bound_of_continuousOn hcont
-  have hν := nu_bound h1 h2 (cOf_norm_le hArea hf h1 h2)
+  have hν := nu_bound h1 h2 (cOf_norm_le hDB hf h1 h2)
   obtain ⟨hb0, hb1⟩ := beta_bounds h1 h2
   refine ⟨2 * max C 0 + 2, by positivity, fun w hw => ?_⟩
   have hw' := mem_ball_zero_iff.mp hw
@@ -123,7 +118,7 @@ private noncomputable def fvD (τ : ℝ) (c : ℂ) (φ : ℂ → ℂ) (lam w : �
 private noncomputable def fvΔ (τ : ℝ) (c : ℂ) (φ : ℂ → ℂ) (lam : ℂ) : ℂ :=
   PiLam τ c φ lam (xiτ τ) - PiLam τ c φ lam (-xiτ τ)
 
-/-- The explicit value of `T` for `Π_λ`: `(N_λ - kΔ_λ)/(ξ²Δ_λ)` at `ξ = iy`, `k = 1 - 2τ(τ₁ + 2ν)`. -/
+/-- The explicit value of `T` for `Π_λ`: `(N_λ - kΔ_λ)/(ξ²Δ_λ)` at `ξ = iy`, `k = 1 - 2τ(β + 2ν)`. -/
 private noncomputable def fvF (τ : ℝ) (c : ℂ) (φ : ℂ → ℂ) (lam : ℂ) : ℂ :=
   ((-(τ : ℂ) + xiτ τ) * fvD τ c φ lam (xiτ τ) + ((τ : ℂ) + xiτ τ) * fvD τ c φ lam (-xiτ τ) -
       (1 - 2 * (τ : ℂ) * ((βτ τ : ℂ) + 2 * nuτ τ c)) * fvΔ τ c φ lam) / (xiτ τ ^ 2 * fvΔ τ c φ lam)
@@ -168,7 +163,7 @@ private lemma fv_hasDerivAt_PiLam_xi (τ : ℝ) (c : ℂ) (φ : ℂ → ℂ) (la
   norm_num
   field_simp
 
-/-- For small `λ`: `coeff 1 = 1` and `coeff 2 = τ₁ + 2ν` (because `B(0) = B'(0) = 0`). -/
+/-- For small `λ`: `coeff 1 = 1` and `coeff 2 = β + 2ν` (because `B(0) = B'(0) = 0`). -/
 private lemma fv_PiLam_coeffs (τ : ℝ) (c : ℂ) (φ : ℂ → ℂ) (lam : ℂ)
     (hBd : ∀ w ∈ ball (0 : ℂ) (1 / 4), HasDerivAt (Bser τ φ) (deriv (Bser τ φ) w) w)
     (hB0 : Bser τ φ 0 = 0) (hB'0 : deriv (Bser τ φ) 0 = 0)
@@ -247,7 +242,7 @@ private lemma fv_hasDerivAt_D (N N' a B B' ν : ℂ) (ha : a ≠ 0) :
 
 /-! ### `Π_j = G · u^j` and the series of `Π̇`, `Π̇'` -/
 
-/-- `G(ξ) = -2ξ(1 + τ₁ξ)²/(1 - νξ)³`. -/
+/-- `G(ξ) = -2ξ(1 + βξ)²/(1 - νξ)³`. -/
 private noncomputable def fvG (τ : ℝ) (c : ℂ) (w : ℂ) : ℂ :=
   -2 * w * (1 + (βτ τ : ℂ) * w) ^ 2 / (1 - nuτ τ c * w) ^ 3
 
@@ -366,13 +361,13 @@ private lemma fv_hasDerivAt_Pd (τ : ℝ) (c : ℂ) (φ : ℂ → ℂ) {w B' : �
   ring
 
 /-- `∑_{j ≥ 2} b_j Π_j'(ξ) = Π̇'(ξ)` as a convergent series. -/
-private lemma fv_hasSum_dPiJ (hArea : AreaTheorem) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
+private lemma fv_hasSum_dPiJ (hDB : FactDeBranges) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
     (h2 : τ < 1 / 2) {φ : ℂ → ℂ} (hφ : IsSqrtQuot (fT f τ) φ) {w : ℂ} (hw : w ∈ ball (0 : ℂ) (1 / 4)) :
     HasSum (fun j : ℕ => if 2 ≤ j then coeff φ j * deriv (PiJ τ (cOf f τ) j) w else 0)
       (-2 * ((1 + 2 * (βτ τ : ℂ) * w) * Bser τ φ w + Nfun τ w * deriv (Bser τ φ) w) /
           (1 - nuτ τ (cOf f τ) * w) ^ 3 -
         6 * nuτ τ (cOf f τ) * Nfun τ w * Bser τ φ w / (1 - nuτ τ (cOf f τ) * w) ^ 4) := by
-  have hc := cOf_norm_le hArea hf h1 h2
+  have hc := cOf_norm_le hDB hf h1 h2
   have ha := one_sub_nu_ne h1 h2 hc (quarter_sub_half hw)
   have hsb : wmap τ w ∈ ball (0 : ℂ) 1 := w_mem_ball h1 h2 hw
   have hs := hasDerivAt_wmap h1 h2 hw
@@ -435,17 +430,17 @@ private lemma fv_algebra {t ξ k Dh Dh' y2 P1 P2 d1 d2 H1 H2 H1' H2' : ℂ} (hξ
   field_simp
   ring
 
-private lemma fv_partB (hArea : AreaTheorem) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
+private lemma fv_partB (hDB : FactDeBranges) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
     (h2 : τ < 1 / 2) {φ : ℂ → ℂ} (hφ : IsSqrtQuot (fT f τ) φ) :
     HasDerivAt (fun lam : ℂ => Tser τ (coeff (PiLam τ (cOf f τ) φ lam))) (Tdot τ (cOf f τ) φ) 0 := by
-  have hc := cOf_norm_le hArea hf h1 h2
+  have hc := cOf_norm_le hDB hf h1 h2
   obtain ⟨hξ0, hξ, hsq⟩ := xi_facts h1 h2
   have hξm := neg_mem_ball_zero hξ
   have hBd : ∀ w ∈ ball (0 : ℂ) (1 / 4), HasDerivAt (Bser τ φ) (deriv (Bser τ φ) w) w :=
     fun w hw => (fv_hasDerivAt_Bser hf h1 h2 hφ hw).differentiableAt.hasDerivAt
   have hB0 := fv_Bser_zero hf h1 h2 hφ
   have hB'0 := fv_deriv_Bser_zero hf h1 h2 hφ
-  obtain ⟨M, hM0, hM⟩ := fv_Bser_bound hArea hf h1 h2 hφ
+  obtain ⟨M, hM0, hM⟩ := fv_Bser_bound hDB hf h1 h2 hφ
   have hδ : (0 : ℝ) < 1 / (4 * M) := by positivity
   have hE : ∀ lam ∈ ball (0 : ℂ) (1 / (4 * M)), ∀ w ∈ ball (0 : ℂ) (1 / 4),
       1 - nuτ τ (cOf f τ) * w + lam * Bser τ φ w ≠ 0 :=
@@ -491,13 +486,13 @@ private lemma fv_partB (hArea : AreaTheorem) {f : ℂ → ℂ} (hf : InS f) {τ 
       (hΔ.const_mul (xiτ τ ^ 2)) hΔ0
   -- `Ṫ = ∑ b_j T_j` through the four series at `±iy`
   have hTd := fv_Tdot_eq (fv_hasSum_PiJ hf h1 h2 hφ hξ) (fv_hasSum_PiJ hf h1 h2 hφ hξm)
-    (fv_hasSum_dPiJ hArea hf h1 h2 hφ hξ) (fv_hasSum_dPiJ hArea hf h1 h2 hφ hξm)
+    (fv_hasSum_dPiJ hDB hf h1 h2 hφ hξ) (fv_hasSum_dPiJ hDB hf h1 h2 hφ hξm)
   have hy : (ysq τ : ℂ) = -xiτ τ ^ 2 := by rw [hsq]; ring
   refine (hF.congr_of_eventuallyEq hev).congr_deriv ?_
   rw [hTd, ← Pihat_Q_series h1 h2 hc]
   exact fv_algebra hξ0 hDh0 hy hH1 hH2 hDh.symm
 
-theorem sec4_first_variation_proved (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
+theorem sec4_first_variation_proved (hDB : FactDeBranges) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
     (h2 : τ < 1 / 2) (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ) :
     (∀ ξ ∈ ball (0 : ℂ) (1 / 4), PiLam τ (cOf f τ) φ 1 ξ = PiF f τ ξ ∧ PiLam τ (cOf f τ) φ 0 ξ = Pihat τ (cOf f τ) ξ ∧
       HasDerivAt (fun lam : ℂ => PiLam τ (cOf f τ) φ lam ξ)
@@ -505,9 +500,9 @@ theorem sec4_first_variation_proved (hArea : AreaTheorem) (f : ℂ → ℂ) (hf 
       -2 * Nfun τ ξ * Bser τ φ ξ / (1 - nuτ τ (cOf f τ) * ξ) ^ 3 =
         ∑' j : ℕ, if 2 ≤ j then coeff φ j * PiJ τ (cOf f τ) j ξ else 0) ∧
       HasDerivAt (fun lam : ℂ => Tser τ (coeff (PiLam τ (cOf f τ) φ lam))) (Tdot τ (cOf f τ) φ) 0 := by
-  have hc := cOf_norm_le hArea hf h1 h2
+  have hc := cOf_norm_le hDB hf h1 h2
   refine ⟨fun ξ hξ => ⟨PiLam_one hf h1 h2 hφ hξ, PiLam_zero τ _ φ ξ,
     hasDerivAt_PiLam_lam τ _ φ (one_sub_nu_ne h1 h2 hc (quarter_sub_half hξ)),
-    Pidot_series hArea hf h1 h2 φ hξ⟩, fv_partB hArea hf h1 h2 hφ⟩
+    Pidot_series hDB hf h1 h2 φ hξ⟩, fv_partB hDB hf h1 h2 hφ⟩
 
 end Robinson.Proofs

@@ -1,21 +1,15 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-module
-
-public import Robinson.Defs.Basic
-public import Robinson.Defs.Objects
-public import Robinson.Defs.Far
-public import Robinson.Defs.Grunsky
-public import Robinson.OtherFacts
-public import Robinson.ComputerChecked
-public import Robinson.Proofs.Arith
-
-/-!
-# Proof of Lemma 6.3 and the two bounds of Section 6
-
-The bound for `R_f = Q_f(z, w) - p(z) - p(w)` and the bound for `Re(p + q)`.
+/-
+Robinson/Proofs/Sec6G.lean — proofs of lem_6_3, sec6_barnard_series, sec6_Rf_bound, sec6_logp_logq,
+eq_psum.
+Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-
-@[expose] public section
+import Robinson.Defs.Basic
+import Robinson.Defs.Matrix2
+import Robinson.Defs.Far
+import Robinson.Defs.Grunsky
+import Robinson.NotFormalized
+import Robinson.ComputerChecked
+import Robinson.Proofs.Arith
 
 namespace Robinson.Proofs
 
@@ -268,8 +262,7 @@ private lemma swap_series {γ : ℕ → ℕ → ℂ} (hsym : ∀ n m, γ n m = �
   rw [hsym nm.2 nm.1]
   ring
 
-/-- Barnard's series for the right side of Lemma 6.3, from the uniqueness of the Grunsky coefficients
-(`sec3_grunsky_unique`), a hypothesis here. -/
+/-- Barnard's series, given that the Grunsky coefficients are unique (`sec3_grunsky_unique`). -/
 theorem sec6_barnard_series_proved_from
     (hU : ∀ (g : ℂ → ℂ), InS g → ∀ (γ γ' : ℕ → ℕ → ℂ), IsGrunskyCoeff g γ → IsGrunskyCoeff g γ' →
       γ = γ')
@@ -325,7 +318,7 @@ private lemma far_range {θ : ℝ} (h1 : deg 135 ≤ θ) (h2 : θ ≤ deg 180) :
 
 /-! ## Bilinear algebra with `C(g)` on `ℓ²` -/
 
-/-- Expansion of `xᵀ C y` for linear combinations, when all the sums converge. -/
+/-- Expansion of `xᵀ C y` for linear combinations, given the convergence statements of (eq:cauchy). -/
 private lemma bilinf_expand {γ : ℕ → ℕ → ℂ}
     (hC : ∀ x y : ℕ → ℂ, Summable (fun n => ‖x n‖ ^ 2) → Summable (fun n => ‖y n‖ ^ 2) →
       (∀ n, Summable fun m => Cmat γ n m * y m) ∧ Summable (fun n => x n * ∑' m, Cmat γ n m * y m) ∧
@@ -442,8 +435,7 @@ private lemma phase_identity {γ : ℕ → ℕ → ℂ}
   linear_combination (2 * bilinf xr (Cmat γ) yr + 2 * bilinf xi (Cmat γ) yi) * hee -
     2 * e * e' * bilinf xi (Cmat γ) yi * Complex.I_sq
 
-/-- The bound `|R_f| ≤ √((U+A)(V+B)) + √((U-A)(V-B))`, from the bound `|xᵀ C y| ≤ ‖x‖ ‖y‖` and the choice of the
-phase. -/
+/-- The bound `|R_f| ≤ √((U+A)(V+B)) + √((U-A)(V-B))` from (eq:cauchy) and the phase trick. -/
 private lemma Rf_main {γ : ℕ → ℕ → ℂ}
     (hC : ∀ x y : ℕ → ℂ, Summable (fun n => ‖x n‖ ^ 2) → Summable (fun n => ‖y n‖ ^ 2) →
       (∀ n, Summable fun m => Cmat γ n m * y m) ∧ Summable (fun n => x n * ∑' m, Cmat γ n m * y m) ∧
@@ -480,13 +472,13 @@ private lemma Rf_main {γ : ℕ → ℕ → ℂ}
     (bilinf (fun n => (((ph ε * b n).im : ℝ) : ℂ)) (Cmat γ) (fun n => (((ph ε * a n).im : ℝ) : ℂ)))
   linarith
 
-/-- The bound for `R_f`, from the existence of Grunsky coefficients (`sec3_grunsky_exists`), the bound on `ℓ²`
-(`sec3_cauchy`), the sums `U_R`, `V_R`, `βᵀβ`, `αᵀα` (`sec6_UV_values`) and the closed forms of `A_R`, `B_R`
-(`sec6_A0B0_closed`). They are hypotheses here, in the form of the theorems of `Robinson.Paper.Statements`. -/
+/-- The bound on `R_f`, given the existence of Grunsky coefficients (`sec3_grunsky_exists`), (eq:cauchy)
+(`sec3_cauchy`), the sums `U_R, V_R, βᵀβ, αᵀα` (`sec6_UV_values`) and the closed forms of `A_R, B_R`
+(`sec6_A0B0_closed`). -/
 theorem sec6_Rf_bound_proved_from
-    (hExists : BidiscPowerSeries → ∀ (g : ℂ → ℂ), InS g →
+    (hExists : FactBidiscPowerSeries → ∀ (g : ℂ → ℂ), InS g →
       ∃ γ : ℕ → ℕ → ℂ, IsGrunskyCoeff g γ ∧ ∀ n m : ℕ, γ n m = γ m n)
-    (hCauchy : GrunskyInequalityS → ∀ (g : ℂ → ℂ), InS g → ∀ (γ : ℕ → ℕ → ℂ), IsGrunskyCoeff g γ →
+    (hCauchy : FactGrunsky → ∀ (g : ℂ → ℂ), InS g → ∀ (γ : ℕ → ℕ → ℂ), IsGrunskyCoeff g γ →
       ∀ (x y : ℕ → ℂ), (Summable fun n => ‖x n‖ ^ 2) → (Summable fun n => ‖y n‖ ^ 2) →
       (∀ n, Summable fun m => Cmat γ n m * y m) ∧ Summable (fun n => x n * ∑' m, Cmat γ n m * y m) ∧
         ‖bilinf x (Cmat γ) y‖ ≤ Real.sqrt (∑' n, ‖x n‖ ^ 2) * Real.sqrt (∑' n, ‖y n‖ ^ 2))
@@ -500,7 +492,7 @@ theorem sec6_Rf_bound_proved_from
         zθ θ ^ 2 = -(xfar : ℂ) * exp (-(((Real.pi - θ : ℝ) : ℂ) * I)) ∧
         A0 (Real.cos (θ / 2)) = (exp (((Real.pi - θ : ℝ) : ℂ) * I) * (zθ θ ^ 2 / (1 - zθ θ ^ 2) ^ 2)).re ∧
         B0 (Real.cos (θ / 2)) = (exp (((Real.pi - θ : ℝ) : ℂ) * I) * (-log (1 - zθ θ ^ 2))).re)
-    (hB : BidiscPowerSeries) (hG : GrunskyInequalityS) (f : ℂ → ℂ) (hf : InS f) (θ : ℝ)
+    (hB : FactBidiscPowerSeries) (hG : FactGrunsky) (f : ℂ → ℂ) (hf : InS f) (θ : ℝ)
     (h1 : deg 135 ≤ θ) (h2 : θ ≤ deg 180) :
     ‖Q f (zθ θ) (conj (zθ θ)) - pfun f (zθ θ) - pfun f (conj (zθ θ))‖ ≤ Rbound (Real.cos (θ / 2)) := by
   obtain ⟨γ, hγ, -⟩ := hExists hB f hf
@@ -548,7 +540,7 @@ private lemma sθ_mem_ball (θ : ℝ) : sθ θ ∈ ball (0 : ℂ) 1 := by
 private lemma conj_sθ_mem_ball (θ : ℝ) : conj (sθ θ) ∈ ball (0 : ℂ) 1 := by
   rw [mem_ball_zero_iff, Complex.norm_conj, ← mem_ball_zero_iff]; exact sθ_mem_ball θ
 
-/-- `s² = z` (Section 5). -/
+/-- `s² = z` (sec_05_grunsky_q.tex:8-10). -/
 private lemma sθ_sq (θ : ℝ) : sθ θ ^ 2 = zθ θ := by
   have h2 : (((Real.sqrt 2)⁻¹ : ℝ) : ℂ) ^ 2 = 1 / 2 := by
     rw [← Complex.ofReal_pow, inv_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
@@ -572,8 +564,7 @@ private lemma rot_Zo (θ : ℝ) : exp ((((-phiFar θ) : ℝ) : ℂ) * I) * Zo θ
   rw [neg_mul, neg_add_cancel, exp_zero, mul_one]
 
 /-- The real and imaginary parts `r + iq = e^{-iφ/2} a(s)`: `‖r‖² = σ₊`, `‖q‖² = σ₋`, `rᵀq = 0`. -/
-private lemma rq_sums {θ : ℝ} {u : ℕ → ℂ} (hN : HasSum (fun n => ‖u n‖ ^ 2) Ao) (hS : HasSum (fun n => u n ^ 2) (Zo θ))
-    :
+private lemma rq_sums {θ : ℝ} {u : ℕ → ℂ} (hN : HasSum (fun n => ‖u n‖ ^ 2) Ao) (hS : HasSum (fun n => u n ^ 2) (Zo θ)) :
     HasSum (fun n => (ph (-phiFar θ) * u n).re ^ 2) (sigP θ) ∧
       HasSum (fun n => (ph (-phiFar θ) * u n).im ^ 2) (sigM θ) ∧
       HasSum (fun n => (ph (-phiFar θ) * u n).re * (ph (-phiFar θ) * u n).im) 0 := by
@@ -636,7 +627,7 @@ private lemma sigM_pos
 
 /-! ## The bilinear bound gives the operator norm -/
 
-/-- A `2 × 2` matrix with `|xᵀ M y| ≤ ‖x‖ ‖y‖` for all `x, y` has operator norm at most `1`. -/
+/-- A `2 x 2` matrix with `|xᵀ M y| ≤ ‖x‖ ‖y‖` for all `x, y` has operator norm at most `1`. -/
 private lemma opNorm_le_one_of_bil {M : Matrix (Fin 2) (Fin 2) ℂ}
     (hM : ∀ x y : Fin 2 → ℂ, ‖∑ i, ∑ j, x i * M i j * y j‖ ≤
       Real.sqrt (∑ i, ‖x i‖ ^ 2) * Real.sqrt (∑ j, ‖y j‖ ^ 2)) : opNorm M ≤ 1 := by
@@ -661,15 +652,14 @@ private lemma opNorm_le_one_of_bil {M : Matrix (Fin 2) (Fin 2) ℂ}
   have := Real.sq_sqrt hA
   nlinarith [Real.sqrt_nonneg (∑ i, ‖u i‖ ^ 2), Real.sqrt_nonneg (∑ j, ‖WithLp.ofLp y j‖ ^ 2)]
 
-/-- The symmetrization `(N + Nᵀ)/2` of a `2 × 2` matrix with the bilinear bound lies in `𝓑`. -/
+/-- The symmetrization `(N + Nᵀ)/2` of a `2 x 2` matrix with the bilinear bound lies in `𝓑`. -/
 private lemma symm_inBall (Nm : Fin 2 → Fin 2 → ℂ)
     (hN : ∀ x y : Fin 2 → ℂ, ‖∑ i, ∑ j, x i * Nm i j * y j‖ ≤
       Real.sqrt (∑ i, ‖x i‖ ^ 2) * Real.sqrt (∑ j, ‖y j‖ ^ 2)) :
     InBall !![Nm 0 0, (Nm 0 1 + Nm 1 0) / 2; (Nm 0 1 + Nm 1 0) / 2, Nm 1 1] := by
   refine ⟨?_, opNorm_le_one_of_bil (fun x y => ?_)⟩
   · ext i j; fin_cases i <;> fin_cases j <;> rfl
-  · have e : ∑ i, ∑ j, x i * (!![Nm 0 0, (Nm 0 1 + Nm 1 0) / 2; (Nm 0 1 + Nm 1 0) / 2,
-      Nm 1 1] : Matrix _ _ ℂ) i j * y j =
+  · have e : ∑ i, ∑ j, x i * (!![Nm 0 0, (Nm 0 1 + Nm 1 0) / 2; (Nm 0 1 + Nm 1 0) / 2, Nm 1 1] : Matrix _ _ ℂ) i j * y j =
         ((∑ i, ∑ j, x i * Nm i j * y j) + ∑ i, ∑ j, y i * Nm i j * x j) / 2 := by
       simp only [Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.empty_val', Matrix.cons_val_fin_one]
@@ -714,20 +704,20 @@ private lemma compress_algebra_conj (P E sp sm N00 N01 N10 N11 : ℂ) (hP : P ^ 
   linear_combination (2 * P ^ 2 * sm ^ 2 * N11) * Complex.I_sq
 
 open Classical in
-/-- `log p = e^{iφ}(X + iY)` and `log q = e^{-iφ}(X - iY)`, from the odd square root `h ∈ 𝒮` (`sec3_oddroot_exists`,
-`sec3_oddroot_mem_S`), its Grunsky coefficients (`sec3_grunsky_exists`), the bound on `ℓ²` (`sec3_cauchy`), the
-compressions (`sec3_blocks_compressions`), Lemma 3.1(iii) (`lem_3_1_iii`) and the norms of `a(s)` (`eq_gram`). They are
-hypotheses here, in the form of the theorems of `Robinson.Paper.Statements`. -/
+/-- `log p = e^{iφ}(X + iY)`, `log q = e^{-iφ}(X - iY)`, given the existence of the odd root
+(`sec3_oddroot_exists`), `h ∈ 𝒮` (`sec3_oddroot_mem_S`), the Grunsky coefficients (`sec3_grunsky_exists`),
+(eq:cauchy) (`sec3_cauchy`), the compressions (`sec3_blocks_compressions`), Lemma 3.1(iii) (`lem_3_1_iii`)
+and (eq:gram) (`eq_gram`). -/
 theorem sec6_logp_logq_proved_from
     (hOddEx : ∀ (f : ℂ → ℂ), InS f → ∃ h : ℂ → ℂ, IsOddRoot f h)
     (hOddS : ∀ (f h : ℂ → ℂ), InS f → IsOddRoot f h → InS h)
-    (hExists : BidiscPowerSeries → ∀ (g : ℂ → ℂ), InS g →
+    (hExists : FactBidiscPowerSeries → ∀ (g : ℂ → ℂ), InS g →
       ∃ γ : ℕ → ℕ → ℂ, IsGrunskyCoeff g γ ∧ ∀ n m : ℕ, γ n m = γ m n)
-    (hCauchy : GrunskyInequalityS → ∀ (g : ℂ → ℂ), InS g → ∀ (γ : ℕ → ℕ → ℂ), IsGrunskyCoeff g γ →
+    (hCauchy : FactGrunsky → ∀ (g : ℂ → ℂ), InS g → ∀ (γ : ℕ → ℕ → ℂ), IsGrunskyCoeff g γ →
       ∀ (x y : ℕ → ℂ), (Summable fun n => ‖x n‖ ^ 2) → (Summable fun n => ‖y n‖ ^ 2) →
       (∀ n, Summable fun m => Cmat γ n m * y m) ∧ Summable (fun n => x n * ∑' m, Cmat γ n m * y m) ∧
         ‖bilinf x (Cmat γ) y‖ ≤ Real.sqrt (∑' n, ‖x n‖ ^ 2) * Real.sqrt (∑' n, ‖y n‖ ^ 2))
-    (hComp : GrunskyInequalityS → ∀ (g : ℂ → ℂ), InS g → ∀ (γ : ℕ → ℕ → ℂ), IsGrunskyCoeff g γ →
+    (hComp : FactGrunsky → ∀ (g : ℂ → ℂ), InS g → ∀ (γ : ℕ → ℕ → ℂ), IsGrunskyCoeff g γ →
       (∀ (S : Set ℕ) (x y : ℕ → ℂ), Summable (fun n => ‖x n‖ ^ 2) → Summable (fun n => ‖y n‖ ^ 2) →
         ‖bilinf x (fun n m => if n ∈ S ∧ m ∈ S then Cmat γ n m else 0) y‖ ≤
           Real.sqrt (∑' n, ‖x n‖ ^ 2) * Real.sqrt (∑' n, ‖y n‖ ^ 2)) ∧
@@ -743,7 +733,7 @@ theorem sec6_logp_logq_proved_from
       HasSum (fun n => ‖aOdd s n‖ ^ 2) Ao ∧ HasSum (fun n => aOdd s n ^ 2) (cartanh (s ^ 2)) ∧
         HasSum (fun n => ‖aEven s n‖ ^ 2) Ae ∧
         HasSum (fun n => aEven s n ^ 2) (-(1 / 2 : ℂ) * log (1 - (s ^ 2) ^ 2)))
-    (hB : BidiscPowerSeries) (hG : GrunskyInequalityS) (f : ℂ → ℂ) (hf : InS f) (θ : ℝ)
+    (hB : FactBidiscPowerSeries) (hG : FactGrunsky) (f : ℂ → ℂ) (hf : InS f) (θ : ℝ)
     (h1 : deg 135 ≤ θ) (h2 : θ ≤ deg 180) :
     ∃ N : Matrix (Fin 2) (Fin 2) ℂ, InBall N ∧
       pfun f (zθ θ) = exp (exp ((phiFar θ : ℂ) * I) *
@@ -841,7 +831,7 @@ theorem sec6_logp_logq_proved_from
     congr 1
     exact compress_algebra_conj _ _ _ _ _ _ _ _ (ph_neg_sq φ) σp σm hsp2 hsm2 _ hd
 
-/-! ## The bound for `Re(p + q)` -/
+/-! ## (eq:psum) -/
 
 /-- `cos v ≠ 0` for `|v| < π/2` (the zeros of `cos` are the real numbers `(2k + 1)π/2`). -/
 private lemma ccos_ne_zero {v : ℂ} (hv : ‖v‖ < Real.pi / 2) : Complex.cos v ≠ 0 := by
@@ -858,7 +848,8 @@ private lemma ccos_ne_zero {v : ℂ} (hv : ‖v‖ < Real.pi / 2) : Complex.cos 
       rw [abs_of_neg (by linarith)]; linarith
   nlinarith [Real.pi_pos]
 
-/-- The change of variables of `sec6_b_change`, in the form `∃ ζ₁ ζ₂`. -/
+/-- The change of variables of `sec6_b_change` (explicit `ζ₁`, `ζ₂`), in the form `∃ ζ₁ ζ₂` that `eq_psum_proved_from`
+uses. -/
 private lemma bchange_exists (hBchange : ∀ (L d φ : ℝ), 0 < L → 0 < d → ∀ (ξ₁ ξ₂ : ℂ),
       let b₁ : ℝ := Real.sqrt (L ^ 2 * Real.sin φ ^ 2 + d ^ 2 * Real.cos φ ^ 2)
       let ζ₁ : ℂ := ((L * Real.sin φ : ℂ) * ξ₁ + (d * Real.cos φ : ℂ) * ξ₂) / b₁
@@ -872,26 +863,24 @@ private lemma bchange_exists (hBchange : ∀ (L d φ : ℝ), 0 < L → 0 < d →
       (L * Real.sin φ : ℂ) * ξ₁ + (d * Real.cos φ : ℂ) * ξ₂ =
         (Real.sqrt (L ^ 2 * Real.sin φ ^ 2 + d ^ 2 * Real.cos φ ^ 2) : ℂ) * ζ₁ ∧
       (L * Real.cos φ : ℂ) * ξ₁ - (d * Real.sin φ : ℂ) * ξ₂ =
-        (((L ^ 2 - d ^ 2) * Real.sin φ * Real.cos φ / Real.sqrt (L ^ 2 * Real.sin φ ^ 2 +
-            d ^ 2 * Real.cos φ ^ 2) : ℝ) : ℂ)
+        (((L ^ 2 - d ^ 2) * Real.sin φ * Real.cos φ / Real.sqrt (L ^ 2 * Real.sin φ ^ 2 + d ^ 2 * Real.cos φ ^ 2) : ℝ) : ℂ)
             * ζ₁ +
           ((L * d / Real.sqrt (L ^ 2 * Real.sin φ ^ 2 + d ^ 2 * Real.cos φ ^ 2) : ℝ) : ℂ) * ζ₂ :=
   ⟨_, _, hBchange L d φ hL hd ξ₁ ξ₂⟩
 
 open Classical in
-/-- `Re(p + q) > 277/400`, from Lemma 6.2, the theorems that `sec6_logp_logq_proved_from` uses, and `sec6_psum_cos`,
-`sec6_xi_ball`, `sec6_b_change`, `sec6_b_values`, `sec6_Wbound_finite` and `sec6_expW_bound`. They are hypotheses here,
-in the form of the theorems of `Robinson.Paper.Statements`. -/
+/-- (eq:psum), given Lemma 6.2's check and the rows used by `sec6_logp_logq_proved_from`, together with
+`sec6_psum_cos`, `sec6_xi_ball`, `sec6_b_change`, `sec6_b_values`, `sec6_Wbound_finite` and `sec6_expW_bound`. -/
 theorem eq_psum_proved_from
     (hOddEx : ∀ (f : ℂ → ℂ), InS f → ∃ h : ℂ → ℂ, IsOddRoot f h)
     (hOddS : ∀ (f h : ℂ → ℂ), InS f → IsOddRoot f h → InS h)
-    (hExists : BidiscPowerSeries → ∀ (g : ℂ → ℂ), InS g →
+    (hExists : FactBidiscPowerSeries → ∀ (g : ℂ → ℂ), InS g →
       ∃ γ : ℕ → ℕ → ℂ, IsGrunskyCoeff g γ ∧ ∀ n m : ℕ, γ n m = γ m n)
-    (hCauchy : GrunskyInequalityS → ∀ (g : ℂ → ℂ), InS g → ∀ (γ : ℕ → ℕ → ℂ), IsGrunskyCoeff g γ →
+    (hCauchy : FactGrunsky → ∀ (g : ℂ → ℂ), InS g → ∀ (γ : ℕ → ℕ → ℂ), IsGrunskyCoeff g γ →
       ∀ (x y : ℕ → ℂ), (Summable fun n => ‖x n‖ ^ 2) → (Summable fun n => ‖y n‖ ^ 2) →
       (∀ n, Summable fun m => Cmat γ n m * y m) ∧ Summable (fun n => x n * ∑' m, Cmat γ n m * y m) ∧
         ‖bilinf x (Cmat γ) y‖ ≤ Real.sqrt (∑' n, ‖x n‖ ^ 2) * Real.sqrt (∑' n, ‖y n‖ ^ 2))
-    (hComp : GrunskyInequalityS → ∀ (g : ℂ → ℂ), InS g → ∀ (γ : ℕ → ℕ → ℂ), IsGrunskyCoeff g γ →
+    (hComp : FactGrunsky → ∀ (g : ℂ → ℂ), InS g → ∀ (γ : ℕ → ℕ → ℂ), IsGrunskyCoeff g γ →
       (∀ (S : Set ℕ) (x y : ℕ → ℂ), Summable (fun n => ‖x n‖ ^ 2) → Summable (fun n => ‖y n‖ ^ 2) →
         ‖bilinf x (fun n m => if n ∈ S ∧ m ∈ S then Cmat γ n m else 0) y‖ ≤
           Real.sqrt (∑' n, ‖x n‖ ^ 2) * Real.sqrt (∑' n, ‖y n‖ ^ 2)) ∧
@@ -935,9 +924,7 @@ theorem eq_psum_proved_from
           ‖(b₂ : ℂ) * ζ₁ + (b₃ : ℂ) * ζ₂ + log (Complex.cos ((b₁ : ℂ) * ζ₁))‖ ≤
             b₂ * ‖ζ₁‖ + b₃ * Real.sqrt (1 - ‖ζ₁‖ ^ 2) - Real.log (Real.cos (b₁ * ‖ζ₁‖)))
     (hExpW : ∀ (W : ℂ), ‖W‖ ≤ Tfar → 277 / 800 < (exp W).re)
-    (hB : BidiscPowerSeries) (hG : GrunskyInequalityS) 
-    (h62 : ∀ c : ℝ, 0 ≤ c → c ≤ 383 / 1000 → ∀ r₁ : ℝ, 0 ≤ r₁ → r₁ ≤ 1 →
-      b2 c * r₁ + b3 c * Real.sqrt (1 - r₁ ^ 2) - Real.log (Real.cos (b1 c * r₁)) < Tfar) (f : ℂ → ℂ) (hf : InS f)
+    (hB : FactBidiscPowerSeries) (hG : FactGrunsky) (h62 : Check_6_2) (f : ℂ → ℂ) (hf : InS f)
     (θ : ℝ) (h1 : deg 135 ≤ θ) (h2 : θ ≤ deg 180) :
     277 / 400 < (pfun f (zθ θ) + pfun f (conj (zθ θ))).re := by
   obtain ⟨hθ0, hθπ⟩ := far_range h1 h2

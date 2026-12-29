@@ -1,15 +1,8 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-module
-
-public import Robinson.Defs.Basic
-
-/-!
-# Proof of Lemma 2.3
-
-The rotation and the dilation.
+/-
+Robinson/Proofs/Normalize.lean — proofs of lem_2_3_rot and lem_2_3_dil.
+Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-
-@[expose] public section
+import Robinson.Defs.Basic
 
 namespace Robinson.Proofs
 

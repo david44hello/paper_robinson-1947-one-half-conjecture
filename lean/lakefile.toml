@@ -1,12 +1,7 @@
-# Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+# Robinson's one-half conjecture (1947). Lean 4 v4.35.0 + Mathlib.
 name = "RobinsonLean"
 version = "0.1.0"
-defaultTargets = ["Robinson", "RegistrySolution"]
-
-[leanOptions]
-pp.unicode.fun = true
-autoImplicit = false
-relaxedAutoImplicit = false
+defaultTargets = ["Robinson"]
 
 [[require]]
 name = "mathlib"
@@ -15,9 +10,7 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "Robinson"
-
-[[lean_lib]]
-name = "RegistryChallenge"
-
-[[lean_lib]]
-name = "RegistrySolution"
+# Robinson and every module under Robinson/ (so `lake build Robinson.Audit` works).
+globs = ["Robinson", "Robinson.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+weakLeanArgs = ["-j1"]

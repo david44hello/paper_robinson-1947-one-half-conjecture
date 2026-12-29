@@ -1,19 +1,12 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-module
-
-public import Robinson.Defs.Basic
-public import Robinson.Defs.Grunsky
-public import Robinson.Defs.Near
-public import Robinson.OtherFacts
-
-/-!
-# Facts on functions of the class `𝒮`
-
-The derivative has no zero, the Koebe transform belongs to `𝒮`, the quotients under the logarithms of
-the Grunsky kernel have no zero (Section 3), and the bounds for `c`, `ϰ` and `η` (Section 4).
+/-
+Robinson/Proofs/Sec3Local.lean — proofs of sec3_deriv_ne_zero, sec3_koebe_transform_mem_S,
+sec3_kernel_nonvanishing, sec3_p_ne_zero, sec4_c_bounds.
+Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-
-@[expose] public section
+import Robinson.Defs.Basic
+import Robinson.Defs.Grunsky
+import Robinson.Defs.Near
+import Robinson.NotFormalized
 
 namespace Robinson.Proofs
 
@@ -132,9 +125,9 @@ private lemma deriv_ne_zero_of_injOn {f : ℂ → ℂ} {U : Set ℂ} (hU : IsOpe
     apply hw
     rw [← hφz₁, ← hφz₂, hinj hz₁U hz₂U hfeq]
 
-/-! ### Statements of Section 3 -/
+/-! ### Section 3 rows -/
 
-/-- Section 3: `f'(a) ≠ 0` for `f ∈ 𝒮` and `a ∈ 𝔻`. -/
+/-- sec_03_tools.tex:13: `f'(a) ≠ 0` for `f ∈ 𝒮` and `a ∈ 𝔻`. -/
 theorem sec3_deriv_ne_zero_proved (f : ℂ → ℂ) (hf : InS f) (a : ℂ) (ha : a ∈ ball (0 : ℂ) 1) :
     deriv f a ≠ 0 :=
   deriv_ne_zero_of_injOn isOpen_ball hf.differentiableOn hf.injOn ha
@@ -221,7 +214,7 @@ private lemma mobius_hasDerivAt_zero (a : ℂ) :
   convert h using 1
   simp
 
-/-- Section 3: the Koebe transform `f_a` of `f ∈ 𝒮` belongs to `𝒮`. -/
+/-- sec_03_tools.tex:9-13: the Koebe transform `f_a` of `f ∈ 𝒮` belongs to `𝒮`. -/
 theorem sec3_koebe_transform_mem_S_proved (f : ℂ → ℂ) (hf : InS f) (a : ℂ) (ha : a ∈ ball (0 : ℂ) 1) :
     InS (koebeTransform f a) := by
   have hfa : deriv f a ≠ 0 := sec3_deriv_ne_zero_proved f hf a ha
@@ -246,8 +239,8 @@ theorem sec3_koebe_transform_mem_S_proved (f : ℂ → ℂ) (hf : InS f) (a : �
     rw [hval] at h
     exact h.deriv
 
-/-- Section 3: the difference quotient of `g ∈ 𝒮` (by `g'` on the diagonal) and `g(s)/s` (by `g'(0) = 1` at `0`) have no
-zero in the disc. -/
+/-- sec_03_tools.tex:24: the difference quotient of `g ∈ 𝒮` (by `g'` on the diagonal) and `g(s)/s` (by `g'(0) = 1`
+at `0`) have no zero in the disc. -/
 theorem sec3_kernel_nonvanishing_proved (g : ℂ → ℂ) (hg : InS g) :
     (∀ s t : ℂ, s ∈ ball (0 : ℂ) 1 → t ∈ ball (0 : ℂ) 1 →
       (if s = t then deriv g s else (g s - g t) / (s - t)) ≠ 0) ∧ deriv g 0 = 1 ∧
@@ -308,7 +301,7 @@ private lemma pfun_eq {f q : ℂ → ℂ} (hf : InS f) (hq : DifferentiableOn �
     rw [deriv_factor hq hfq hz, hfq z]
     field_simp
 
-/-- Section 3: `p` is holomorphic on `𝔻`, has no zero there, and `p(0) = 1`. -/
+/-- sec_03_tools.tex:49-51: `p` is holomorphic on `𝔻`, has no zero there, and `p(0) = 1`. -/
 theorem sec3_p_ne_zero_proved (f : ℂ → ℂ) (hf : InS f) :
     DifferentiableOn ℂ (pfun f) (ball (0 : ℂ) 1) ∧ (∀ z ∈ ball (0 : ℂ) 1, pfun f z ≠ 0) ∧ pfun f 0 = 1 := by
   obtain ⟨q, hq, hq0, hfq⟩ := exists_factor_z hf
@@ -330,7 +323,7 @@ theorem sec3_p_ne_zero_proved (f : ℂ → ℂ) (hf : InS f) :
 
 /-! ### Section 4: the bounds on `c` -/
 
-/-- `|c| ≤ 1` gives `ϰ = 2(1 - Re c) ∈ [0, 4]` and `η = 1 - |c|² ∈ [0, 1]`. -/
+/-- `|c| ≤ 1` gives `e = 2(1 - Re c) ∈ [0, 4]` and `η = 1 - |c|² ∈ [0, 1]`. -/
 private lemma e_eta_bounds {c : ℂ} (hc : ‖c‖ ≤ 1) :
     0 ≤ edef c ∧ edef c ≤ 4 ∧ 0 ≤ etadef c ∧ etadef c ≤ 1 := by
   have hre : |c.re| ≤ 1 := (abs_re_le_norm c).trans hc
@@ -338,10 +331,10 @@ private lemma e_eta_bounds {c : ℂ} (hc : ‖c‖ ≤ 1) :
   have hn := norm_nonneg c
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [edef, etadef] <;> nlinarith [hre'.1, hre'.2]
 
-/-- Section 4: for `f ∈ 𝒮` and `9/20 < τ < ½`, `f_{-τ} ∈ 𝒮`, and if `|c| ≤ 1`, then `|A| ≤ 2`,
-`ϰ ∈ [0, 4]` and `η ∈ [0, 1]`. -/
-theorem sec4_c_bounds_proved (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 < τ) (h2 : τ < 1 / 2)
-    (hc : ‖coeff (koebeTransform f (-(τ : ℂ))) 2 / 2‖ ≤ 1) :
+/-- sec_04_near.tex:53-60: for `f ∈ 𝒮` and `9/20 < τ < ½`, `f_{-τ} ∈ 𝒮`, `|A| ≤ 2` (de Branges, `n = 2`),
+`|c| ≤ 1`, `e ∈ [0, 4]`, `η ∈ [0, 1]`. -/
+theorem sec4_c_bounds_proved (hDB : FactDeBranges) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 < τ)
+    (h2 : τ < 1 / 2) :
     InS (koebeTransform f (-(τ : ℂ))) ∧ ‖coeff (koebeTransform f (-(τ : ℂ))) 2‖ ≤ 2 ∧
       ‖coeff (koebeTransform f (-(τ : ℂ))) 2 / 2‖ ≤ 1 ∧
       0 ≤ edef (coeff (koebeTransform f (-(τ : ℂ))) 2 / 2) ∧ edef (coeff (koebeTransform f (-(τ : ℂ))) 2 / 2) ≤ 4 ∧
@@ -352,8 +345,12 @@ theorem sec4_c_bounds_proved (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 /
     linarith
   have hS := sec3_koebe_transform_mem_S_proved f hf _ hτ
   have hA : ‖coeff (koebeTransform f (-(τ : ℂ))) 2‖ ≤ 2 := by
-    have h3 := hc
-    rw [norm_div, show ‖(2 : ℂ)‖ = 2 by simp] at h3
+    have := hDB _ hS 2 le_rfl
+    simpa using this
+  have hc : ‖coeff (koebeTransform f (-(τ : ℂ))) 2 / 2‖ ≤ 1 := by
+    rw [norm_div]
+    have h2n : ‖(2 : ℂ)‖ = 2 := by simp
+    rw [h2n]
     linarith
   obtain ⟨he0, he4, hη0, hη1⟩ := e_eta_bounds hc
   exact ⟨hS, hA, hc, he0, he4, hη0, hη1⟩

@@ -1,19 +1,12 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-module
-
-public import Robinson.Defs.Basic
-public import Robinson.Defs.Objects
-public import Robinson.Defs.Far
-public import Robinson.Defs.Grunsky
-
-/-!
-# The odd square root and the Gram matrices
-
-The odd square root of `f ∈ 𝒮` exists and belongs to `𝒮` (Section 3), and the norms and products of
-the vectors `a(s)`, `a_e(s)`, `b_e(s)`, `α(z)`, `β(z)` (Sections 3, 5, 6 and 7).
+/-
+Robinson/Proofs/OddRootGram.lean — proofs of sec3_oddroot_exists, sec3_oddroot_mem_S, eq_gram,
+sec5_a_conj, sec5_uv_gram, sec6_UV_values, sec7_be_deriv, sec7_gram, sec3_oddroot_parity, sec7_identity_O2.
+Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-
-@[expose] public section
+import Robinson.Defs.Basic
+import Robinson.Defs.Matrix2
+import Robinson.Defs.Far
+import Robinson.Defs.Grunsky
 
 namespace Robinson.Proofs
 
@@ -244,7 +237,7 @@ private theorem sθ_sq (θ : ℝ) : sθ θ ^ 2 = zθ θ := by
 private theorem sθ_mul_conj (θ : ℝ) : sθ θ * conj (sθ θ) = 1 / 2 := by
   rw [mul_conj_eq_norm_sq, norm_sθ_sq]; norm_num
 
-/-! ## The norms of `a(s)` and `a_e(s)`, conjugation, the Gram matrix of `u, v` -/
+/-! ## Rows: eq:gram, conjugation, the Gram coordinates -/
 
 theorem eq_gram_proved (s : ℂ) (hs : ‖s‖ ^ 2 = 1 / 2) :
     HasSum (fun n => ‖aOdd s n‖ ^ 2) Ao ∧ HasSum (fun n => aOdd s n ^ 2) (cartanh (s ^ 2)) ∧

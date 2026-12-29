@@ -1,17 +1,10 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-module
-
-public import Robinson.Proofs.NearP_C
-public import Robinson.Proofs.NearP_B
-public import Robinson.Proofs.TdotClosed
-
-/-!
-# Proof of Lemma 4.6
-
-The part of second order in the coefficients `b_{2j-1}`.
+/-
+Robinson/Proofs/NearP_D.lean — the second-order remainder of Section 4 (Lemma 4.6).
+Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-
-@[expose] public section
+import Robinson.Proofs.NearP_C
+import Robinson.Proofs.NearP_B
+import Robinson.Proofs.TdotClosed
 
 namespace Robinson.Proofs
 
@@ -703,6 +696,17 @@ lemma Zc_facts {Zc : ℂ → ℂ} {Zr : ℝ → ℝ} (hM : MajF Zc Zc) (hlow : �
   obtain ⟨hH, hW⟩ := hlink y0 y0_pos (by norm_num [y0])
   exact ⟨h0, hl, fun y hy hy1 => summable_succ_mul h0 hy hy1 hs, hH, hW⟩
 
+lemma epsOf_mono {y : ℝ} (hy : 0 < y) (hyy : y ≤ y0) : epsOf y ≤ epsOf y0 := by
+  unfold epsOf
+  have hy2 : y ^ 2 ≤ y0 ^ 2 := pow_le_pow_left₀ hy.le hyy 2
+  have hy02 : y0 ^ 2 = 289 / 6400 := by norm_num [y0]
+  have h1 : 0 < 1 - 4 * y0 ^ 2 := by rw [hy02]; norm_num
+  have h2 : 1 - 4 * y0 ^ 2 ≤ 1 - 4 * y ^ 2 := by linarith
+  have h3 := pow_le_pow_left₀ h1.le h2 2
+  apply add_le_add
+  · exact div_le_div₀ (by positivity) (by linarith) (mul_pos (by norm_num) (pow_pos h1 2)) (by linarith)
+  · exact div_le_div₀ (by positivity) (by linarith) h1 h2
+
 lemma hCoef_mono_y {Z : ℕ → ℝ} (hZ : ∀ n, 0 ≤ Z n) {y : ℝ} (hy : 0 < y) (hyy : y ≤ y0)
     (hs : ∀ x : ℝ, 0 ≤ x → x < 6 / 25 → Summable (fun n : ℕ => ((n : ℝ) + 1) * Z n * x ^ n)) :
     hCoef Z y ≤ hCoef Z y0 ∧ wCoef Z y ≤ wCoef Z y0 := by
@@ -723,15 +727,17 @@ lemma hCoef_nonneg {Z : ℕ → ℝ} (hZ : ∀ n, 0 ≤ Z n) (x : ℝ) (hx : 0 �
 /-! ### Lemma 4.6 -/
 
 theorem lem_4_6_proved_from
-    (hIII : ∀ (_ : AreaTheorem) (f : ℂ → ℂ) (_ : InS f) (τ : ℝ) (_ : 9 / 20 ≤ τ) (_ : τ ≤ 1 / 2) (φ : ℂ → ℂ)
+    (hII : ∀ (_ : FactDeBranges) (f : ℂ → ℂ) (_ : InS f) (τ : ℝ) (_ : 9 / 20 ≤ τ) (_ : τ ≤ 1 / 2) (y : ℝ)
+      (_ : 0 < y) (_ : y ≤ y0), ‖PiOddSer (coeff (PiF f τ)) (I * (y : ℂ)) - 1‖ ≤ epsOf y)
+    (hIII : ∀ (_ : FactArea) (f : ℂ → ℂ) (_ : InS f) (τ : ℝ) (_ : 9 / 20 ≤ τ) (_ : τ ≤ 1 / 2) (φ : ℂ → ℂ)
       (_ : IsSqrtQuot (fT f τ) φ),
       Majorizes (coeff (Bser τ φ)) (fun n => Real.sqrt (etadef (cOf f τ)) * (coeff B1c n).re) ∧
         Majorizes (coeff (fun ξ => Bser τ φ ξ ^ 2)) (fun n => etadef (cOf f τ) * (coeff B2c n).re))
-    (hV : ∀ (_ : AreaTheorem) (f : ℂ → ℂ) (_ : InS f) (τ : ℝ) (_ : 9 / 20 ≤ τ) (_ : τ < 1 / 2)
+    (hV : ∀ (_ : FactArea) (f : ℂ → ℂ) (_ : InS f) (τ : ℝ) (_ : 9 / 20 ≤ τ) (_ : τ < 1 / 2)
       (_ : yτ τ ≤ y0) (φ : ℂ → ℂ) (_ : IsSqrtQuot (fT f τ) φ) (νp : ℝ) (_ : ‖nuτ τ (cOf f τ)‖ ≤ νp)
       (_ : νp ≤ 2), ‖Tdot τ (cOf f τ) φ‖ ≤
         Real.sqrt (etadef (cOf f τ)) * Real.sqrt (20 + N6Of νp ^ 2 + 130 * edef (cOf f τ)))
-    (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
+    (hDB : FactDeBranges) (hArea : FactArea) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
     (h2 : τ ≤ 1 / 2) (hy : 0 < yτ τ) (hy0 : yτ τ ≤ y0) (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ)
     (νp ηp np : ℝ) (hν : ‖nuτ τ (cOf f τ)‖ ≤ νp) (hνp : νp ≤ 2) (hη : etadef (cOf f τ) ≤ ηp) (hηp : ηp ≤ 1)
     (hn : Real.sqrt (20 + N6Of νp ^ 2 + 130 * edef (cOf f τ)) ≤ np) :
@@ -746,7 +752,7 @@ theorem lem_4_6_proved_from
     · exfalso
       rw [h] at hy
       norm_num [yτ, ysq] at hy
-  have hc := cOf_norm_le hArea hf h1 h2'
+  have hc := cOf_norm_le hDB hf h1 h2'
   have hν0 : 0 ≤ νp := (norm_nonneg _).trans hν
   have hη0 : 0 ≤ etadef (cOf f τ) := by
     unfold etadef
@@ -848,12 +854,20 @@ theorem lem_4_6_proved_from
   obtain ⟨-, -, hO, hTh, -⟩ := sec4_hat_closed_proved τ h1 h2' (cOf f τ) hc
   have hPiLow : PiLowOf νp ηp ≤ ‖PiOddSer (coeff (PiF f τ)) (xiτ τ)‖ := by
     unfold PiLowOf
-    have h3 := norm_sub_norm_le (PiOddSer (coeff (Pihat τ (cOf f τ))) (xiτ τ))
-      (PiOddSer (coeff (PiF f τ)) (xiτ τ))
-    rw [norm_sub_rev, ← hR1, hO] at h3
-    have h4 : Real.sqrt (etadef (cOf f τ)) * frakH (Z1Of νp ηp) ≤ Real.sqrt ηp * frakH (Z1Of νp ηp) :=
-      mul_le_mul_of_nonneg_right hsp (by rw [hH1]; exact hCoef_nonneg hZ1n y0 y0_pos.le)
-    linarith
+    refine max_le ?_ ?_
+    · have hII' := hII hDB f hf τ h1 h2 (yτ τ) hy hy0
+      rw [← hxi] at hII'
+      have hm := epsOf_mono hy hy0
+      have h3 := norm_sub_norm_le (1 : ℂ) (PiOddSer (coeff (PiF f τ)) (xiτ τ))
+      rw [norm_one, norm_sub_rev] at h3
+      unfold epsY0
+      linarith
+    · have h3 := norm_sub_norm_le (PiOddSer (coeff (Pihat τ (cOf f τ))) (xiτ τ))
+        (PiOddSer (coeff (PiF f τ)) (xiτ τ))
+      rw [norm_sub_rev, ← hR1, hO] at h3
+      have h4 : Real.sqrt (etadef (cOf f τ)) * frakH (Z1Of νp ηp) ≤ Real.sqrt ηp * frakH (Z1Of νp ηp) :=
+        mul_le_mul_of_nonneg_right hsp (by rw [hH1]; exact hCoef_nonneg hZ1n y0 y0_pos.le)
+      linarith
   refine ⟨hPiLow, fun hPL => ?_⟩
   /- part (b): `T - T̂ - Ṫ` -/
   have hPo0 : PiOddSer (coeff (PiF f τ)) (xiτ τ) ≠ 0 := norm_pos_iff.mp (hPL.trans_le hPiLow)
@@ -915,7 +929,7 @@ theorem lem_4_6_proved_from
   have hTd : Tdot τ (cOf f τ) φ * PihatO τ (cOf f τ) =
       UpsLin τ ((2 * cOf f τ - (τ : ℂ)) / (vτ τ : ℂ)) (coeff (Pdf τ (cOf f τ) φ)) (xiτ τ) -
         That τ (cOf f τ) * PiOddSer (coeff (Pdf τ (cOf f τ) φ)) (xiτ τ) :=
-    Tdot_closed hArea f hf τ h1 h2' φ hφ
+    Tdot_closed hDB f hf τ h1 h2' φ hφ
   have key : Tser τ (coeff (PiF f τ)) - That τ (cOf f τ) - Tdot τ (cOf f τ) φ =
       (UpsLin τ ((2 * cOf f τ - (τ : ℂ)) / (vτ τ : ℂ))
           (coeff (fun ξ => PiF f τ ξ - Pihat τ (cOf f τ) ξ - Pdf τ (cOf f τ) φ ξ)) (xiτ τ) -

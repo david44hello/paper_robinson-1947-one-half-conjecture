@@ -1,15 +1,8 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-module
-
-public import Robinson.Defs.Objects
-
-/-!
-# Proofs of Lemmas 5.3 and 5.4
-
-The three angles of a symmetric unitary matrix, and the half of the chart that is enough.
+/-
+Robinson/Proofs/Chart.lean — proofs of lem_5_3 and lem_5_4.
+Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-
-@[expose] public section
+import Robinson.Defs.Matrix2
 
 namespace Robinson.Proofs
 
@@ -69,7 +62,7 @@ private lemma chart_10 (α ψ ω : ℝ) :
 private lemma chart_11 (α ψ ω : ℝ) :
     chart α ψ ω 1 1 = exp ((ψ : ℂ) * I) * (exp (-((ω : ℂ) * I)) * (Real.cos α : ℂ)) := rfl
 
-/-- Two 2 × 2 matrices with the same four entries are equal. -/
+/-- Two 2x2 matrices with the same four entries are equal. -/
 private lemma mat2_ext {M N : Matrix (Fin 2) (Fin 2) ℂ} (h00 : M 0 0 = N 0 0) (h01 : M 0 1 = N 0 1)
     (h10 : M 1 0 = N 1 0) (h11 : M 1 1 = N 1 1) : M = N := by
   ext i j

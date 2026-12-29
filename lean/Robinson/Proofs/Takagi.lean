@@ -1,15 +1,8 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-module
-
-public import Robinson.Defs.Objects
-
-/-!
-# Proof of Proposition 5.2
-
-Also Takagi's factorization of a complex symmetric `2 × 2` matrix.
+/-
+Robinson/Proofs/Takagi.lean — proofs of sec5_takagi_2x2 and prop_5_2.
+Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-
-@[expose] public section
+import Robinson.Defs.Matrix2
 
 namespace Robinson.Proofs
 
@@ -379,9 +372,9 @@ private lemma exists_min_on_ball (Φ : Matrix (Fin 2) (Fin 2) ℂ → ℂ) (hΦ 
   have := isMinOn_iff.mp hmin _ hM'
   simpa [symMat_entries hM.1] using this
 
-/-! ### The statements of the paper -/
+/-! ### The two rows -/
 
-/-- Takagi's factorization of a symmetric complex `2 × 2` matrix (the proof of Proposition 5.2). -/
+/-- Takagi's factorization of a complex symmetric 2x2 matrix (sec_05_grunsky_q.tex, proof of Proposition 5.2). -/
 theorem sec5_takagi_2x2_proved (M : Matrix (Fin 2) (Fin 2) ℂ) (hM : Mᵀ = M) :
     ∃ W : Matrix (Fin 2) (Fin 2) ℂ, W * Wᴴ = 1 ∧ ∃ σ₁ σ₂ : ℝ, 0 ≤ σ₁ ∧ 0 ≤ σ₂ ∧ σ₁ ≤ opNorm M ∧
       σ₂ ≤ opNorm M ∧ M = W * Matrix.diagonal ![(σ₁ : ℂ), (σ₂ : ℂ)] * Wᵀ :=

@@ -25,6 +25,7 @@ Let $\cS$ be the class of univalent functions $f(z)=z+a_2z^2+\cdots$ in the unit
 \item \textbf{2026-12-21, 00:58 UTC} --- v3.05: \href{https://doi.org/10.5281/zenodo.25467382}{doi:10.5281/zenodo.25467382} $\cdot$ \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v3.05}{GitHub v3.05}
 \item \textbf{2026-12-23, 04:21 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25551577}{doi:10.5281/zenodo.25551577} $\cdot$ \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v4}{GitHub v4} $\cdot$ \href{https://hexagonmath.org/2612.06575}{Hexagon 2612.06575}
 \item \textbf{2026-12-29, 22:18 UTC} --- v5: \href{https://doi.org/10.5281/zenodo.25770738}{doi:10.5281/zenodo.25770738} $\cdot$ \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v5}{GitHub v5}
+\item \textbf{2026-12-29, 23:32 UTC} --- v6: \href{https://doi.org/10.5281/zenodo.25772404}{doi:10.5281/zenodo.25772404} $\cdot$ \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v6}{GitHub v6}
 \end{itemize}
 An expanded version of this paper, with further results, is~\cite{Goel26}, at \url{https://doi.org/10.5281/zenodo.23953148}}
 \footnotetext[2]{\raggedright Lean~4 source: \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}\url{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/main/lean}}
@@ -36,16 +37,11 @@ An expanded version of this paper, with further results, is~\cite{Goel26}, at \u
 \input{sec_06_far}
 \input{sec_07_middle}
 \input{sec_08_proof}
-\section{Discussion}\label{sec:discussion}
-In its first versions, this paper relied on computer checks in all three ranges of the angle~$\theta$. Frank Wikstr\"om then supplied the two proofs by hand of
-Lemmas~\ref{lem:Wcert} and~\ref{lem:Rcert}, so the range $135^\circ\le\theta\le180^\circ$ no longer needs a program. The other two ranges still do: the small angles use exact rational
-arithmetic (Section~\ref{sec:near}), and the middle angles use interval arithmetic (Section~\ref{sec:middle}). We do not know a proof by hand for these two ranges.
-
 \section*{Data and code availability}
-The programs of Sections~\ref{sec:near} and~\ref{sec:middle}, their input data and their outputs are in the repository \cite{Repo}, together with the programs of our earlier proofs of Lemmas~\ref{lem:Wcert} and~\ref{lem:Rcert}.
+The programs of Sections~\ref{sec:near}, \ref{sec:far} and~\ref{sec:middle}, their input data and their outputs are in the repository \cite{Repo}.
 
 \section*{Acknowledgments}
-The author is deeply grateful to Professor Frank Wikstr\"om (Lund University), to whom the short proofs by hand of Lemmas~\ref{lem:Wcert} and~\ref{lem:Rcert} in Section~\ref{sec:far} (covering the large-angle range $135^\circ\le\theta\le180^\circ$) are due. His proofs replace the computer-assisted cell and interval checks in exact rational arithmetic used for this range in versions~1--4 of this paper, removing all computer verification from Section~\ref{sec:far}.
+The author thanks Prof.~Frank Wikstr\"om for correspondence.
 
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 

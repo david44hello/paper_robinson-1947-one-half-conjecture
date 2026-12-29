@@ -1,15 +1,8 @@
-/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-module
-
-public import Robinson.Proofs.NearP_A
-
-/-!
-# The power series of Section 4, second part
-
-Tools for the first variation in the coefficients `b_{2j-1}`.
+/-
+Robinson/Proofs/NearP_B.lean — the first variation of Section 4 (sec4_first_variation).
+Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-
-@[expose] public section
+import Robinson.Proofs.NearP_A
 
 namespace Robinson.Proofs
 
@@ -76,11 +69,11 @@ lemma hasDerivAt_PiLam_lam (τ : ℝ) (c : ℂ) (φ : ℂ → ℂ) {ξ : ℂ} (h
   convert h using 1 <;> first | rfl | (simp only [zero_mul, add_zero]; field_simp; ring)
 
 /-- `Π̇ = -2NB/(1 - νξ)³ = ∑_{j ≥ 2} b_{2j-1} Π_j(ξ)`. -/
-lemma Pidot_series {f : ℂ → ℂ} (hArea : AreaTheorem) (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
+lemma Pidot_series {f : ℂ → ℂ} (hDB : FactDeBranges) (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
     (φ : ℂ → ℂ) {ξ : ℂ} (hξ : ξ ∈ ball (0 : ℂ) (1 / 4)) :
     -2 * Nfun τ ξ * Bser τ φ ξ / (1 - nuτ τ (cOf f τ) * ξ) ^ 3 =
       ∑' j : ℕ, if 2 ≤ j then coeff φ j * PiJ τ (cOf f τ) j ξ else 0 := by
-  have hc := cOf_norm_le hArea hf h1 h2
+  have hc := cOf_norm_le hDB hf h1 h2
   have ha := one_sub_nu_ne h1 h2 hc (quarter_sub_half hξ)
   have hb := one_add_beta_ne h1 h2 (quarter_sub_half hξ)
   have hden := v_add_ne_zero h1 h2 hξ
