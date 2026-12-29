@@ -1,11 +1,18 @@
-/-
-Robinson/Proofs/GrunskyIneq.lean — proofs of sec3_cauchy, sec3_blocks_compressions,
-sec3_OE_contractions.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Basic
+public import Robinson.Defs.Grunsky
+public import Robinson.OtherFacts
+
+/-!
+# Consequences of the strong Grunsky inequality (Section 3)
+
+The bilinear bound on `ℓ²`, the bound for principal blocks and for compressions, and the bound for
+the odd and the even block.
 -/
-import Robinson.Defs.Basic
-import Robinson.Defs.Grunsky
-import Robinson.NotFormalized
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -279,10 +286,10 @@ theorem compression_bound {A : ℕ → ℕ → ℂ} (hA : FinSecBound A) {k : �
   rw [← bilinf_comb hA V hcol x y, ← hu.tsum_eq, ← hw.tsum_eq]
   exact (bilinf_of_finSecBound hA _ _ hu.summable hw.summable).2.2
 
-/-! ## The three rows -/
+/-! ## The statements of the paper -/
 
-/-- sec_03_tools.tex:32-35 (eq:cauchy), given the strong Grunsky inequality. -/
-theorem sec3_cauchy_proved (hG : FactGrunsky) (g : ℂ → ℂ) (hg : InS g) (γ : ℕ → ℕ → ℂ)
+/-- The bound `|xᵀ C(g) y| ≤ ‖x‖ ‖y‖` on `ℓ²`, from the strong Grunsky inequality. -/
+theorem sec3_cauchy_proved (hG : GrunskyInequalityS) (g : ℂ → ℂ) (hg : InS g) (γ : ℕ → ℕ → ℂ)
     (hγ : IsGrunskyCoeff g γ)
     (x y : ℕ → ℂ) (hx : Summable fun n => ‖x n‖ ^ 2) (hy : Summable fun n => ‖y n‖ ^ 2) :
     (∀ n, Summable fun m => Cmat γ n m * y m) ∧ Summable (fun n => x n * ∑' m, Cmat γ n m * y m) ∧
@@ -290,8 +297,8 @@ theorem sec3_cauchy_proved (hG : FactGrunsky) (g : ℂ → ℂ) (hg : InS g) (γ
   bilinf_of_finSecBound (hG g γ hg hγ) x y hx hy
 
 open Classical in
-/-- sec_03_tools.tex:36: principal blocks and compressions, given the strong Grunsky inequality. -/
-theorem sec3_blocks_compressions_proved (hG : FactGrunsky) (g : ℂ → ℂ) (hg : InS g) (γ : ℕ → ℕ → ℂ)
+/-- The bound for principal blocks and for compressions, from the strong Grunsky inequality. -/
+theorem sec3_blocks_compressions_proved (hG : GrunskyInequalityS) (g : ℂ → ℂ) (hg : InS g) (γ : ℕ → ℕ → ℂ)
     (hγ : IsGrunskyCoeff g γ) :
     (∀ (S : Set ℕ) (x y : ℕ → ℂ), Summable (fun n => ‖x n‖ ^ 2) → Summable (fun n => ‖y n‖ ^ 2) →
       ‖bilinf x (fun n m => if n ∈ S ∧ m ∈ S then Cmat γ n m else 0) y‖ ≤
@@ -421,12 +428,12 @@ private lemma isGrunskyCoeff_sign {f h : ℂ → ℂ} (hh : IsOddRoot f h) {γ :
   · rw [hk, hexp, kernelQuot_neg hh hs ht]
 
 set_option linter.unusedVariables false in
-/-- sec_03_tools.tex:43, given the strong Grunsky inequality and the uniqueness of Grunsky coefficients
-(row `sec3_grunsky_unique`, the hypothesis `hX`). -/
+/-- The blocks `O` and `E` are symmetric with norm at most `1`, from the strong Grunsky inequality and the uniqueness of
+the Grunsky coefficients (`sec3_grunsky_unique`), the hypothesis `hX`. -/
 theorem sec3_OE_contractions_proved_from
     (hX : ∀ (g : ℂ → ℂ) (hg : InS g) (γ γ' : ℕ → ℕ → ℂ) (h : IsGrunskyCoeff g γ)
       (h' : IsGrunskyCoeff g γ'), γ = γ')
-    (hG : FactGrunsky) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
+    (hG : GrunskyInequalityS) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
     (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ) :
     (∀ n m : ℕ, Oblock γ n m = Oblock γ m n) ∧ (∀ n m : ℕ, Eblock γ n m = Eblock γ m n) ∧
       (∀ n m : ℕ, Cmat γ n m = Oblock γ n m + Eblock γ n m) ∧

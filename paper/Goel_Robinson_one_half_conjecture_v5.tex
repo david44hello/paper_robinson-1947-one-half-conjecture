@@ -23,10 +23,11 @@ Let $\cS$ be the class of univalent functions $f(z)=z+a_2z^2+\cdots$ in the unit
 \item \textbf{2026-11-16, 21:39 UTC} --- v3.03: \href{https://doi.org/10.5281/zenodo.23953160}{doi:10.5281/zenodo.23953160} (latest \href{https://doi.org/10.5281/zenodo.23953159}{23953159}) $\cdot$ \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v3.03}{GitHub v3.03}
 \item \textbf{2026-11-17, 05:02 UTC} --- v3.04: \href{https://doi.org/10.5281/zenodo.24297234}{doi:10.5281/zenodo.24297234} $\cdot$ \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v3.04}{GitHub v3.04}
 \item \textbf{2026-12-21, 00:58 UTC} --- v3.05: \href{https://doi.org/10.5281/zenodo.25467382}{doi:10.5281/zenodo.25467382} $\cdot$ \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v3.05}{GitHub v3.05}
-\item \textbf{2026-12-23, 04:21 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25551577}{doi:10.5281/zenodo.25551577} $\cdot$ \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v4}{GitHub v4}
+\item \textbf{2026-12-23, 04:21 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25551577}{doi:10.5281/zenodo.25551577} $\cdot$ \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v4}{GitHub v4} $\cdot$ \href{https://hexagonmath.org/2612.06575}{Hexagon 2612.06575}
+\item \textbf{2026-12-29, 22:18 UTC} --- v5: \href{https://doi.org/10.5281/zenodo.25770738}{doi:10.5281/zenodo.25770738} $\cdot$ \href{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v5}{GitHub v5}
 \end{itemize}
 An expanded version of this paper, with further results, is~\cite{Goel26}, at \url{https://doi.org/10.5281/zenodo.23953148}}
-\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/v3.04/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 117 of 153 checked statements are proved unconditionally (Lemmas~2.1, 2.3, 4.2, 4.3, 4.7, 5.3, 5.4, 7.2, and~8.1, Propositions~2.5 and~5.2, for given Grunsky coefficients Lemmas~3.1 and~6.3 and Proposition~5.1, Corollary~5.5, Remark~5.6, Parts~i and~iv of~Lemma~4.4, Parts~i and~ii of~Lemma~4.5, Part~i of~Proposition~7.5, and single proof steps, among them the last steps of~Propositions~6.1 and~7.1 from bounds of the second group), and 36 (Theorems~1.1 and~1.2, Propositions~2.4, 4.1, 6.1, and~7.1, Lemmas~2.2, 4.6, 7.3, 7.4, and~7.6, the other parts of~Lemmas~4.4 and~4.5 and of~Proposition~7.5, Remark~8.2, and single proof steps) are proved from six cited theorems, namely the argument principle and the Jordan curve theorem, de~Branges' theorem, the area theorem, Grunsky's inequality, and the expansion of functions of two variables into power series, and from fourteen bounds that the programs of this paper enclose, for~Lemmas~4.8, 6.2, 6.4, and~7.6, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Lemmas~4.8, 6.2, and~6.4 are not formalized as stated.}
+\footnotetext[2]{\raggedright Lean~4 source: \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}\url{https://github.com/david44hello/paper_robinson-1947-one-half-conjecture/tree/main/lean}}
 \input{sec_01_intro}
 \input{sec_02_reduction}
 \input{sec_03_tools}
@@ -35,11 +36,18 @@ An expanded version of this paper, with further results, is~\cite{Goel26}, at \u
 \input{sec_06_far}
 \input{sec_07_middle}
 \input{sec_08_proof}
+\section{Discussion}\label{sec:discussion}
+In its first versions, this paper relied on computer checks in all three ranges of the angle~$\theta$. Frank Wikstr\"om then supplied the two proofs by hand of
+Lemmas~\ref{lem:Wcert} and~\ref{lem:Rcert}, so the range $135^\circ\le\theta\le180^\circ$ no longer needs a program. The other two ranges still do: the small angles use exact rational
+arithmetic (Section~\ref{sec:near}), and the middle angles use interval arithmetic (Section~\ref{sec:middle}). We do not know a proof by hand for these two ranges.
+
 \section*{Data and code availability}
-The programs of Sections~\ref{sec:near}, \ref{sec:far} and~\ref{sec:middle}, their input data and their outputs are in the repository \cite{Repo}.
+The programs of Sections~\ref{sec:near} and~\ref{sec:middle}, their input data and their outputs are in the repository \cite{Repo}, together with the programs of our earlier proofs of Lemmas~\ref{lem:Wcert} and~\ref{lem:Rcert}.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+The author is deeply grateful to Professor Frank Wikstr\"om (Lund University), to whom the short proofs by hand of Lemmas~\ref{lem:Wcert} and~\ref{lem:Rcert} in Section~\ref{sec:far} (covering the large-angle range $135^\circ\le\theta\le180^\circ$) are due. His proofs replace the computer-assisted cell and interval checks in exact rational arithmetic used for this range in versions~1--4 of this paper, removing all computer verification from Section~\ref{sec:far}.
+
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

@@ -1,12 +1,17 @@
-/-
-Robinson/Proofs/SigmaPos.lean — proofs of sec6_sigma_pos.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Basic
+public import Robinson.Defs.Objects
+public import Robinson.Defs.Grunsky
+public import Robinson.Proofs.Arith
+public import Robinson.Proofs.OddRootGram
+
+/-!
+# The numbers `σ₊` and `σ₋` of Section 6 are positive
 -/
-import Robinson.Defs.Basic
-import Robinson.Defs.Matrix2
-import Robinson.Defs.Grunsky
-import Robinson.Proofs.Arith
-import Robinson.Proofs.OddRootGram
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -135,7 +140,7 @@ private lemma sp_sigM_pos {θ : ℝ} (h0 : 0 < θ) (hπ : θ ≤ Real.pi) : 0 < 
     rw [hz, hB, hA, ← Complex.ofReal_div, Complex.ofReal_im]
   linarith [sp_im_zθ_pos h0 hπ]
 
-/-! ## Row -/
+/-! ## The statement of the paper -/
 
 theorem sec6_sigma_pos_proved : ∀ θ : ℝ, 0 < θ → θ ≤ Real.pi → 0 < sigM θ ∧ 0 < sigP θ :=
   fun _ h0 hπ => ⟨sp_sigM_pos h0 hπ, sp_sigP_pos _⟩

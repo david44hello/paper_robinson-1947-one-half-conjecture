@@ -1,9 +1,16 @@
-/-
-Robinson/Proofs/Sec6PhiD.lean — the reasons for `b₁ ≤ L` in Section 6 (sec6_phi_d_range): `z_θ` in the closed
-first quadrant, `0 ≤ φ ≤ π/2`, `d ≤ 2(σ₊ + σ₋) = L` and `L² - d² ≥ 0`.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Proofs.Sec6Values
+
+/-!
+# The reasons for `b₁ ≤ L` in Section 6
+
+The point `z_θ` lies in the closed first quadrant, `0 ≤ φ ≤ π/2`, `d ≤ 2(σ₊ + σ₋) = L` and
+`L² - d² ≥ 0`.
 -/
-import Robinson.Proofs.Sec6Values
+
+@[expose] public section
 
 namespace Robinson.Proofs
 

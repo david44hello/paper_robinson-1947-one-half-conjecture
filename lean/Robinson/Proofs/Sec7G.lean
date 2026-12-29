@@ -1,10 +1,15 @@
-/-
-Robinson/Proofs/Sec7G.lean — proofs of lem_7_3, eq_UR, lem_7_4, prop_7_5_ii.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Grunsky
+public import Robinson.OtherFacts
+public import Robinson.Proofs.Sec7Lin
+
+/-!
+# Proofs of Lemmas 7.3 and 7.4 and of Proposition 7.5(ii)
 -/
-import Robinson.Defs.Grunsky
-import Robinson.NotFormalized
-import Robinson.Proofs.Sec7Lin
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -832,7 +837,7 @@ lemma R_part {f h : ℂ → ℂ} {γ γf : ℕ → ℕ → ℂ} (hγ : IsGrunsky
   have hE' : (fun k j => Eblock γ (2 * k) (2 * j)) = Cmat γf := funext fun k => funext fun j => hKf k j
   rw [Rfun, hl1, hl2, hps, hpt, s_sq, t_sq, ← hQ, hBar, bE_aE_reindex, bE_aE_reindex, hE', s_sq, t_sq]
 
-/-! ## (eq:UR): the real form -/
+/-! ## The real form of `U(O₂)` and `R(O₂)` -/
 
 lemma UR_real {g : ℂ → ℂ} {γ : ℕ → ℕ → ℂ} (hγ : IsGrunskyCoeff g γ)
     (hEsym : ∀ n m, Eblock γ n m = Eblock γ m n) (θ : ℝ) (M : Matrix (Fin 2) (Fin 2) ℂ)
@@ -995,11 +1000,12 @@ end Sec7G
 
 open Sec7G
 
-/-! ## The four rows -/
+/-! ## The statements of the paper -/
 
 set_option linter.unusedVariables false in
-/-- Lemma 7.3, conditional on the rows lem_3_1_i, lem_3_1_ii, lem_3_1_iii, sec3_OE_contractions,
-sec5_O2_entries, sec3_grunsky_exists, eq_Kf, lem_6_3, prop_5_1 (in this order). -/
+/-- Lemma 7.3 from `lem_3_1_i`, `lem_3_1_ii`, `lem_3_1_iii`, `sec3_OE_contractions`, `sec5_O2_entries`,
+`sec3_grunsky_exists`, `eq_Kf`, `lem_6_3` and `prop_5_1`, in this order. They are hypotheses here, in the form of the
+theorems of `Robinson.Paper.Statements`. -/
 theorem lem_7_3_proved_from
     (h31i : ∀ (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h) (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ)
       (s t : ℂ) (hs : s ∈ ball (0 : ℂ) 1) (ht : t ∈ ball (0 : ℂ) 1),
@@ -1015,7 +1021,7 @@ theorem lem_7_3_proved_from
       ContinuousOn (fun s => 2 * bilinf (aOdd s) (Oblock γ) (aOdd s)) (ball (0 : ℂ) 1) ∧
         2 * bilinf (aOdd 0) (Oblock γ) (aOdd 0) = 0 ∧
         ∀ s ∈ ball (0 : ℂ) 1, exp (2 * bilinf (aOdd s) (Oblock γ) (aOdd s)) = pfun f (s ^ 2))
-    (hOE : ∀ (hG : FactGrunsky) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
+    (hOE : ∀ (hG : GrunskyInequalityS) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
       (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ),
       (∀ n m : ℕ, Oblock γ n m = Oblock γ m n) ∧ (∀ n m : ℕ, Eblock γ n m = Eblock γ m n) ∧
         (∀ n m : ℕ, Cmat γ n m = Oblock γ n m + Eblock γ n m) ∧
@@ -1029,7 +1035,7 @@ theorem lem_7_3_proved_from
       bilinf (fun n => (uvec θ n : ℂ)) (Oblock γ) (fun n => (uvec θ n : ℂ)) = cA θ (O2 γ θ) ∧
         bilinf (fun n => (vvec θ n : ℂ)) (Oblock γ) (fun n => (vvec θ n : ℂ)) = cB θ (O2 γ θ) ∧
         bilinf (fun n => (uvec θ n : ℂ)) (Oblock γ) (fun n => (vvec θ n : ℂ)) = cC θ (O2 γ θ))
-    (hgex : ∀ (hB : FactBidiscPowerSeries) (g : ℂ → ℂ) (hg : InS g),
+    (hgex : ∀ (hB : BidiscPowerSeries) (g : ℂ → ℂ) (hg : InS g),
       ∃ γ : ℕ → ℕ → ℂ, IsGrunskyCoeff g γ ∧ ∀ n m : ℕ, γ n m = γ m n)
     (hKf : ∀ (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h) (γ γf : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ)
       (hγf : IsGrunskyCoeff f γf),
@@ -1042,7 +1048,7 @@ theorem lem_7_3_proved_from
         bilinf (betaV z) (Cmat γ) (alphaV w) + bilinf (betaV w) (Cmat γ) (alphaV z))
     (h51 : ∀ (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h) (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ)
       (θ : ℝ) (h0 : 0 < θ) (hπ : θ ≤ Real.pi), Q f (zθ θ) (conj (zθ θ)) = Qrel θ (O2 γ θ))
-    (hB : FactBidiscPowerSeries) (hG : FactGrunsky) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
+    (hB : BidiscPowerSeries) (hG : GrunskyInequalityS) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
     (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ) (θ : ℝ) (h0 : 0 < θ) (hπ : θ ≤ Real.pi) :
     Ufun θ (O2 γ θ) = bilinf (fun n => aEven (sθ θ) n - aEven (conj (sθ θ)) n) (Eblock γ)
         (fun n => aEven (sθ θ) n + aEven (conj (sθ θ)) n) ∧
@@ -1062,7 +1068,8 @@ theorem lem_7_3_proved_from
 
 
 set_option linter.unusedVariables false in
-/-- (eq:UR), conditional on the same rows as `lem_7_3_proved_from`. -/
+/-- The real form `iU(O₂) = -4 u_eᵀ E v_e`, `R(O₂) = 2(β₀ᵀ E u_e + β₁ᵀ E v_e)`, with the hypotheses of
+`lem_7_3_proved_from`. -/
 theorem eq_UR_proved_from
     (h31i : ∀ (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h) (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ)
       (s t : ℂ) (hs : s ∈ ball (0 : ℂ) 1) (ht : t ∈ ball (0 : ℂ) 1),
@@ -1078,7 +1085,7 @@ theorem eq_UR_proved_from
       ContinuousOn (fun s => 2 * bilinf (aOdd s) (Oblock γ) (aOdd s)) (ball (0 : ℂ) 1) ∧
         2 * bilinf (aOdd 0) (Oblock γ) (aOdd 0) = 0 ∧
         ∀ s ∈ ball (0 : ℂ) 1, exp (2 * bilinf (aOdd s) (Oblock γ) (aOdd s)) = pfun f (s ^ 2))
-    (hOE : ∀ (hG : FactGrunsky) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
+    (hOE : ∀ (hG : GrunskyInequalityS) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
       (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ),
       (∀ n m : ℕ, Oblock γ n m = Oblock γ m n) ∧ (∀ n m : ℕ, Eblock γ n m = Eblock γ m n) ∧
         (∀ n m : ℕ, Cmat γ n m = Oblock γ n m + Eblock γ n m) ∧
@@ -1092,7 +1099,7 @@ theorem eq_UR_proved_from
       bilinf (fun n => (uvec θ n : ℂ)) (Oblock γ) (fun n => (uvec θ n : ℂ)) = cA θ (O2 γ θ) ∧
         bilinf (fun n => (vvec θ n : ℂ)) (Oblock γ) (fun n => (vvec θ n : ℂ)) = cB θ (O2 γ θ) ∧
         bilinf (fun n => (uvec θ n : ℂ)) (Oblock γ) (fun n => (vvec θ n : ℂ)) = cC θ (O2 γ θ))
-    (hgex : ∀ (hB : FactBidiscPowerSeries) (g : ℂ → ℂ) (hg : InS g),
+    (hgex : ∀ (hB : BidiscPowerSeries) (g : ℂ → ℂ) (hg : InS g),
       ∃ γ : ℕ → ℕ → ℂ, IsGrunskyCoeff g γ ∧ ∀ n m : ℕ, γ n m = γ m n)
     (hKf : ∀ (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h) (γ γf : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ)
       (hγf : IsGrunskyCoeff f γf),
@@ -1105,7 +1112,7 @@ theorem eq_UR_proved_from
         bilinf (betaV z) (Cmat γ) (alphaV w) + bilinf (betaV w) (Cmat γ) (alphaV z))
     (h51 : ∀ (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h) (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ)
       (θ : ℝ) (h0 : 0 < θ) (hπ : θ ≤ Real.pi), Q f (zθ θ) (conj (zθ θ)) = Qrel θ (O2 γ θ))
-    (hB : FactBidiscPowerSeries) (hG : FactGrunsky) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
+    (hB : BidiscPowerSeries) (hG : GrunskyInequalityS) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
     (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ) (θ : ℝ) (h0 : 0 < θ) (hπ : θ ≤ Real.pi) :
     I * Ufun θ (O2 γ θ) =
         -4 * bilinf (fun n => (wEven θ 0 n : ℂ)) (Eblock γ) (fun n => (wEven θ 1 n : ℂ)) ∧
@@ -1116,7 +1123,7 @@ theorem eq_UR_proved_from
   exact UR_real hγ hEsym θ (O2 γ θ) hU hR
 
 set_option linter.unusedVariables false in
-/-- Lemma 7.4, conditional on the rows of `lem_7_3_proved_from` and sec7_gram (last). -/
+/-- Lemma 7.4 with the hypotheses of `lem_7_3_proved_from` and, as the last one, `sec7_gram`. -/
 theorem lem_7_4_proved_from
     (h31i : ∀ (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h) (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ)
       (s t : ℂ) (hs : s ∈ ball (0 : ℂ) 1) (ht : t ∈ ball (0 : ℂ) 1),
@@ -1132,7 +1139,7 @@ theorem lem_7_4_proved_from
       ContinuousOn (fun s => 2 * bilinf (aOdd s) (Oblock γ) (aOdd s)) (ball (0 : ℂ) 1) ∧
         2 * bilinf (aOdd 0) (Oblock γ) (aOdd 0) = 0 ∧
         ∀ s ∈ ball (0 : ℂ) 1, exp (2 * bilinf (aOdd s) (Oblock γ) (aOdd s)) = pfun f (s ^ 2))
-    (hOE : ∀ (hG : FactGrunsky) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
+    (hOE : ∀ (hG : GrunskyInequalityS) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
       (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ),
       (∀ n m : ℕ, Oblock γ n m = Oblock γ m n) ∧ (∀ n m : ℕ, Eblock γ n m = Eblock γ m n) ∧
         (∀ n m : ℕ, Cmat γ n m = Oblock γ n m + Eblock γ n m) ∧
@@ -1146,7 +1153,7 @@ theorem lem_7_4_proved_from
       bilinf (fun n => (uvec θ n : ℂ)) (Oblock γ) (fun n => (uvec θ n : ℂ)) = cA θ (O2 γ θ) ∧
         bilinf (fun n => (vvec θ n : ℂ)) (Oblock γ) (fun n => (vvec θ n : ℂ)) = cB θ (O2 γ θ) ∧
         bilinf (fun n => (uvec θ n : ℂ)) (Oblock γ) (fun n => (vvec θ n : ℂ)) = cC θ (O2 γ θ))
-    (hgex : ∀ (hB : FactBidiscPowerSeries) (g : ℂ → ℂ) (hg : InS g),
+    (hgex : ∀ (hB : BidiscPowerSeries) (g : ℂ → ℂ) (hg : InS g),
       ∃ γ : ℕ → ℕ → ℂ, IsGrunskyCoeff g γ ∧ ∀ n m : ℕ, γ n m = γ m n)
     (hKf : ∀ (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h) (γ γf : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ)
       (hγf : IsGrunskyCoeff f γf),
@@ -1161,7 +1168,7 @@ theorem lem_7_4_proved_from
       (θ : ℝ) (h0 : 0 < θ) (hπ : θ ≤ Real.pi), Q f (zθ θ) (conj (zθ θ)) = Qrel θ (O2 γ θ))
     (hgram : ∀ (θ : ℝ) (h0 : 0 < θ) (hπ : θ ≤ Real.pi),
       ∀ i j : Fin 4, HasSum (fun n => wEven θ i n * wEven θ j n) (Gram θ i j))
-    (hB : FactBidiscPowerSeries) (hG : FactGrunsky) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
+    (hB : BidiscPowerSeries) (hG : GrunskyInequalityS) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
     (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ) (θ : ℝ) (h0 : 0 < θ) (hπ : θ ≤ Real.pi) (lam mu : ℝ)
     (P : Matrix (Fin 4) (Fin 4) ℝ) (hP : P.PosDef) :
     ‖(lam : ℂ) * (I * Ufun θ (O2 γ θ)) - (mu : ℂ) * Rfun θ (O2 γ θ)‖ ≤ CP θ lam mu P := by
@@ -1171,7 +1178,7 @@ theorem lem_7_4_proved_from
   exact lem74_core hγ hEsym (fun N x y => (hfin N x y).2) θ (hgram θ h0 hπ) lam mu P hP
 
 set_option linter.unusedVariables false in
-/-- Proposition 7.5(ii), conditional on the rows of `lem_7_4_proved_from`. -/
+/-- Proposition 7.5(ii) with the hypotheses of `lem_7_4_proved_from`. -/
 theorem prop_7_5_ii_proved_from
     (h31i : ∀ (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h) (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ)
       (s t : ℂ) (hs : s ∈ ball (0 : ℂ) 1) (ht : t ∈ ball (0 : ℂ) 1),
@@ -1187,7 +1194,7 @@ theorem prop_7_5_ii_proved_from
       ContinuousOn (fun s => 2 * bilinf (aOdd s) (Oblock γ) (aOdd s)) (ball (0 : ℂ) 1) ∧
         2 * bilinf (aOdd 0) (Oblock γ) (aOdd 0) = 0 ∧
         ∀ s ∈ ball (0 : ℂ) 1, exp (2 * bilinf (aOdd s) (Oblock γ) (aOdd s)) = pfun f (s ^ 2))
-    (hOE : ∀ (hG : FactGrunsky) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
+    (hOE : ∀ (hG : GrunskyInequalityS) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
       (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ),
       (∀ n m : ℕ, Oblock γ n m = Oblock γ m n) ∧ (∀ n m : ℕ, Eblock γ n m = Eblock γ m n) ∧
         (∀ n m : ℕ, Cmat γ n m = Oblock γ n m + Eblock γ n m) ∧
@@ -1201,7 +1208,7 @@ theorem prop_7_5_ii_proved_from
       bilinf (fun n => (uvec θ n : ℂ)) (Oblock γ) (fun n => (uvec θ n : ℂ)) = cA θ (O2 γ θ) ∧
         bilinf (fun n => (vvec θ n : ℂ)) (Oblock γ) (fun n => (vvec θ n : ℂ)) = cB θ (O2 γ θ) ∧
         bilinf (fun n => (uvec θ n : ℂ)) (Oblock γ) (fun n => (vvec θ n : ℂ)) = cC θ (O2 γ θ))
-    (hgex : ∀ (hB : FactBidiscPowerSeries) (g : ℂ → ℂ) (hg : InS g),
+    (hgex : ∀ (hB : BidiscPowerSeries) (g : ℂ → ℂ) (hg : InS g),
       ∃ γ : ℕ → ℕ → ℂ, IsGrunskyCoeff g γ ∧ ∀ n m : ℕ, γ n m = γ m n)
     (hKf : ∀ (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h) (γ γf : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ)
       (hγf : IsGrunskyCoeff f γf),
@@ -1216,10 +1223,11 @@ theorem prop_7_5_ii_proved_from
       (θ : ℝ) (h0 : 0 < θ) (hπ : θ ≤ Real.pi), Q f (zθ θ) (conj (zθ θ)) = Qrel θ (O2 γ θ))
     (hgram : ∀ (θ : ℝ) (h0 : 0 < θ) (hπ : θ ≤ Real.pi),
       ∀ i j : Fin 4, HasSum (fun n => wEven θ i n * wEven θ j n) (Gram θ i j))
-    (hB : FactBidiscPowerSeries) (hG : FactGrunsky) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
+    (hB : BidiscPowerSeries) (hG : GrunskyInequalityS) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
     (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ) (θ : ℝ) (h0 : 0 < θ) (hπ : θ ≤ Real.pi) :
     (Ffun θ (O2 γ θ)).re ≤ (Q f (zθ θ) (conj (zθ θ))).re := by
-  have h74 := lem_7_4_proved_from h31i h31ii h31iii hOE hO2e hgex hKf h63 h51 hgram hB hG f h hf hh γ hγ θ h0 hπ (4 / 5) (1 / 2) Pmat
+  have h74 := lem_7_4_proved_from h31i h31ii h31iii hOE hO2e hgex hKf h63 h51 hgram hB hG f h hf hh γ hγ θ h0 hπ (4 /
+      5) (1 / 2) Pmat
     Pmat_posDef
   have hQ := h51 f h hf hh γ hγ θ h0 hπ
   set X := ((4 / 5 : ℝ) : ℂ) * (I * Ufun θ (O2 γ θ)) - ((1 / 2 : ℝ) : ℂ) * Rfun θ (O2 γ θ) with hX

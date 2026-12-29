@@ -1,12 +1,17 @@
-/-
-Robinson/Proofs/Assembly.lean — proofs of thm_1_2, rem_8_2 (conditional on the three ranges).
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Basic
+public import Robinson.Proofs.Sec2Basic
+public import Robinson.Proofs.Normalize
+public import Robinson.Proofs.Connector
+public import Robinson.Proofs.Sec2Rest
+
+/-!
+# Theorem 1.2 and Remark 8.2 from the three ranges of angles
 -/
-import Robinson.Defs.Basic
-import Robinson.Proofs.Sec2Basic
-import Robinson.Proofs.Normalize
-import Robinson.Proofs.Connector
-import Robinson.Proofs.Sec2Rest
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -14,7 +19,7 @@ open Robinson Complex Metric Filter Topology
 open ComplexConjugate
 open scoped Matrix
 
-/-! ### The points `z_θ` and `\overline{z_θ}` -/
+/-! ### The points `z_θ` and `conj z_θ` -/
 
 private lemma asm_zθ_mem_ball (θ : ℝ) : zθ θ ∈ ball (0 : ℂ) 1 := by
   rw [mem_ball_zero_iff]
@@ -27,7 +32,7 @@ private lemma asm_conj_zθ_mem_ball (θ : ℝ) : conj (zθ θ) ∈ ball (0 : ℂ
   rw [mem_ball_zero_iff] at h ⊢
   rwa [Complex.norm_conj]
 
-/-- `\overline{z_θ} = ½ e^{-iθ/2}`. -/
+/-- `conj z_θ = ½ e^{-iθ/2}`. -/
 private lemma asm_conj_zθ (θ : ℝ) : conj (zθ θ) = (1 / 2 : ℂ) * exp (((-(θ / 2) : ℝ) : ℂ) * I) := by
   unfold zθ
   rw [map_mul, ← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I, map_div₀, map_one,
@@ -44,7 +49,7 @@ private lemma asm_half_exp_mul (α β : ℝ) :
   push_cast
   ring
 
-/-- By Lemma 2.3 (rotation): `Q_{g_φ}(z_θ, \overline{z_θ}) = Q_g(½ e^{iφ} e^{iθ/2}, ½ e^{iφ} e^{-iθ/2})`. -/
+/-- By Lemma 2.3 (rotation): `Q_{g_φ}(z_θ, conj z_θ) = Q_g(½ e^{iφ} e^{iθ/2}, ½ e^{iφ} e^{-iθ/2})`. -/
 private lemma asm_Q_rotate_zθ {g : ℂ → ℂ} (hg : InS g) (φ θ : ℝ) :
     Q (rotate φ g) (zθ θ) (conj (zθ θ)) =
       Q g ((1 / 2 : ℂ) * exp ((φ : ℂ) * I) * exp (((θ / 2 : ℝ) : ℂ) * I))
@@ -53,7 +58,7 @@ private lemma asm_Q_rotate_zθ {g : ℂ → ℂ} (hg : InS g) (φ θ : ℝ) :
   unfold zθ
   congr 1 <;> ring
 
-/-! ### Reduction of a pair at angular distance `θ` to the pair `(z_θ, \overline{z_θ})` -/
+/-! ### Reduction of a pair at angular distance `θ` to the pair `(z_θ, conj z_θ)` -/
 
 /-- A point of modulus `½` is `½ e^{iα}` for some real `α`. -/
 private lemma asm_exists_half_exp {z : ℂ} (hz : ‖z‖ = 1 / 2) :
@@ -64,8 +69,8 @@ private lemma asm_exists_half_exp {z : ℂ} (hz : ‖z‖ = 1 / 2) :
   push_cast
   ring
 
-/-- On the circle `|z| = ½`: if `w = z e^{±iθ}`, then `Q_g(z, w) = Q_{g_φ}(z_θ, \overline{z_θ})` for some real `φ`
-(Lemma 2.3, rotation, and the symmetry of `Q`). -/
+/-- On the circle `|z| = ½`: if `w = z e^{±iθ}`, then `Q_g(z, w) = Q_{g_φ}(z_θ, conj z_θ)` for some real `φ` (Lemma 2.3,
+rotation, and the symmetry of `Q`). -/
 private lemma asm_half_reduce {g : ℂ → ℂ} (hg : InS g) {z w : ℂ} (hz : ‖z‖ = 1 / 2) {θ : ℝ}
     (hzw : w = z * exp ((θ : ℂ) * I) ∨ w = z * exp (-((θ : ℂ) * I))) :
     ∃ φ : ℝ, Q g z w = Q (rotate φ g) (zθ θ) (conj (zθ θ)) := by
@@ -104,9 +109,9 @@ private lemma asm_dil_reduce {f : ℂ → ℂ} (hf : InS f) {r : ℝ} (hr : 0 < 
   rw [hcz, hcw] at hQ
   exact ⟨hz', hw', hQ.symm⟩
 
-/-- For `f ∈ 𝒮`, `0 < r ≤ ½`, `|z| = r` and `w = z e^{±iθ}`: `Q_f(z, w) = Q_g(z_θ, \overline{z_θ})` for some
-`g ∈ 𝒮` (a dilation followed by a rotation of `f`). -/
-private lemma asm_reduce {f : ℂ → ℂ} (hf : InS f) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1 / 2) {z w : ℂ}
+/-- For `f ∈ 𝒮`, `0 < r ≤ ½`, `|z| = r` and `w = z e^{±iθ}`: `Q_f(z, w) = Q_g(z_θ, conj z_θ)` for some `g ∈ 𝒮` (a
+dilation followed by a rotation of `f`). -/
+lemma reduce_to_normal_pair {f : ℂ → ℂ} (hf : InS f) {r : ℝ} (hr : 0 < r) (hr' : r ≤ 1 / 2) {z w : ℂ}
     (hz : ‖z‖ = r) (hw : ‖w‖ = r) {θ : ℝ}
     (hzw : w = z * exp ((θ : ℂ) * I) ∨ w = z * exp (-((θ : ℂ) * I))) :
     ∃ g : ℂ → ℂ, InS g ∧ Q f z w = Q g (zθ θ) (conj (zθ θ)) := by
@@ -122,8 +127,8 @@ private lemma asm_reduce {f : ℂ → ℂ} (hf : InS f) {r : ℝ} (hr : 0 < r) (
 
 /-! ### Theorem 1.2: positivity on pairs of distinct points of a circle `|z| = r ≤ ½` -/
 
-/-- Under the hypothesis `Re Q_g(z_θ, \overline{z_θ}) > 0` for all `g ∈ 𝒮`, `0 < θ ≤ π`: `Re Q_f(z, w) > 0` for
-distinct `z, w` on the circle `|z| = ½` (normal form of the pair and Lemma 2.3, rotation). -/
+/-- Under the hypothesis `Re Q_g(z_θ, conj z_θ) > 0` for all `g ∈ 𝒮`, `0 < θ ≤ π`: `Re Q_f(z, w) > 0` for distinct
+`z, w` on the circle `|z| = ½` (normal form of the pair and Lemma 2.3, rotation). -/
 private lemma asm_re_Q_pos_half
     (h : ∀ f : ℂ → ℂ, InS f → ∀ θ : ℝ, 0 < θ → θ ≤ Real.pi → 0 < (Q f (zθ θ) (conj (zθ θ))).re)
     {f : ℂ → ℂ} (hf : InS f) {z w : ℂ} (hz : ‖z‖ = 1 / 2) (hw : ‖w‖ = 1 / 2) (hzw : z ≠ w) :
@@ -144,8 +149,8 @@ private lemma asm_re_Q_pos
   rw [hQ]
   exact asm_re_Q_pos_half h (lem_2_3_dil_proved f hf r hr hr').1 hz' hw' hzw'
 
-/-- The three ranges `(0, θ₀]`, `[50.3°, 135°]`, `[135°, 180°]` cover `(0, π]` (Lemma 8.1), and on each the
-hypothesis gives `Re Q_f(z_θ, \overline{z_θ}) > 0` (on the first, `sin²(θ/2)/80 > 0` since `0 < θ/2 < π`). -/
+/-- The three ranges `(0, θ₀]`, `[50.3°, 135°]`, `[135°, 180°]` cover `(0, π]` (Lemma 8.1), and on each the hypothesis
+gives `Re Q_f(z_θ, conj z_θ) > 0` (on the first, `sin²(θ/2)/80 > 0` since `0 < θ/2 < π`). -/
 private lemma asm_re_Q_pos_all
     (hnear : ∀ f : ℂ → ℂ, InS f → ∀ θ : ℝ, 0 < θ → θ ≤ θ₀ →
       Real.sin (θ / 2) ^ 2 / 80 ≤ (Q f (zθ θ) (conj (zθ θ))).re)
@@ -181,7 +186,7 @@ theorem rem_8_2_from
     ∀ θ : ℝ, 0 < θ → θ ≤ Real.pi → (w = z * exp ((θ : ℂ) * I) ∨ w = z * exp (-((θ : ℂ) * I))) →
       (θ ≤ θ₀ → Real.sin (θ / 2) ^ 2 / 80 ≤ (Q f z w).re) ∧ (deg 135 ≤ θ → 1 / 2000 < (Q f z w).re) := by
   intro f hf r hr hr' z w hz hw θ hθ0 hθπ hzw
-  obtain ⟨g, hg, hQ⟩ := asm_reduce hf hr hr' hz hw hzw
+  obtain ⟨g, hg, hQ⟩ := reduce_to_normal_pair hf hr hr' hz hw hzw
   rw [hQ]
   refine ⟨fun h1 => hnear g hg θ hθ0 h1, fun h3 => hfar g hg θ h3 ?_⟩
   rw [sec8_cover_proved.1]

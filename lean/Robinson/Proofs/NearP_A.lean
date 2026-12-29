@@ -1,13 +1,21 @@
-/-
-Robinson/Proofs/NearP_A.lean — proofs of the power-series layer of Section 4 (first part).
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.NearP
+public import Robinson.OtherFacts
+public import Robinson.Proofs.Sec3Local
+public import Robinson.Proofs.Sec4Hat
+public import Robinson.Proofs.Sec4Elem
+public import Robinson.ComputerChecked
+
+/-!
+# The power series of Section 4, first part
+
+The function `G_τ`, the area theorem for it, the formula for `Π`, Lemma 4.2, the comparison function,
+and Proposition 4.1 from the bound on each cell.
 -/
-import Robinson.Defs.NearP
-import Robinson.NotFormalized
-import Robinson.Proofs.Sec3Local
-import Robinson.Proofs.Sec4Hat
-import Robinson.Proofs.Sec4Elem
-import Robinson.ComputerChecked
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -293,7 +301,7 @@ lemma gtau_hasSum {g φ : ℂ → ℂ} (hg : InS g) (hφ : IsSqrtQuot g φ) {ζ 
     have h2 : ¬ n % 2 = 1 := by omega
     simp [Glaurent, h1, h2]
 
-/-! ### Row: sec4_Gtau -/
+/-! ### Proof of `sec4_Gtau` -/
 
 lemma fT_mem_S {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) : InS (fT f τ) := by
   have hτ : -(τ : ℂ) ∈ ball (0 : ℂ) 1 := by
@@ -316,7 +324,7 @@ theorem sec4_Gtau_proved (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 
     fun ζ hζ => gtau_sq_mul hφ hζ, gtau_differentiableOn hφ.1, fun ζ _ => gtau_odd φ ζ, gtau_injOn hg hφ,
     fun ζ hζ => gtau_hasSum hg hφ hζ⟩
 
-/-! ### Rows: sec4_area, sec4_e_zero (the area theorem for `G_τ`) -/
+/-! ### Proof of `sec4_area`, `sec4_e_zero` (the area theorem for `G_τ`) -/
 
 /-- Re-indexing the area sum: `∑_n n |b_n|²` over the Laurent coefficients of `G_τ` is `|c|² + ∑_{j ≥ 2} (2j - 1)
 |coeff φ j|²`. -/
@@ -347,7 +355,7 @@ private lemma area_reindex {c : ℂ} {φ : ℂ → ℂ} {S : ℝ}
     ring
   · simp [Finset.sum_range_succ, Glaurent]
 
-theorem sec4_area_proved (hArea : FactArea) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
+theorem sec4_area_proved (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
     (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ) :
     Summable (fun j : ℕ => if 2 ≤ j then (2 * (j : ℝ) - 1) * ‖coeff φ j‖ ^ 2 else 0) ∧
       ‖cOf f τ‖ ^ 2 + ∑' j : ℕ, (if 2 ≤ j then (2 * (j : ℝ) - 1) * ‖coeff φ j‖ ^ 2 else 0) ≤ 1 ∧
@@ -361,7 +369,7 @@ theorem sec4_area_proved (hArea : FactArea) (f : ℂ → ℂ) (hf : InS f) (τ :
   simp only [etadef]
   linarith
 
-theorem sec4_e_zero_proved (hArea : FactArea) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
+theorem sec4_e_zero_proved (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
     (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ) (he : edef (cOf f τ) = 0) :
     cOf f τ = 1 ∧ etadef (cOf f τ) = 0 ∧ (∀ j : ℕ, 2 ≤ j → coeff φ j = 0) ∧
       Set.EqOn (fT f τ) koebe (ball (0 : ℂ) 1) := by
@@ -420,7 +428,7 @@ theorem sec4_e_zero_proved (hArea : FactArea) (f : ℂ → ℂ) (hf : InS f) (τ
   rw [eq_div_iff (pow_ne_zero 2 h1u)]
   exact h
 
-/-! ### The numbers `v`, `v + τξ` for `9/20 ≤ τ < 1/2`, `|ξ| < 1/4` -/
+/-! ### The numbers `Ψ`, `Ψ + τξ` for `9/20 ≤ τ < 1/2`, `|ξ| < 1/4` -/
 
 lemma vτ_ge {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) : 3 / 4 < vτ τ := by
   simp only [vτ]; nlinarith
@@ -463,9 +471,9 @@ lemma ball_quarter_sub {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) {ξ : �
       rw [norm_neg, norm_real, Real.norm_eq_abs, abs_of_pos (by linarith)]
       linarith
 
-/-! ### Row: sec4_Pi_formula -/
+/-! ### Proof of `sec4_Pi_formula` -/
 
-/-- The automorphism identity `(u - τ)/(1 - τu) = -τ + ξ` at `u = ξ/(v + τξ)`. -/
+/-- The automorphism identity `(u - τ)/(1 - τu) = -τ + ξ` at `u = ξ/(Ψ + τξ)`. -/
 lemma mobius_w {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) {ξ : ℂ} (hξ : ξ ∈ ball (0 : ℂ) (1 / 4)) :
     (ξ / ((vτ τ : ℂ) + (τ : ℂ) * ξ) - (τ : ℂ)) / (1 - (τ : ℂ) * (ξ / ((vτ τ : ℂ) + (τ : ℂ) * ξ))) =
       -(τ : ℂ) + ξ := by
@@ -495,7 +503,7 @@ lemma PiF_eq_fT {f : ℂ → ℂ} {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 /
   simp only [PiF, fT, koebeTransform]
   rw [harg, hnorm, ← mul_div_assoc, mul_div_mul_left _ _ hV0]
 
-/-- `1 + βξ = (v + τξ)/v`. -/
+/-- `1 + τ₁ξ = (Ψ + τξ)/Ψ`. -/
 lemma one_add_beta {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) (ξ : ℂ) :
     1 + (βτ τ : ℂ) * ξ = ((vτ τ : ℂ) + (τ : ℂ) * ξ) / (vτ τ : ℂ) := by
   have hV0 := vτ_ne_zero h1 h2
@@ -503,7 +511,7 @@ lemma one_add_beta {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) (ξ : ℂ) 
   push_cast
   field_simp
 
-/-- The map `u(ξ) = ξ/(v + τξ)`. -/
+/-- The map `u(ξ) = ξ/(Ψ + τξ)`. -/
 noncomputable def wmap (τ : ℝ) (ξ : ℂ) : ℂ := ξ / ((vτ τ : ℂ) + (τ : ℂ) * ξ)
 
 lemma wmap_zero (τ : ℝ) : wmap τ 0 = 0 := by simp [wmap]
@@ -514,7 +522,7 @@ lemma hasDerivAt_wmap {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) {ξ : �
   have h := (hasDerivAt_id' ξ).div (((hasDerivAt_id' ξ).const_mul (τ : ℂ)).const_add (vτ τ : ℂ)) hden
   convert h using 1 <;> first | rfl | ring
 
-/-- `L(ξ) = (1 + βξ) φ(u(ξ))` on `|ξ| < 1/4`. -/
+/-- `L(ξ) = (1 + τ₁ξ) φ(u(ξ))` on `|ξ| < 1/4`. -/
 lemma Lfun_eq {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) {φ : ℂ → ℂ}
     (hφ : IsSqrtQuot (fT f τ) φ) {ξ : ℂ} (hξ : ξ ∈ ball (0 : ℂ) (1 / 4)) :
     Lfun τ (cOf f τ) φ ξ = (1 + (βτ τ : ℂ) * ξ) * φ (wmap τ ξ) := by
@@ -524,7 +532,7 @@ lemma Lfun_eq {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2
   have hT : HasSum (fun i : ℕ => (1 + (βτ τ : ℂ) * ξ) * (coeff φ i * wmap τ ξ ^ i))
       ((1 + (βτ τ : ℂ) * ξ) * φ (wmap τ ξ)) :=
     (hasSum_coeff hφ.1 (w_mem_ball h1 h2 hξ)).mul_left (1 + (βτ τ : ℂ) * ξ)
-  -- the terms `j ≥ 2` of `(1 + βξ) φ(u)` are the terms of `B`
+  -- the terms `j ≥ 2` of `(1 + τ₁ξ) φ(u)` are the terms of `B`
   have hterm : ∀ k : ℕ, (1 + (βτ τ : ℂ) * ξ) * (coeff φ (k + 1) * wmap τ ξ ^ (k + 1)) =
       coeff φ (k + 1) * ξ ^ (k + 1) / ((vτ τ : ℂ) * ((vτ τ : ℂ) + (τ : ℂ) * ξ) ^ k) := by
     intro k
@@ -570,7 +578,7 @@ lemma PiF_coeff_one {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ �
   rw [coeff_one_eq, (hasDerivAt_PiF hf hb).deriv, add_zero]
   exact div_self (sec3_deriv_ne_zero_proved f hf _ (neg_tau_mem_ball h1 h2))
 
-/-- `Π(ξ) = v f_{-τ}(u(ξ))` has derivative `v f_{-τ}'(u(ξ)) u'(ξ)`. -/
+/-- `Π(ξ) = Ψ f_{-τ}(u(ξ))` has derivative `Ψ f_{-τ}'(u(ξ)) u'(ξ)`. -/
 lemma hasDerivAt_Vfw {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) {ξ : ℂ}
     (hξ : ξ ∈ ball (0 : ℂ) (1 / 4)) :
     HasDerivAt (fun x => (vτ τ : ℂ) * fT f τ (wmap τ x))
@@ -580,7 +588,7 @@ lemma hasDerivAt_Vfw {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ 
     (hT.differentiableOn.differentiableAt (isOpen_ball.mem_nhds (w_mem_ball h1 h2 hξ))).hasDerivAt
   exact (hfd.comp ξ (hasDerivAt_wmap h1 h2 hξ)).const_mul _
 
-/-- `π₂ = (2c - τ)/v`, from `Π(ξ) = v f_{-τ}(u(ξ))`: `Π''(0) = v (f_{-τ}''(0) u'(0)² + f_{-τ}'(0) u''(0))`. -/
+/-- `π₂ = (2c - τ)/Ψ`, from `Π(ξ) = Ψ f_{-τ}(u(ξ))`: `Π''(0) = Ψ (f_{-τ}''(0) u'(0)² + f_{-τ}'(0) u''(0))`. -/
 lemma PiF_coeff_two {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) :
     coeff (PiF f τ) 2 = (2 * cOf f τ - (τ : ℂ)) / (vτ τ : ℂ) := by
   have hT := fT_mem_S hf h1 h2
@@ -763,7 +771,7 @@ lemma numerator_identity {g : ℂ → ℂ} {R : ℝ} (hd : DifferentiableOn ℂ 
   rw [show UpsLin τ P2 (coeff g) ξ = _ from hU.tsum_eq]
   field_simp
 
-/-! ### Rows: lem_4_2, sec4_D_diagonal -/
+/-! ### Proof of `lem_4_2`, `sec4_D_diagonal` -/
 
 lemma PiF_differentiableOn {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) :
     DifferentiableOn ℂ (PiF f τ) (ball (0 : ℂ) (1 / 4)) :=
@@ -807,7 +815,7 @@ lemma Q_eq_Pi {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2
   congr 2
   ring
 
-/-- `D = 2 - 2τπ₂`. -/
+/-- `Q_0 = 2 - 2τπ₂`. -/
 lemma D_eq_two_sub {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) :
     Dτ τ (cOf f τ) = 2 - 2 * (τ : ℂ) * coeff (PiF f τ) 2 := by
   have hV' : (1 - (τ : ℂ) ^ 2) ≠ 0 := by
@@ -960,7 +968,7 @@ lemma beta_bounds {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) : 0 < βτ �
   rw [βτ, div_le_iff₀ (by linarith)]
   linarith
 
-/-- On `|ξ| < 1/(2 + |ν|)`: `1 - νξ ≠ 0` and `1 + βξ ≠ 0`. -/
+/-- On `|ξ| < 1/(2 + |ν|)`: `1 - νξ ≠ 0` and `1 + τ₁ξ ≠ 0`. -/
 lemma small_ball_facts {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) (c : ℂ) {ξ : ℂ}
     (hξ : ξ ∈ ball (0 : ℂ) (1 / (2 + ‖nuτ τ c‖))) :
     1 - nuτ τ c * ξ ≠ 0 ∧ 1 + (βτ τ : ℂ) * ξ ≠ 0 := by
@@ -985,7 +993,7 @@ lemma small_ball_facts {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) (c : �
     rw [norm_mul, norm_neg, norm_one, norm_real, Real.norm_eq_abs, abs_of_pos hb0] at this
     nlinarith [norm_nonneg ξ]
 
-/-- `Π̂(ξ) = ξ H(ξ)` with `H = (1 + βξ)/(1 - νξ)²`: its coefficients `π̂₀ = 0`, `π̂₁ = 1`, `π̂₂ = β + 2ν`. -/
+/-- `Π̂(ξ) = ξ H(ξ)` with `H = (1 + τ₁ξ)/(1 - νξ)²`: its coefficients `π̂₀ = 0`, `π̂₁ = 1`, `π̂₂ = τ₁ + 2ν`. -/
 lemma Pihat_low_coeffs {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) (c : ℂ) :
     coeff (Pihat τ c) 0 = 0 ∧ coeff (Pihat τ c) 1 = 1 ∧
       coeff (Pihat τ c) 2 = (2 * c - (τ : ℂ)) / (vτ τ : ℂ) := by
@@ -1051,7 +1059,8 @@ lemma PiJ_low_coeffs {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) (c : ℂ)
     rw [h.deriv]
     simp [zero_pow (by omega : j - 1 ≠ 0), zero_pow (by omega : j ≠ 0)]
 
-/-- `Π̂` is holomorphic on `|ξ| < 1/2` for `|c| ≤ 1`, with derivative `((1 + 2βξ)(1 - νξ) + 2νξ(1 + βξ))/(1 - νξ)³`. -/
+/-- `Π̂` is holomorphic on `|ξ| < 1/2` for `|c| ≤ 1`, with derivative `((1 + 2τ₁ξ)(1 - νξ) + 2νξ(1 + τ₁ξ))/(1 -
+νξ)³`. -/
 lemma nu_bound {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) {c : ℂ} (hc : ‖c‖ ≤ 1) : ‖nuτ τ c‖ ≤ 2 := by
   obtain ⟨-, hb, h12, -⟩ := sec4_hat_bounds_proved τ h1 h2.le
   exact (hb c hc).1.trans h12
@@ -1090,7 +1099,7 @@ lemma xi_mem_half {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) : xiτ τ �
   rw [mem_ball_zero_iff] at h ⊢
   linarith
 
-/-- `Π̂(ξ) - Π̂(-ξ) = 2ξ Π̂_o(iy)` at `ξ = iy` (the closed form of (sec4:hat)). -/
+/-- `Π̂(ξ) - Π̂(-ξ) = 2ξ Π̂_o(iy)` at `ξ = iy` (the closed form of `Π̂_o(iy)`). -/
 lemma Pihat_sub_eq {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) {c : ℂ} (hc : ‖c‖ ≤ 1) :
     Pihat τ c (xiτ τ) - Pihat τ c (-xiτ τ) = 2 * xiτ τ * PihatO τ c := by
   obtain ⟨hξ0, hξ, hsq⟩ := xi_facts h1 h2
@@ -1106,7 +1115,7 @@ lemma Pihat_sub_eq {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) {c : ℂ} (
   rw [hy]
   ring
 
-/-- `D = 2 - 2τ(β + 2ν)`. -/
+/-- `Q_0 = 2 - 2τ(τ₁ + 2ν)`. -/
 lemma Dτ_eq_beta_nu {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) (c : ℂ) :
     Dτ τ c = 2 - 2 * (τ : ℂ) * ((βτ τ : ℂ) + 2 * nuτ τ c) := by
   have hV0 := vτ_ne_zero h1 h2
@@ -1116,7 +1125,7 @@ lemma Dτ_eq_beta_nu {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) (c : ℂ)
   field_simp
   ring
 
-/-- `D = 2 - 2τπ̂₂` with `π̂₂ = (2c - τ)/v`. -/
+/-- `Q_0 = 2 - 2τπ̂₂` with `π̂₂ = (2c - τ)/Ψ`. -/
 lemma Dτ_eq_p2 {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) (c : ℂ) :
     Dτ τ c = 2 - 2 * (τ : ℂ) * ((2 * c - (τ : ℂ)) / (vτ τ : ℂ)) := by
   have hV0 := vτ_ne_zero h1 h2
@@ -1126,7 +1135,7 @@ lemma Dτ_eq_p2 {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) (c : ℂ) :
   field_simp
   ring
 
-/-- `Q̂ = D - y² T̂` (the closed forms of (sec4:hat)). -/
+/-- `Q̂ = Q_0 - y² T̂` for the closed forms of `Q̂` and `T̂`. -/
 lemma Qhat_eq {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) {c : ℂ} (hc : ‖c‖ ≤ 1) :
     Dτ τ c - (ysq τ : ℂ) * That τ c = Qhat τ c := by
   obtain ⟨-, -, -, -, -, R, hR1, -, -, -, hden⟩ := sec4_hat_bounds_proved τ h1 h2.le
@@ -1179,7 +1188,7 @@ lemma Pihat_Q_series {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) {c : ℂ}
   subst hy2
   ring
 
-/-- `T̂ = (D - Q̂)/y²` from the numerator identity, the `Q`-formula for `Π̂` and `Q̂ = D - y²T̂` (pure algebra). -/
+/-- `T̂ = (Q_0 - Q̂)/y²` from the numerator identity, the `Q`-formula for `Π̂` and `Q̂ = Q_0 - y²T̂` (pure algebra). -/
 private lemma T_from_Q {U Nh Δ Qh Th PO D p2 y2 ξ t : ℂ} (hξ : ξ ≠ 0) (hPO : PO ≠ 0) (hy2 : y2 ≠ 0)
     (hsq : ξ ^ 2 = -y2) (hΔ : Δ = 2 * ξ * PO) (hNI : Nh - (1 - 2 * t * p2) * Δ = 2 * ξ ^ 3 * U)
     (hQs : 1 + Nh / Δ = Qh) (hQeq : D - y2 * Th = Qh) (hDp : D = 2 - 2 * t * p2) : U / PO = Th := by
@@ -1225,7 +1234,7 @@ theorem sec4_hat_closed_proved (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
   exact T_from_Q hξ0 hPO hys hsq (Pihat_sub_eq h1 h2 hc) hNI (Pihat_Q_series h1 h2 hc) (Qhat_eq h1 h2 hc)
     (Dτ_eq_p2 h1 h2 c)
 
-/-! ### Rows: sec4_low_coeffs, sec4_diff, sec4_majorant_split, sec4_Tj_closed -/
+/-! ### Proof of `sec4_low_coeffs`, `sec4_diff`, `sec4_majorant_split`, `sec4_Tj_closed` -/
 
 theorem sec4_low_coeffs_proved (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) :
     (∀ n : ℕ, n ≤ 2 → coeff (PiF f τ) n = coeff (Pihat τ (cOf f τ)) n) ∧
@@ -1243,26 +1252,32 @@ theorem sec4_low_coeffs_proved (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9
     · exact e1
     · exact e2
 
-/-- `|c| ≤ 1` from de Branges' theorem for `n = 2`. -/
-lemma cOf_norm_le (hDB : FactDeBranges) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) :
+/-- `|c| ≤ 1`, from the area theorem: `|c|² + ∑_{j ≥ 2} (2j - 1)|b_{2j-1}|² ≤ 1`. -/
+lemma cOf_norm_le (hArea : AreaTheorem) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) :
     ‖cOf f τ‖ ≤ 1 := by
-  have h := hDB (fT f τ) (fT_mem_S hf h1 h2) 2 le_rfl
-  rw [cOf, norm_div, show ‖(2 : ℂ)‖ = 2 by norm_num, div_le_one (by norm_num)]
-  exact_mod_cast h
+  obtain ⟨φ, hφ, -⟩ := exists_sqrtQuot (fT_mem_S hf h1 h2)
+  obtain ⟨-, h, -⟩ := sec4_area_proved hArea f hf τ h1 h2 φ hφ
+  have h0 : 0 ≤ ∑' j : ℕ, (if 2 ≤ j then (2 * (j : ℝ) - 1) * ‖coeff φ j‖ ^ 2 else 0) := by
+    refine tsum_nonneg fun j => ?_
+    split_ifs with hj
+    · have h3 : (2 : ℝ) ≤ j := by exact_mod_cast hj
+      exact mul_nonneg (by linarith) (sq_nonneg _)
+    · exact le_rfl
+  exact (pow_le_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 (by linarith)
 
-theorem sec4_diff_proved (hDB : FactDeBranges) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
+theorem sec4_diff_proved (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
     (h2 : τ < 1 / 2) :
     Q f (-(τ : ℂ) + xiτ τ) (-(τ : ℂ) - xiτ τ) - Qhat τ (cOf f τ) =
       -(ysq τ : ℂ) * (Tser τ (coeff (PiF f τ)) - That τ (cOf f τ)) := by
-  rw [(lem_4_2_proved f hf τ h1 h2).2, ← Qhat_eq h1 h2 (cOf_norm_le hDB hf h1 h2)]
+  rw [(lem_4_2_proved f hf τ h1 h2).2, ← Qhat_eq h1 h2 (cOf_norm_le hArea hf h1 h2)]
   ring
 
-theorem sec4_majorant_split_proved (hDB : FactDeBranges) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
+theorem sec4_majorant_split_proved (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
     (h2 : τ < 1 / 2) (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ) :
     (Qhat τ (cOf f τ)).re - ysq τ * ‖Tdot τ (cOf f τ) φ‖ -
         ysq τ * ‖Tser τ (coeff (PiF f τ)) - That τ (cOf f τ) - Tdot τ (cOf f τ) φ‖ ≤
       (Q f (-(τ : ℂ) + xiτ τ) (-(τ : ℂ) - xiτ τ)).re := by
-  have hd := sec4_diff_proved hDB f hf τ h1 h2
+  have hd := sec4_diff_proved hArea f hf τ h1 h2
   have hys : 0 ≤ ysq τ := by simp only [ysq]; nlinarith
   have hQ : Q f (-(τ : ℂ) + xiτ τ) (-(τ : ℂ) - xiτ τ) = Qhat τ (cOf f τ) -
       (ysq τ : ℂ) * Tdot τ (cOf f τ) φ -
@@ -1338,9 +1353,10 @@ theorem sec4_Tj_closed_proved (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) 
   field_simp
   ring
 
-/-! ### Row: lem_4_5_iii, from Lemma 4.5 (i), (ii) and the area bound
+/-! ### Proof of `lem_4_5_iii` from Lemma 4.5(i), (ii) and the area bound
 
-`|Ṫ| = |∑_{j ≥ 2} b_{2j-1} T_j| ≤ (∑ (2j - 1)|b_{2j-1}|²)^{1/2} (∑ |T_j|²/(2j - 1))^{1/2} ≤ √η √(M + 130e)`, by the
+`|Ṫ| = |∑_{j ≥ 2} b_{2j-1} T_j| ≤ (∑ (2j - 1)|b_{2j-1}|²)^{1/2} (∑ |T_j|²/(2j - 1))^{1/2} ≤ √η √(M + 130ϰ)`
+with `M = 20 + N₆²`, by the
 weighted Cauchy–Schwarz inequality in the form `xy ≤ (s x² + y²/s)/2` with the best `s`. -/
 
 private lemma amgm {s x y : ℝ} (hs : 0 < s) : x * y ≤ (s * x ^ 2 + y ^ 2 / s) / 2 := by
@@ -1372,7 +1388,7 @@ theorem lem_4_5_iii_proved_from
       ‖nuτ τ c‖ ≤ νp → νp ≤ 2 →
       Summable (fun j : ℕ => if 6 ≤ j then ‖TJ τ c j‖ ^ 2 / (2 * (j : ℝ) - 1) else 0) ∧
         Real.sqrt (∑' j : ℕ, if 6 ≤ j then ‖TJ τ c j‖ ^ 2 / (2 * (j : ℝ) - 1) else 0) ≤ N6Of νp)
-    (hArea : FactArea) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
+    (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
     (hy0 : yτ τ ≤ y0) (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ) (νp : ℝ) (hν : ‖nuτ τ (cOf f τ)‖ ≤ νp)
     (hνp : νp ≤ 2) :
     ‖Tdot τ (cOf f τ) φ‖ ≤
@@ -1394,7 +1410,8 @@ theorem lem_4_5_iii_proved_from
   obtain ⟨hs6, hN6⟩ := hII τ h1 h2 hy0 _ hc νp hν hνp
   have h5 := hI τ h1 h2 _ hc
   have hsplit : (fun j : ℕ => if 2 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) =
-      fun j => (if j ∈ Finset.Icc 2 5 then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) + (if 6 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) := by
+      fun j => (if j ∈ Finset.Icc 2 5 then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) +
+          (if 6 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) := by
     funext j
     by_cases hb : 6 ≤ j
     · have ha : 2 ≤ j := by omega
@@ -1405,14 +1422,16 @@ theorem lem_4_5_iii_proved_from
         simp [ha, hb, hc5]
       · have hc5 : j ∉ Finset.Icc 2 5 := by simp only [Finset.mem_Icc]; omega
         simp [ha, hb, hc5]
-  have h5s : HasSum (fun j : ℕ => if j ∈ Finset.Icc 2 5 then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) (∑ j ∈ Finset.Icc 2 5, (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1))) := by
+  have h5s : HasSum (fun j : ℕ => if j ∈ Finset.Icc 2 5 then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) (∑ j
+      ∈ Finset.Icc 2 5, (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1))) := by
     have h : HasSum (fun j : ℕ => if j ∈ Finset.Icc 2 5 then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0)
         (∑ j ∈ Finset.Icc 2 5, (if j ∈ Finset.Icc 2 5 then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0)) :=
       hasSum_sum_of_ne_finset_zero (fun j hj => by simp [hj])
     convert h using 1
     exact Finset.sum_congr rfl (fun j hj => by simp [hj])
   have hT : HasSum (fun j : ℕ => if 2 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0)
-      (∑ j ∈ Finset.Icc 2 5, (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) + ∑' j : ℕ, if 6 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) := by
+      (∑ j ∈ Finset.Icc 2 5, (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) + ∑' j : ℕ,
+          if 6 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) := by
     rw [hsplit]
     exact h5s.add hs6.hasSum
   have hS6 : (∑' j : ℕ, if 6 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) ≤ N6Of νp ^ 2 := by
@@ -1426,7 +1445,8 @@ theorem lem_4_5_iii_proved_from
     have := pow_le_pow_left₀ (Real.sqrt_nonneg _) hN6 2
     rwa [Real.sq_sqrt hnn] at this
   set Mp : ℝ := 20 + N6Of νp ^ 2 + 130 * edef (cOf f τ) with hMp
-  have hTM : ∑ j ∈ Finset.Icc 2 5, (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) + ∑' j : ℕ, (if 6 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) ≤ Mp := by
+  have hTM : ∑ j ∈ Finset.Icc 2 5, (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) + ∑' j : ℕ,
+      (if 6 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) ≤ Mp := by
     simp only [hMp]
     linarith
   have hMp0 : 0 < Mp := by simp only [hMp]; nlinarith [sq_nonneg (N6Of νp)]
@@ -1436,22 +1456,26 @@ theorem lem_4_5_iii_proved_from
     have hg : HasSum (fun j : ℕ => (s * (if 2 ≤ j then (2 * (j : ℝ) - 1) * ‖coeff φ j‖ ^ 2 else 0) +
         (if 2 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) / s) / 2)
         ((s * ∑' j : ℕ, (if 2 ≤ j then (2 * (j : ℝ) - 1) * ‖coeff φ j‖ ^ 2 else 0) +
-          (∑ j ∈ Finset.Icc 2 5, (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) + ∑' j : ℕ, if 6 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) / s) / 2) :=
+          (∑ j ∈ Finset.Icc 2 5, (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) + ∑' j : ℕ,
+              if 6 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) / s) / 2) :=
       ((hsA.hasSum.mul_left s).add (hT.div_const s)).div_const 2
     have hle : ∀ j : ℕ, ‖(if 2 ≤ j then coeff φ j * TJ τ (cOf f τ) j else 0)‖ ≤
-        (s * (if 2 ≤ j then (2 * (j : ℝ) - 1) * ‖coeff φ j‖ ^ 2 else 0) + (if 2 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) / s) / 2 :=
+        (s * (if 2 ≤ j then (2 * (j : ℝ) - 1) * ‖coeff φ j‖ ^ 2 else 0) +
+            (if 2 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) / s) / 2 :=
       fun j => term_bound hs _ _ j
     have hns : Summable (fun j : ℕ => ‖(if 2 ≤ j then coeff φ j * TJ τ (cOf f τ) j else 0)‖) :=
       Summable.of_nonneg_of_le (fun j => norm_nonneg _) hle hg.summable
     calc ‖Tdot τ (cOf f τ) φ‖ ≤ ∑' j : ℕ, ‖(if 2 ≤ j then coeff φ j * TJ τ (cOf f τ) j else 0)‖ :=
           norm_tsum_le_tsum_norm hns
       _ ≤ (s * ∑' j : ℕ, (if 2 ≤ j then (2 * (j : ℝ) - 1) * ‖coeff φ j‖ ^ 2 else 0) +
-          (∑ j ∈ Finset.Icc 2 5, (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) + ∑' j : ℕ, if 6 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) / s) / 2 :=
+          (∑ j ∈ Finset.Icc 2 5, (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) + ∑' j : ℕ,
+              if 6 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) / s) / 2 :=
           hasSum_le hle hns.hasSum hg
       _ ≤ (s * etadef (cOf f τ) + Mp / s) / 2 := by
           have h1' : s * ∑' j : ℕ, (if 2 ≤ j then (2 * (j : ℝ) - 1) * ‖coeff φ j‖ ^ 2 else 0) ≤
               s * etadef (cOf f τ) := mul_le_mul_of_nonneg_left hAη hs.le
-          have h2' : (∑ j ∈ Finset.Icc 2 5, (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) + ∑' j : ℕ, if 6 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) / s ≤ Mp / s :=
+          have h2' : (∑ j ∈ Finset.Icc 2 5, (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) + ∑' j : ℕ,
+              if 6 ≤ j then (‖TJ τ (cOf f τ) j‖ ^ 2 / (2 * (j : ℝ) - 1)) else 0) / s ≤ Mp / s :=
             div_le_div_of_nonneg_right hTM hs.le
           linarith
   have hη0 : 0 ≤ etadef (cOf f τ) := le_trans hA0 hAη
@@ -1493,11 +1517,11 @@ theorem lem_4_5_iii_proved_from
     rw [hT0, norm_zero]
     positivity
 
-/-! ### Row: prop_4_1_from_layer, given `Λ ≥ 0` on every cell
+/-! ### Proof of `prop_4_1_from_layer`, from `Λ ≥ 0` on every cell
 
-The proof of Proposition 4.1 (sec_04_near.tex:336-346): for `e > 0` take the cell with `ρ₋ ≤ ρ ≤ ρ₊`; with
-`η = ρe`, `y ≤ y₀`, `m` increasing and `Λ ≥ 0`,
-`Re Q_f - y²/20 ≥ y² (293/540 + δe - √(ρ₊e(M + 130e))) > 0` by the two inequalities of Lemma 4.8. -/
+For `ϰ > 0` take the cell with `ρ₋ ≤ ρ ≤ ρ₊`. With `η = ρϰ`, `y ≤ y₀`, `m` increasing and `Λ ≥ 0`,
+`Re Q_f - y²/20 ≥ y² (293/540 + δϰ - √(ρ₊ϰ(20 + N₆² + 130ϰ))) > 0` by the two inequalities of Lemma 4.8.
+In the lemma `cell_algebra` the letter `e` stands for `ϰ`, and `M` stands for `20 + N₆²`. -/
 
 /-- The cell algebra. -/
 private lemma cell_algebra {y2 e ρ η ρm ρp M Λ R : ℝ} (hy2 : 0 < y2) (hy2' : y2 ≤ y0 ^ 2) (he : 0 < e)
@@ -1533,7 +1557,7 @@ private lemma cell_algebra {y2 e ρ η ρm ρp M Λ R : ℝ} (hy2 : 0 < y2) (hy2
 
 theorem prop_4_1_from_layer_proved_from
     (hΛ : ∀ i : ℕ, i ≤ 255 → 0 ≤ Lam ((i : ℝ) / 256) (((i : ℝ) + 1) / 256))
-    (hDB : FactDeBranges) (h48 : Check_4_8)
+    (hArea : AreaTheorem) (h48 : CellInequalities)
     (hzero : ∀ f : ℂ → ℂ, InS f → ∀ τ : ℝ, 9 / 20 ≤ τ → τ < 1 / 2 → edef (cOf f τ) = 0 →
       Q f (-(τ : ℂ) + xiτ τ) (-(τ : ℂ) - xiτ τ) = (Qk τ : ℂ))
     (hcell : ∀ f : ℂ → ℂ, InS f → ∀ τ : ℝ, 9 / 20 ≤ τ → τ < 1 / 2 → yτ τ ≤ y0 → 0 < edef (cOf f τ) →
@@ -1547,11 +1571,11 @@ theorem prop_4_1_from_layer_proved_from
       Real.sin (θ / 2) ^ 2 / 80 ≤ (Q f (zθ θ) (conj (zθ θ))).re := by
   rw [sec4_goal_equiv_proved]
   intro f hf
-  -- the goal (sec4:goal) at every admissible `τ`
+  -- the bound `Re Q_f ≥ y²/20` at every admissible `τ`
   have main : ∀ τ : ℝ, 9 / 20 ≤ τ → τ < 1 / 2 → yτ τ ≤ y0 →
       ysq τ / 20 ≤ (Q f (-(τ : ℂ) + xiτ τ) (-(τ : ℂ) - xiτ τ)).re := by
     intro τ h1 h2 hyτ0
-    have hc := cOf_norm_le hDB hf h1 h2
+    have hc := cOf_norm_le hArea hf h1 h2
     have hys : 0 < ysq τ := by simp only [ysq]; nlinarith
     have he0 : 0 ≤ edef (cOf f τ) := by
       have := Complex.re_le_norm (cOf f τ)

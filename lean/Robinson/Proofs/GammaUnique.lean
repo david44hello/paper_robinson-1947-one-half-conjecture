@@ -1,8 +1,16 @@
-/-
-Robinson/Proofs/GammaUnique.lean — the one root of `γ = T sin γ` in `(0, π)` (sec6_gamma_unique).
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Far
+
+/-!
+# The root of `γ = ϖ sin γ` in `(0, π)`
+
+There is exactly one (Section 6). Lean writes `Tfar` for the number `ϖ = 211/200`, and the comments
+below write `T` for it.
 -/
-import Robinson.Defs.Far
+
+@[expose] public section
 
 namespace Robinson.Proofs
 

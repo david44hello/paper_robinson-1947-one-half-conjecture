@@ -1,17 +1,22 @@
-/-
-Robinson/Proofs/Prop41.lean — proofs of prop_4_1 from its layer rows (prop_4_1_hzero_from,
-prop_4_1_hcell_from, prop_4_1_proved_from).
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Basic
+public import Robinson.Defs.Near
+public import Robinson.Defs.NearP
+public import Robinson.OtherFacts
+public import Robinson.ComputerChecked
+public import Robinson.Proofs.Koebe
+public import Robinson.Proofs.Sec3Local
+public import Robinson.Proofs.Sec4Hat
+public import Robinson.Proofs.Sec4Elem
+public import Robinson.Proofs.NearP_A
+
+/-!
+# Proof of Proposition 4.1 from the lemmas of Section 4
 -/
-import Robinson.Defs.Basic
-import Robinson.Defs.Near
-import Robinson.Defs.NearP
-import Robinson.NotFormalized
-import Robinson.ComputerChecked
-import Robinson.Proofs.Koebe
-import Robinson.Proofs.Sec3Local
-import Robinson.Proofs.Sec4Hat
-import Robinson.Proofs.Sec4Elem
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -46,7 +51,7 @@ private lemma p41_Q_congr {f g : ℂ → ℂ} (hfg : Set.EqOn f g (ball (0 : ℂ
   unfold Q
   rw [hfg hz, hfg hw, hdz, hdw]
 
-/-! ### The case `e = 0`: `f_{-τ} = k` forces `f = k` on the disc
+/-! ### The case `ϰ = 0`: `f_{-τ} = k` forces `f = k` on the disc
 
 With `σ(z) = (z + τ)/(1 + τz)`, the inverse of `u ↦ (u - τ)/(1 - τu)`, the relation `f_{-τ} = k` reads
 `f(z) = f(-τ) + K k(σ(z))` with `K = (1 - τ²) f'(-τ)`, and `k(σ(z)) = k(τ) + ((1 + τ)/(1 - τ))² k(z)`. The
@@ -163,13 +168,13 @@ private lemma p41_f_eq_koebe (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 /
   rw [p41_inv hτc hden, p41_koebe_sigma hτc1 hz1 hden, div_eq_iff hK] at h
   linear_combination h
 
-/-! ### (A) The hypothesis `hzero` of `prop_4_1_from_layer` -/
+/-! ### The hypothesis `hzero` of `prop_4_1_from_layer` -/
 
 set_option linter.unusedVariables false in
-/-- sec_04_near.tex:337 (proof of Proposition 4.1): "If `ϰ = 0`, then `f_{-τ} = k`, so
-`Q_f(-τ + iy, -τ - iy) = Q_k`" (eq:Qk). Assumes the rows `sec4_e_zero` and `sec4_Gtau`. -/
+/-- The proof of Proposition 4.1, the case `ϰ = 0`: then `f_{-τ} = k`, so `Q_f(-τ + iy, -τ - iy) = Q_k`. The theorems
+`sec4_e_zero` and `sec4_Gtau` are hypotheses here. -/
 theorem prop_4_1_hzero_from
-    (h_e_zero : ∀ (hArea : FactArea) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
+    (h_e_zero : ∀ (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
       (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ) (he : edef (cOf f τ) = 0),
       cOf f τ = 1 ∧ etadef (cOf f τ) = 0 ∧ (∀ j : ℕ, 2 ≤ j → coeff φ j = 0) ∧
         Set.EqOn (fT f τ) koebe (ball (0 : ℂ) 1))
@@ -182,7 +187,7 @@ theorem prop_4_1_hzero_from
         (∀ ζ : ℂ, 1 < ‖ζ‖ → Gtau φ (-ζ) = -Gtau φ ζ) ∧
         Set.InjOn (Gtau φ) {ζ : ℂ | 1 < ‖ζ‖} ∧
         ∀ ζ : ℂ, 1 < ‖ζ‖ → HasSum (fun n : ℕ => Glaurent (cOf f τ) φ n * (ζ ^ n)⁻¹) (Gtau φ ζ - ζ))
-    (hArea : FactArea) :
+    (hArea : AreaTheorem) :
     ∀ f : ℂ → ℂ, InS f → ∀ τ : ℝ, 9 / 20 ≤ τ → τ < 1 / 2 → edef (cOf f τ) = 0 →
       Q f (-(τ : ℂ) + xiτ τ) (-(τ : ℂ) - xiτ τ) = (Qk τ : ℂ) := by
   intro f hf τ h1 h2 he
@@ -193,38 +198,15 @@ theorem prop_4_1_hzero_from
     show xiτ τ = (yτ τ : ℂ) * I from mul_comm _ _]
   exact (eq_Qk_proved τ h1 h2).2.2.2
 
-/-! ### (B) The hypothesis `hcell` of `prop_4_1_from_layer` -/
-
-/-- `|c| ≤ 1` for `9/20 ≤ τ < 1/2` (de Branges for `n = 2`, applied to `f_{-τ} ∈ 𝒮`). -/
-private lemma p41_c_le (hDB : FactDeBranges) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
-    (h2 : τ < 1 / 2) : ‖cOf f τ‖ ≤ 1 := by
-  have hτ : -(τ : ℂ) ∈ ball (0 : ℂ) 1 := by
-    rw [mem_ball_zero_iff, norm_neg, norm_real, Real.norm_eq_abs, abs_of_pos (by linarith)]
-    linarith
-  have hA := hDB (fT f τ) (sec3_koebe_transform_mem_S_proved f hf _ hτ) 2 le_rfl
-  norm_num at hA
-  unfold cOf
-  rw [norm_div]
-  have h2n : ‖(2 : ℂ)‖ = 2 := by simp
-  rw [h2n]
-  linarith
-
-/-- `ε(y₀) < 1`. -/
-private lemma p41_epsY0_lt : epsY0 < 1 := by
-  unfold epsY0 epsOf y0
-  norm_num
-
-/-- `Π₋ = max(1 - ε, ...) > 0` for every pair of caps. -/
-private lemma p41_PiLowOf_pos (νp ηp : ℝ) : 0 < PiLowOf νp ηp :=
-  lt_of_lt_of_le (by linarith [p41_epsY0_lt]) (le_max_left _ _)
+/-! ### The hypothesis `hcell` of `prop_4_1_from_layer` -/
 
 set_option linter.unusedVariables false in
-/-- sec_04_near.tex:338-342 (proof of Proposition 4.1, first display): for `e > 0` and `ρ = η/e` in the cell
-`[i/256, (i+1)/256]`, `Re Q_f ≥ Re Q̂ - y²|Ṫ| - y²|T - T̂ - Ṫ| ≥ (16/27)y² + e m(ρ) - y²√(η(M + 130e)) - y²ηΛ`,
-with the caps of the cell (valid by `sec4_caps_valid`). Assumes the rows `sec4_majorant_split`, `lem_4_3`,
-`lem_4_5_iii`, `lem_4_6` and `sec4_Gtau`. -/
+/-- The proof of Proposition 4.1, the case `ϰ > 0`: for `ρ = η/ϰ` in the cell `[i/256, (i+1)/256]`, `Re Q_f ≥ Re Q̂ -
+y²|Ṫ| - y²|T - T̂ - Ṫ| ≥ (16/27)y² + ϰ m(ρ) - y²√(η(20 + N₆² + 130ϰ)) - y²ηΛ` with the numbers of the cell, which are
+valid bounds by `sec4_caps_valid`. The theorems `sec4_majorant_split`, `lem_4_3`, `lem_4_5_iii`, `lem_4_6` and
+`sec4_Gtau` are hypotheses here. -/
 theorem prop_4_1_hcell_from
-    (h_split : ∀ (hDB : FactDeBranges) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
+    (h_split : ∀ (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
       (h2 : τ < 1 / 2) (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ),
       (Qhat τ (cOf f τ)).re - ysq τ * ‖Tdot τ (cOf f τ) φ‖ -
           ysq τ * ‖Tser τ (coeff (PiF f τ)) - That τ (cOf f τ) - Tdot τ (cOf f τ) φ‖ ≤
@@ -232,12 +214,12 @@ theorem prop_4_1_hcell_from
     (h_lem43 : ∀ (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) (c : ℂ) (hc : ‖c‖ ≤ 1) (hc1 : c ≠ 1),
       Qk τ + edef c * mρ (etadef c / edef c) ≤ (Qhat τ c).re ∧
         16 / 27 * ysq τ + edef c * mρ (etadef c / edef c) ≤ Qk τ + edef c * mρ (etadef c / edef c))
-    (h_lem45iii : ∀ (hArea : FactArea) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
+    (h_lem45iii : ∀ (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
       (hy0 : yτ τ ≤ y0) (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ) (νp : ℝ) (hν : ‖nuτ τ (cOf f τ)‖ ≤ νp)
       (hνp : νp ≤ 2),
       ‖Tdot τ (cOf f τ) φ‖ ≤
         Real.sqrt (etadef (cOf f τ)) * Real.sqrt (20 + N6Of νp ^ 2 + 130 * edef (cOf f τ)))
-    (h_lem46 : ∀ (hDB : FactDeBranges) (hArea : FactArea) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
+    (h_lem46 : ∀ (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
       (h2 : τ ≤ 1 / 2) (hy : 0 < yτ τ) (hy0 : yτ τ ≤ y0) (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ)
       (νp ηp np : ℝ) (hν : ‖nuτ τ (cOf f τ)‖ ≤ νp) (hνp : νp ≤ 2) (hη : etadef (cOf f τ) ≤ ηp) (hηp : ηp ≤ 1)
       (hn : Real.sqrt (20 + N6Of νp ^ 2 + 130 * edef (cOf f τ)) ≤ np),
@@ -254,7 +236,7 @@ theorem prop_4_1_hcell_from
         (∀ ζ : ℂ, 1 < ‖ζ‖ → Gtau φ (-ζ) = -Gtau φ ζ) ∧
         Set.InjOn (Gtau φ) {ζ : ℂ | 1 < ‖ζ‖} ∧
         ∀ ζ : ℂ, 1 < ‖ζ‖ → HasSum (fun n : ℕ => Glaurent (cOf f τ) φ n * (ζ ^ n)⁻¹) (Gtau φ ζ - ζ))
-    (hDB : FactDeBranges) (hArea : FactArea) :
+    (hArea : AreaTheorem) (h48 : CellInequalities) :
     ∀ f : ℂ → ℂ, InS f → ∀ τ : ℝ, 9 / 20 ≤ τ → τ < 1 / 2 → yτ τ ≤ y0 → 0 < edef (cOf f τ) →
       ∀ i : ℕ, i ≤ 255 → (i : ℝ) / 256 ≤ etadef (cOf f τ) / edef (cOf f τ) →
         etadef (cOf f τ) / edef (cOf f τ) ≤ ((i : ℝ) + 1) / 256 →
@@ -264,7 +246,7 @@ theorem prop_4_1_hcell_from
           (Q f (-(τ : ℂ) + xiτ τ) (-(τ : ℂ) - xiτ τ)).re := by
   intro f hf τ h1 h2 hy0 he i hi hlo hhi
   obtain ⟨φ, hφ, -⟩ := h_Gtau f hf τ h1 h2
-  have hc : ‖cOf f τ‖ ≤ 1 := p41_c_le hDB f hf τ h1 h2
+  have hc : ‖cOf f τ‖ ≤ 1 := cOf_norm_le hArea hf h1 h2
   have hc1 : cOf f τ ≠ 1 := by
     intro h
     rw [h] at he
@@ -283,8 +265,8 @@ theorem prop_4_1_hcell_from
   have hn' : Real.sqrt (20 + N6Of (nuPlus ((i : ℝ) / 256)) ^ 2 + 130 * edef (cOf f τ)) ≤
       nPlus ((i : ℝ) / 256) := by
     rw [← hM]; exact hn
-  have h46 := (h_lem46 hDB hArea f hf τ h1 h2.le hy hy0 φ hφ _ _ _ hν hν2 hη hη1 hn').2
-    (p41_PiLowOf_pos _ _)
+  have h46 := (h_lem46 hArea f hf τ h1 h2.le hy hy0 φ hφ _ _ _ hν hν2 hη hη1 hn').2
+    (h48 i hi).2.1
   have hA : ysq τ * ‖Tdot τ (cOf f τ) φ‖ ≤
       ysq τ * Real.sqrt (etadef (cOf f τ) * (Mcap ((i : ℝ) / 256) + 130 * edef (cOf f τ))) :=
     mul_le_mul_of_nonneg_left h45 hY
@@ -292,17 +274,16 @@ theorem prop_4_1_hcell_from
       ysq τ * etadef (cOf f τ) * Lam ((i : ℝ) / 256) (((i : ℝ) + 1) / 256) := by
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left h46 hY
-  have hsplit := h_split hDB f hf τ h1 h2 φ hφ
+  have hsplit := h_split hArea f hf τ h1 h2 φ hφ
   linarith [h43.1, h43.2]
 
-/-! ### (C) Proposition 4.1 -/
+/-! ### Proposition 4.1 -/
 
 set_option linter.unusedVariables false in
-/-- Proposition 4.1 (sec_04_near.tex:24-29), from `prop_4_1_from_layer` and the layer rows used by (A) and (B).
-Assumes the rows `prop_4_1_from_layer`, `sec4_e_zero`, `sec4_Gtau`, `sec4_majorant_split`, `lem_4_3`, `lem_4_5_iii`
-and `lem_4_6`; then the binders and the conclusion of the row `prop_4_1`. -/
+/-- Proposition 4.1 from `prop_4_1_from_layer`, `sec4_e_zero`, `sec4_Gtau`, `sec4_majorant_split`, `lem_4_3`,
+`lem_4_5_iii` and `lem_4_6`, which are hypotheses here. -/
 theorem prop_4_1_proved_from
-    (h_from_layer : ∀ (hDB : FactDeBranges) (h48 : Check_4_8)
+    (h_from_layer : ∀ (hArea : AreaTheorem) (h48 : CellInequalities)
       (hzero : ∀ f : ℂ → ℂ, InS f → ∀ τ : ℝ, 9 / 20 ≤ τ → τ < 1 / 2 → edef (cOf f τ) = 0 →
         Q f (-(τ : ℂ) + xiτ τ) (-(τ : ℂ) - xiτ τ) = (Qk τ : ℂ))
       (hcell : ∀ f : ℂ → ℂ, InS f → ∀ τ : ℝ, 9 / 20 ≤ τ → τ < 1 / 2 → yτ τ ≤ y0 → 0 < edef (cOf f τ) →
@@ -314,7 +295,7 @@ theorem prop_4_1_proved_from
             (Q f (-(τ : ℂ) + xiτ τ) (-(τ : ℂ) - xiτ τ)).re),
       ∀ f : ℂ → ℂ, InS f → ∀ θ : ℝ, 0 < θ → θ ≤ θ₀ →
         Real.sin (θ / 2) ^ 2 / 80 ≤ (Q f (zθ θ) (conj (zθ θ))).re)
-    (h_e_zero : ∀ (hArea : FactArea) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
+    (h_e_zero : ∀ (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
       (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ) (he : edef (cOf f τ) = 0),
       cOf f τ = 1 ∧ etadef (cOf f τ) = 0 ∧ (∀ j : ℕ, 2 ≤ j → coeff φ j = 0) ∧
         Set.EqOn (fT f τ) koebe (ball (0 : ℂ) 1))
@@ -327,7 +308,7 @@ theorem prop_4_1_proved_from
         (∀ ζ : ℂ, 1 < ‖ζ‖ → Gtau φ (-ζ) = -Gtau φ ζ) ∧
         Set.InjOn (Gtau φ) {ζ : ℂ | 1 < ‖ζ‖} ∧
         ∀ ζ : ℂ, 1 < ‖ζ‖ → HasSum (fun n : ℕ => Glaurent (cOf f τ) φ n * (ζ ^ n)⁻¹) (Gtau φ ζ - ζ))
-    (h_split : ∀ (hDB : FactDeBranges) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
+    (h_split : ∀ (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
       (h2 : τ < 1 / 2) (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ),
       (Qhat τ (cOf f τ)).re - ysq τ * ‖Tdot τ (cOf f τ) φ‖ -
           ysq τ * ‖Tser τ (coeff (PiF f τ)) - That τ (cOf f τ) - Tdot τ (cOf f τ) φ‖ ≤
@@ -335,12 +316,12 @@ theorem prop_4_1_proved_from
     (h_lem43 : ∀ (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) (c : ℂ) (hc : ‖c‖ ≤ 1) (hc1 : c ≠ 1),
       Qk τ + edef c * mρ (etadef c / edef c) ≤ (Qhat τ c).re ∧
         16 / 27 * ysq τ + edef c * mρ (etadef c / edef c) ≤ Qk τ + edef c * mρ (etadef c / edef c))
-    (h_lem45iii : ∀ (hArea : FactArea) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
+    (h_lem45iii : ∀ (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
       (hy0 : yτ τ ≤ y0) (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ) (νp : ℝ) (hν : ‖nuτ τ (cOf f τ)‖ ≤ νp)
       (hνp : νp ≤ 2),
       ‖Tdot τ (cOf f τ) φ‖ ≤
         Real.sqrt (etadef (cOf f τ)) * Real.sqrt (20 + N6Of νp ^ 2 + 130 * edef (cOf f τ)))
-    (h_lem46 : ∀ (hDB : FactDeBranges) (hArea : FactArea) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
+    (h_lem46 : ∀ (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
       (h2 : τ ≤ 1 / 2) (hy : 0 < yτ τ) (hy0 : yτ τ ≤ y0) (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ)
       (νp ηp np : ℝ) (hν : ‖nuτ τ (cOf f τ)‖ ≤ νp) (hνp : νp ≤ 2) (hη : etadef (cOf f τ) ≤ ηp) (hηp : ηp ≤ 1)
       (hn : Real.sqrt (20 + N6Of νp ^ 2 + 130 * edef (cOf f τ)) ≤ np),
@@ -348,10 +329,10 @@ theorem prop_4_1_proved_from
         (0 < PiLowOf νp ηp →
           ‖Tser τ (coeff (PiF f τ)) - That τ (cOf f τ) - Tdot τ (cOf f τ) φ‖ ≤
             etadef (cOf f τ) * LamOf νp ηp np))
-    (hDB : FactDeBranges) (hArea : FactArea) (h48 : Check_4_8) :
+    (hArea : AreaTheorem) (h48 : CellInequalities) :
     ∀ f : ℂ → ℂ, InS f → ∀ θ : ℝ, 0 < θ → θ ≤ θ₀ →
     Real.sin (θ / 2) ^ 2 / 80 ≤ (Q f (zθ θ) (conj (zθ θ))).re :=
-  h_from_layer hDB h48 (prop_4_1_hzero_from h_e_zero h_Gtau hArea)
-    (prop_4_1_hcell_from h_split h_lem43 h_lem45iii h_lem46 h_Gtau hDB hArea)
+  h_from_layer hArea h48 (prop_4_1_hzero_from h_e_zero h_Gtau hArea)
+    (prop_4_1_hcell_from h_split h_lem43 h_lem45iii h_lem46 h_Gtau hArea h48)
 
 end Robinson.Proofs

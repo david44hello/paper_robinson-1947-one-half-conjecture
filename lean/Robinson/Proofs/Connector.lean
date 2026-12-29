@@ -1,8 +1,15 @@
-/-
-Robinson/Proofs/Connector.lean — proofs of lem_8_1, intro_theta0_approx, sec8_cover.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Basic
+
+/-!
+# Proof of Lemma 8.1
+
+The bound `θ₀ > 50.3°`, the approximate value of `θ₀`, and the three ranges that cover `(0, π]`.
 -/
-import Robinson.Defs.Basic
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -152,7 +159,7 @@ private lemma theta0_lt_deg {a : ℝ} (ha0 : 0 ≤ a) (ha : a ≤ 180)
   unfold deg θ₀
   linarith
 
-/-! ### The rows -/
+/-! ### The statements of the paper -/
 
 theorem lem_8_1_proved : deg 50.3 < θ₀ ∧ Real.sin (503 * Real.pi / 3600) < 17 / 40 := by
   have hs : Real.sin ((503 / 3600 : ℝ) * Real.pi) < 17 / 40 :=

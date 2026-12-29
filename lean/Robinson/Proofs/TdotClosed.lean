@@ -1,9 +1,16 @@
-/-
-Robinson/Proofs/TdotClosed.lean — proofs of Tdot_closed (a sub-lemma of Lemma 4.6: the closed form
-Ṫ·Π̂_o = Υ[Π̇] - T̂·Π̇_o at ξ₀ = iy, with Π̇ = -2NB/(1 - νξ)³ the first variation).
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Proofs.NearP_B
+
+/-!
+# A closed form of the first variation
+
+With `Π̇ = -2NB/(1 - νξ)³`, the first variation satisfies `Ṫ Π̂_o = Υ[Π̇] - T̂ Π̇_o` at `ξ = iy`
+(Section 4).
 -/
-import Robinson.Proofs.NearP_B
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -13,8 +20,8 @@ open scoped Matrix
 
 /-! ### The function `B` on `|ξ| < 1/4`
 
-From `L = 1 - νξ + B = (1 + βξ) φ(u(ξ))`, `u(ξ) = ξ/(v + τξ)`: `B(ξ) = (1 + βξ) φ(u(ξ)) - 1 + νξ`. So `B` is
-holomorphic on `|ξ| < 1/4`, `B(0) = 0`, `B'(0) = β - c/v + ν = 0`, and `B` is bounded there (`|u| ≤ 2/5`). -/
+From `L = 1 - νξ + B = (1 + τ₁ξ) φ(u(ξ))`, `u(ξ) = ξ/(Ψ + τξ)`: `B(ξ) = (1 + τ₁ξ) φ(u(ξ)) - 1 + νξ`. So `B` is
+holomorphic on `|ξ| < 1/4`, `B(0) = 0`, `B'(0) = τ₁ - c/Ψ + ν = 0`, and `B` is bounded there (`|u| ≤ 2/5`). -/
 
 private lemma td_Bser_eq {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) {φ : ℂ → ℂ}
     (hφ : IsSqrtQuot (fT f τ) φ) {w : ℂ} (hw : w ∈ ball (0 : ℂ) (1 / 4)) :
@@ -75,7 +82,7 @@ private lemma td_hasDerivAt_N (τ : ℝ) (w : ℂ) : HasDerivAt (Nfun τ) (1 + 2
 
 /-! ### `Π_j = G · u^j` and the series of `Π̇`, `Π̇'` -/
 
-/-- `G(ξ) = -2ξ(1 + βξ)²/(1 - νξ)³`. -/
+/-- `G(ξ) = -2ξ(1 + τ₁ξ)²/(1 - νξ)³`. -/
 private noncomputable def tdG (τ : ℝ) (c : ℂ) (w : ℂ) : ℂ :=
   -2 * w * (1 + (βτ τ : ℂ) * w) ^ 2 / (1 - nuτ τ c * w) ^ 3
 
@@ -194,13 +201,13 @@ private lemma td_hasDerivAt_Pd (τ : ℝ) (c : ℂ) (φ : ℂ → ℂ) {w B' : �
   ring
 
 /-- `∑_{j ≥ 2} b_j Π_j'(ξ) = Π̇'(ξ)` as a convergent series. -/
-private lemma td_hasSum_dPiJ (hDB : FactDeBranges) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
+private lemma td_hasSum_dPiJ (hArea : AreaTheorem) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
     (h2 : τ < 1 / 2) {φ : ℂ → ℂ} (hφ : IsSqrtQuot (fT f τ) φ) {w : ℂ} (hw : w ∈ ball (0 : ℂ) (1 / 4)) :
     HasSum (fun j : ℕ => if 2 ≤ j then coeff φ j * deriv (PiJ τ (cOf f τ) j) w else 0)
       (-2 * ((1 + 2 * (βτ τ : ℂ) * w) * Bser τ φ w + Nfun τ w * deriv (Bser τ φ) w) /
           (1 - nuτ τ (cOf f τ) * w) ^ 3 -
         6 * nuτ τ (cOf f τ) * Nfun τ w * Bser τ φ w / (1 - nuτ τ (cOf f τ) * w) ^ 4) := by
-  have hc := cOf_norm_le hDB hf h1 h2
+  have hc := cOf_norm_le hArea hf h1 h2
   have ha := one_sub_nu_ne h1 h2 hc (quarter_sub_half hw)
   have hsb : wmap τ w ∈ ball (0 : ℂ) 1 := w_mem_ball h1 h2 hw
   have hs := hasDerivAt_wmap h1 h2 hw
@@ -254,14 +261,14 @@ private lemma td_Tdot_eq {τ : ℝ} {c : ℂ} {φ : ℂ → ℂ} {P1 P2 d1 d2 : 
 
 /-! ### The coefficients `coeff Π̇ 1 = coeff Π̇ 2 = 0`
 
-`Π̇(ξ) = -2N(ξ)B(ξ)/(1 - νξ)³ = ξ · K(ξ)B(ξ)` with `K(ξ) = -2(1 + βξ)/(1 - νξ)³`. Since `B(0) = B'(0) = 0`, the
+`Π̇(ξ) = -2N(ξ)B(ξ)/(1 - νξ)³ = ξ · K(ξ)B(ξ)` with `K(ξ) = -2(1 + τ₁ξ)/(1 - νξ)³`. Since `B(0) = B'(0) = 0`, the
 function `H = K B` has `H(0) = 0` and `H'(0) = K'(0)B(0) + K(0)B'(0) = 0`. -/
 
 /-- The first variation `Π̇(ξ) = -2N(ξ)B(ξ)/(1 - νξ)³` as a function. -/
 private noncomputable def tdPd (τ : ℝ) (c : ℂ) (φ : ℂ → ℂ) (ξ : ℂ) : ℂ :=
   -2 * Nfun τ ξ * Bser τ φ ξ / (1 - nuτ τ c * ξ) ^ 3
 
-/-- `K(ξ) = -2(1 + βξ)/(1 - νξ)³`. -/
+/-- `K(ξ) = -2(1 + τ₁ξ)/(1 - νξ)³`. -/
 private noncomputable def tdK (τ : ℝ) (c : ℂ) (ξ : ℂ) : ℂ :=
   -2 * (1 + (βτ τ : ℂ) * ξ) / (1 - nuτ τ c * ξ) ^ 3
 
@@ -271,10 +278,10 @@ private lemma td_differentiableAt_K {τ : ℝ} (c : ℂ) {w : ℂ} (ha : 1 - nu�
   have hd : DifferentiableAt ℂ (fun x : ℂ => (1 - nuτ τ c * x) ^ 3) w := by fun_prop
   exact hn.div hd (pow_ne_zero 3 ha)
 
-private lemma td_Pd_coeffs (hDB : FactDeBranges) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
+private lemma td_Pd_coeffs (hArea : AreaTheorem) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
     (h2 : τ < 1 / 2) {φ : ℂ → ℂ} (hφ : IsSqrtQuot (fT f τ) φ) :
     coeff (tdPd τ (cOf f τ) φ) 1 = 0 ∧ coeff (tdPd τ (cOf f τ) φ) 2 = 0 := by
-  have hc := cOf_norm_le hDB hf h1 h2
+  have hc := cOf_norm_le hArea hf h1 h2
   have hBd : ∀ w ∈ ball (0 : ℂ) (1 / 4), HasDerivAt (Bser τ φ) (deriv (Bser τ φ) w) w :=
     fun w hw => (td_hasDerivAt_Bser hf h1 h2 hφ hw).differentiableAt.hasDerivAt
   have hKd : ∀ w ∈ ball (0 : ℂ) (1 / 4), HasDerivAt (tdK τ (cOf f τ)) (deriv (tdK τ (cOf f τ)) w) w :=
@@ -296,9 +303,9 @@ private lemma td_Pd_coeffs (hDB : FactDeBranges) {f : ℂ → ℂ} (hf : InS f) 
 /-! ### The closed form for a function with `coeff g 1 = coeff g 2 = 0`
 
 For `g` holomorphic on `|ξ| < 1/4` with `coeff g 1 = coeff g 2 = 0`, the expression of `T_j` with `Π_j` replaced by
-`g`, multiplied by `Π̂_o(iy)`, equals `Υ[g](iy) - T̂ Π_o[g](iy)`, where `Υ` is formed with `π̂₂ = (2c - τ)/v`. This is
+`g`, multiplied by `Π̂_o(iy)`, equals `Υ[g](iy) - T̂ Π_o[g](iy)`, where `Υ` is formed with `π̂₂ = (2c - τ)/Ψ`. This is
 the computation of Lemma 4.5(i) for a general `g`: the numerator identity, `g(ξ) - g(-ξ) = 2ξ Π_o[g](ξ)`,
-`Π̂(ξ) - Π̂(-ξ) = 2ξ Π̂_o`, `Q̂ = D - y² T̂` and `D = 2 - 2τπ̂₂`. -/
+`Π̂(ξ) - Π̂(-ξ) = 2ξ Π̂_o`, `Q̂ = Q_0 - y² T̂` and `Q_0 = 2 - 2τπ̂₂`. -/
 
 private lemma td_closed_generic {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) {c : ℂ} (hc : ‖c‖ ≤ 1) {g : ℂ → ℂ}
     (hd : DifferentiableOn ℂ g (ball (0 : ℂ) (1 / 4))) (e1 : coeff g 1 = 0) (e2 : coeff g 2 = 0) :
@@ -332,16 +339,16 @@ private lemma td_closed_generic {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2
 
 /-! ### The closed form of `Ṫ` -/
 
-/-- `Ṫ · Π̂_o = Υ[Π̇] - T̂ · Π̇_o` at `ξ₀ = iy`, where `Π̇ = -2NB/(1 - νξ)³` is the first variation and `Υ` is
-formed with `π̂₂ = (2c - τ)/v`. -/
-theorem Tdot_closed (hDB : FactDeBranges) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
+/-- `Ṫ · Π̂_o = Υ[Π̇] - T̂ · Π̇_o` at `ξ₀ = iy`, where `Π̇ = -2NB/(1 - νξ)³` is the first variation and `Υ` is formed
+with `π̂₂ = (2c - τ)/Ψ`. -/
+theorem Tdot_closed (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2)
     (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ) :
     Tdot τ (cOf f τ) φ * PihatO τ (cOf f τ) =
       UpsLin τ ((2 * cOf f τ - (τ : ℂ)) / (vτ τ : ℂ))
           (coeff (fun ξ => -2 * Nfun τ ξ * Bser τ φ ξ / (1 - nuτ τ (cOf f τ) * ξ) ^ 3)) (xiτ τ) -
         That τ (cOf f τ) *
           PiOddSer (coeff (fun ξ => -2 * Nfun τ ξ * Bser τ φ ξ / (1 - nuτ τ (cOf f τ) * ξ) ^ 3)) (xiτ τ) := by
-  have hc := cOf_norm_le hDB hf h1 h2
+  have hc := cOf_norm_le hArea hf h1 h2
   obtain ⟨-, hξ, -⟩ := xi_facts h1 h2
   have hξm := neg_mem_ball_zero hξ
   have hPdd : ∀ w ∈ ball (0 : ℂ) (1 / 4), HasDerivAt (tdPd τ (cOf f τ) φ)
@@ -353,11 +360,11 @@ theorem Tdot_closed (hDB : FactDeBranges) (f : ℂ → ℂ) (hf : InS f) (τ : �
       (one_sub_nu_ne h1 h2 hc (quarter_sub_half hw))
   have hdiff : DifferentiableOn ℂ (tdPd τ (cOf f τ) φ) (ball (0 : ℂ) (1 / 4)) :=
     fun w hw => (hPdd w hw).differentiableAt.differentiableWithinAt
-  obtain ⟨e1, e2⟩ := td_Pd_coeffs hDB hf h1 h2 hφ
+  obtain ⟨e1, e2⟩ := td_Pd_coeffs hArea hf h1 h2 hφ
   have hG := td_closed_generic h1 h2 hc hdiff e1 e2
   rw [(hPdd _ hξ).deriv, (hPdd _ hξm).deriv] at hG
   have hTd := td_Tdot_eq (td_hasSum_PiJ hf h1 h2 hφ hξ) (td_hasSum_PiJ hf h1 h2 hφ hξm)
-    (td_hasSum_dPiJ hDB hf h1 h2 hφ hξ) (td_hasSum_dPiJ hDB hf h1 h2 hφ hξm)
+    (td_hasSum_dPiJ hArea hf h1 h2 hφ hξ) (td_hasSum_dPiJ hArea hf h1 h2 hφ hξm)
   rw [hTd]
   exact hG
 

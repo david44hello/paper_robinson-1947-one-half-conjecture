@@ -1,9 +1,15 @@
-/-
-Robinson/Proofs/Sec2Basic.lean — proofs of sec2_f_ne, sec2_Q_symm, lem_2_1, intro_gamma_deriv,
-intro_factor_two, intro_gamma_coeff.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Basic
+
+/-!
+# Proof of Lemma 2.1
+
+Also the derivative and the coefficients of `Γ f` (Section 1).
 -/
-import Robinson.Defs.Basic
+
+@[expose] public section
 
 namespace Robinson.Proofs
 

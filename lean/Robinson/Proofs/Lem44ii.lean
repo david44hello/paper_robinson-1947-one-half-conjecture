@@ -1,8 +1,13 @@
-/-
-Robinson/Proofs/Lem44ii.lean — proofs of lem_4_4_ii.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Proofs.NearP_A
+
+/-!
+# Proof of Lemma 4.4(ii)
 -/
-import Robinson.Proofs.NearP_A
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -10,7 +15,7 @@ open Robinson Complex Metric Filter Topology
 open ComplexConjugate
 open scoped Matrix
 
-/-! ### The numbers `v`, `β`, `v + τξ` for `9/20 ≤ τ ≤ 1/2` (the endpoint `τ = 1/2` included) -/
+/-! ### The numbers `Ψ`, `τ₁`, `Ψ + τξ` for `9/20 ≤ τ ≤ 1/2` (the endpoint `τ = 1/2` included) -/
 
 private lemma l44_v_ge {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) : 3 / 4 ≤ vτ τ := by
   simp only [vτ]; nlinarith
@@ -57,7 +62,7 @@ private lemma l44_w_mem_ball {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2)
   rw [wmap, mem_ball_zero_iff, norm_div, div_lt_one (by linarith)]
   linarith
 
-/-- The automorphism identity `(u - τ)/(1 - τu) = -τ + ξ` at `u = ξ/(v + τξ)`. -/
+/-- The automorphism identity `(u - τ)/(1 - τu) = -τ + ξ` at `u = ξ/(Ψ + τξ)`. -/
 private lemma l44_mobius {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) {ξ : ℂ} (hξ : ξ ∈ ball (0 : ℂ) (1 / 4)) :
     (ξ / ((vτ τ : ℂ) + (τ : ℂ) * ξ) - (τ : ℂ)) / (1 - (τ : ℂ) * (ξ / ((vτ τ : ℂ) + (τ : ℂ) * ξ))) =
       -(τ : ℂ) + ξ := by
@@ -74,7 +79,7 @@ private lemma l44_mobius {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) {ξ
   rw [e1, e2, div_div_div_cancel_right₀ hden, mul_div_cancel_left₀ _ hV0]
   ring
 
-/-- `Π(ξ) = v f_{-τ}(ξ/(v + τξ))` on `|ξ| < 1/4`. -/
+/-- `Π(ξ) = Ψ f_{-τ}(ξ/(Ψ + τξ))` on `|ξ| < 1/4`. -/
 private lemma l44_PiF_eq_fT {f : ℂ → ℂ} {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) {ξ : ℂ}
     (hξ : ξ ∈ ball (0 : ℂ) (1 / 4)) :
     PiF f τ ξ = (vτ τ : ℂ) * fT f τ (wmap τ ξ) := by
@@ -102,7 +107,7 @@ private lemma l44_PiF_coeff_one {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 
   exact div_self (sec3_deriv_ne_zero_proved f hf _ hτ)
 
 /-- For `g ∈ 𝒮`: `|a_l| ≤ l` for every `l` (`a₀ = 0`, `a₁ = 1`, de Branges for `l ≥ 2`). -/
-private lemma l44_coeff_bound (hDB : FactDeBranges) {g : ℂ → ℂ} (hg : InS g) (l : ℕ) :
+private lemma l44_coeff_bound (hDB : DeBrangesTheorem) {g : ℂ → ℂ} (hg : InS g) (l : ℕ) :
     ‖coeff g l‖ ≤ l := by
   rcases Nat.lt_or_ge l 2 with hl | hl
   · interval_cases l
@@ -112,7 +117,7 @@ private lemma l44_coeff_bound (hDB : FactDeBranges) {g : ℂ → ℂ} (hg : InS 
 
 /-! ### The double series
 
-`v w^l = v (ξ/v)^l (1 + βξ)^{-l} = v (ξ/v)^l ∑_k C(k+l-1, l-1) (-βξ)^k`; summing over `l` with the weights
+`Ψ w^l = Ψ (ξ/Ψ)^l (1 + τ₁ξ)^{-l} = Ψ (ξ/Ψ)^l ∑_k C(k+l-1, l-1) (-τ₁ξ)^k`; summing over `l` with the weights
 `a_l` and collecting the terms of total degree `n = l + k` gives the Taylor coefficients of `Π`. -/
 
 /-- The binomial weight `C(k + l - 1, l - 1)` of `x^k` in `(1 - x)^{-l}` (`l ≥ 1`). -/
@@ -142,13 +147,13 @@ private lemma l44_regroup {F : ℕ × ℕ → ℂ} {G : ℕ → ℂ} {S : ℂ} (
   rw [Finset.sum_coe_sort] at h3
   exact h3
 
-/-- The coefficient `π_n = ∑_{l+k=n} a_l v (1/v)^l C(k+l-1, l-1) (-β)^k`, `a_l` the coefficients of `g`. -/
+/-- The coefficient `π_n = ∑_{l+k=n} a_l Ψ (1/Ψ)^l C(k+l-1, l-1) (-τ₁)^k`, `a_l` the coefficients of `g`. -/
 private noncomputable def cPi (g : ℂ → ℂ) (τ : ℝ) (n : ℕ) : ℂ :=
   ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n,
     coeff g p.1 * (vτ τ : ℂ) * (1 / (vτ τ : ℂ)) ^ p.1 * ((bw p.1 p.2 : ℕ) : ℂ) * (-(βτ τ : ℂ)) ^ p.2
 
 /-- `Π(ξ) = ∑ π_n ξ^n` on `|ξ| < 1/4`. -/
-private lemma l44_PiF_hasSum (hDB : FactDeBranges) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
+private lemma l44_PiF_hasSum (hDB : DeBrangesTheorem) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
     (h2 : τ ≤ 1 / 2) {ξ : ℂ} (hξ : ξ ∈ ball (0 : ℂ) (1 / 4)) :
     HasSum (fun n => cPi (fT f τ) τ n * ξ ^ n) (PiF f τ ξ) := by
   set g := fT f τ with hg_def
@@ -226,7 +231,7 @@ private lemma l44_PiF_hasSum (hDB : FactDeBranges) {f : ℂ → ℂ} (hf : InS f
   ring
 
 /-- `Π` has the power series `∑ π_n ξ^n` at `0`. -/
-private lemma l44_series (hDB : FactDeBranges) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
+private lemma l44_series (hDB : DeBrangesTheorem) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
     (h2 : τ ≤ 1 / 2) :
     HasFPowerSeriesOnBall (PiF f τ) (FormalMultilinearSeries.ofScalars ℂ (cPi (fT f τ) τ)) 0
       ((1 / 8 : NNReal) : ENNReal) := by
@@ -246,7 +251,7 @@ private lemma l44_series (hDB : FactDeBranges) {f : ℂ → ℂ} (hf : InS f) {�
     exact l44_PiF_hasSum hDB hf h1 h2 (mem_ball_zero_iff.mpr (by linarith))
 
 /-- The Taylor coefficients of `Π` are the `π_n` of the double series. -/
-private lemma l44_coeff_eq (hDB : FactDeBranges) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
+private lemma l44_coeff_eq (hDB : DeBrangesTheorem) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
     (h2 : τ ≤ 1 / 2) (n : ℕ) : coeff (PiF f τ) n = cPi (fT f τ) τ n := by
   have hp := (l44_series hDB hf h1 h2).hasFPowerSeriesAt
   have hq := hp.analyticAt.hasFPowerSeriesAt
@@ -257,13 +262,14 @@ private lemma l44_coeff_eq (hDB : FactDeBranges) {f : ℂ → ℂ} (hf : InS f) 
 
 /-! ### The bound `|π_n| ≤ (2/3)(n + 1/2) 2^{n-1}`
 
-Termwise, `|a_l| v^{1-l} β^k ≤ l (4/3)^{l-1} (2/3)^k` (`v ≥ 3/4`, `β ≤ 2/3`): the value at `τ = 1/2`. -/
+Termwise, `|a_l| Ψ^{1-l} τ₁^k ≤ l (4/3)^{l-1} (2/3)^k` (`Ψ ≥ 3/4`, `τ₁ ≤ 2/3`): the value at `τ = 1/2`. -/
 
 /-- The majorant coefficient `∑_{l+k=n} l (3/4)(4/3)^l C(k+l-1, l-1) (2/3)^k`. -/
 private noncomputable def gam (n : ℕ) : ℝ :=
-  ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, (p.1 : ℝ) * (3 / 4) * (4 / 3) ^ p.1 * ((bw p.1 p.2 : ℕ) : ℝ) * (2 / 3) ^ p.2
+  ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, (p.1 : ℝ) * (3 / 4) * (4 / 3) ^ p.1 * ((bw p.1 p.2 : ℕ) : ℝ) * (2 / 3) ^
+      p.2
 
-private lemma l44_term_le (hDB : FactDeBranges) {g : ℂ → ℂ} (hg : InS g) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
+private lemma l44_term_le (hDB : DeBrangesTheorem) {g : ℂ → ℂ} (hg : InS g) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
     (h2 : τ ≤ 1 / 2) (l k : ℕ) :
     ‖coeff g l * (vτ τ : ℂ) * (1 / (vτ τ : ℂ)) ^ l * ((bw l k : ℕ) : ℂ) * (-(βτ τ : ℂ)) ^ k‖ ≤
       (l : ℝ) * (3 / 4) * (4 / 3) ^ l * ((bw l k : ℕ) : ℝ) * (2 / 3) ^ k := by
@@ -293,7 +299,7 @@ private lemma l44_term_le (hDB : FactDeBranges) {g : ℂ → ℂ} (hg : InS g) {
           gcongr
       _ = _ := by ring
 
-private lemma l44_cPi_le (hDB : FactDeBranges) {g : ℂ → ℂ} (hg : InS g) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
+private lemma l44_cPi_le (hDB : DeBrangesTheorem) {g : ℂ → ℂ} (hg : InS g) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
     (h2 : τ ≤ 1 / 2) (n : ℕ) : ‖cPi g τ n‖ ≤ gam n :=
   (norm_sum_le _ _).trans (Finset.sum_le_sum fun p _ => l44_term_le hDB hg h1 h2 p.1 p.2)
 
@@ -344,10 +350,10 @@ private lemma l44_gam_odd (m : ℕ) : gam (2 * m + 1) = 4 ^ m * (1 + 4 / 3 * (m 
   push_cast
   ring
 
-/-! ### Row: lem_4_4_ii -/
+/-! ### Proof of `lem_4_4_ii` -/
 
-/-- Lemma 4.4(ii) (sec_04_near.tex:175): for every `f ∈ 𝒮`, `|Π_o(iy) - 1| ≤ ς(y)`. -/
-theorem lem_4_4_ii_proved (hDB : FactDeBranges) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
+/-- Lemma 4.4(ii): for every `f ∈ 𝒮`, `|Π_o(iy) - 1| ≤ ς(y)`. -/
+theorem lem_4_4_ii_proved (hDB : DeBrangesTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ)
     (h2 : τ ≤ 1 / 2) (y : ℝ) (hy : 0 < y) (hy0 : y ≤ y0) :
     ‖PiOddSer (coeff (PiF f τ)) (I * (y : ℂ)) - 1‖ ≤ epsOf y := by
   set q : ℝ := 4 * y ^ 2 with hq

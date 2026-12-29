@@ -1,5 +1,11 @@
 \section{Introduction}\label{sec:intro}
 
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/figure1.pdf}
+\caption{The colour at height $r$ says what is known for the closed disc of radius $r$. Green: $\Gamma f$ is injective on it for every $f\in\cS$. Grey: not known. Red (hatched): not injective for some $f\in\cS$ (the Koebe function, Proposition~\ref{prop:sharp}). (a) Known before this paper: green for $r<0.49$ \cite{Bar78}, grey for $0.49\le r\le\frac12$. (b) Proved in this paper: green for all $r\le\frac12$. The angle scale of (b) concerns only the circle $|z|=|w|=\frac12$: three arguments cover the three marked ranges of the angle $\theta$ between two of its points.}\label{fig:before-after}
+\end{figure}
+
 Let $\cS$ be the class of functions $f(z)=z+a_2z^2+a_3z^3+\cdots$ that are holomorphic and injective (univalent) in the unit disc $\D=\{|z|<1\}$. In a study of univalent majorants, R.~M.~Robinson \cite[Section~2.7]{Rob47} considered the operator
 \[
  \Gamma f(z)=\frac{f(z)+zf'(z)}2=\frac12\,\bigl(zf(z)\bigr)' ,
@@ -43,11 +49,6 @@ $Q_f(z,w)\ne0$ for $|z|=|w|<0.49$ \cite{Bar78} & $\re Q_f(z,w)>0$ for all distin
 \item The proof of Theorem~\ref{thm:circle} gives explicit lower bounds for small and for large angles: $\re Q_f(z,w)\ge\sin^2(\theta/2)/80$ when the angle $\theta$ between $z$ and $w$ is at most $2\arcsin\frac{17}{40}\approx50.3^\circ$, and $\re Q_f(z,w)>\frac1{2000}$ when $\theta\ge135^\circ$ (Remark~\ref{rem:quantitative} and Figure~\ref{fig:bounds}).
 \end{itemize}
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\textwidth]{figures/figure1.pdf}
-\caption{The colour at height $r$ says what is known for the closed disc of radius $r$. Green: $\Gamma f$ is injective on it for every $f\in\cS$. Grey: not known. Red (hatched): not injective for some $f\in\cS$ (the Koebe function, Proposition~\ref{prop:sharp}). (a) Green for $r<0.49$ \cite{Bar78}, grey for $0.49\le r\le\frac12$. (b) Green for all $r\le\frac12$. The angle scale of (b) concerns only the circle $|z|=|w|=\frac12$: three arguments cover the three marked ranges of the angle $\theta$ between two of its points.}\label{fig:before-after}
-\end{figure}
 
 \begin{table}[t]
 \centering\small
@@ -57,7 +58,7 @@ Part of the proof & Method & Computation\\
 \midrule
 Reduction to the circle, the formula for $Q_f$ through the Grunsky matrix, reduction to unitary matrices, sharpness (Robinson's observation) & analysis only (Sections~\ref{sec:reduction}, \ref{sec:tools}, \ref{sec:grunskyq}, \ref{sec:proof}) & none\\\addlinespace
 $0<\theta\le\theta_0$ & analysis, two polynomial positivity certificates ($72$ and $410$ coefficients), and two explicit inequalities on each of $256$ cells (Section~\ref{sec:near}) & exact rational arithmetic\\\addlinespace
-$135^\circ\le\theta\le180^\circ$ & analysis, and finite covers by rational cells (Section~\ref{sec:far}) & exact rational arithmetic\\\addlinespace
+$135^\circ\le\theta\le180^\circ$ & analysis only (Section~\ref{sec:far}; the proofs of Lemmas~\ref{lem:Wcert} and~\ref{lem:Rcert} are due to F.~Wikstr\"om) & none, except a few Taylor polynomials\\\addlinespace
 $50.3^\circ\le\theta\le135^\circ$ & interval arithmetic on eleven bands of $\theta$, about $3\cdot10^5$ boxes (Section~\ref{sec:middle}) & Arb ball arithmetic\\
 \bottomrule
 \end{tabular}
@@ -69,7 +70,7 @@ By the argument principle, a function holomorphic near a closed disc and injecti
 
 For $0<\theta\le\theta_0=2\arcsin\frac{17}{40}$ (Section~\ref{sec:near}) we move the midpoint of the pair to the origin by a disc automorphism, compare the resulting function with the rotated and dilated Koebe function $u\mapsto k(cu)/c$, $|c|\le1$, that has the same second coefficient, and bound the difference through the area theorem and de Branges' coefficient theorem. This gives $\re Q_f\ge\sin^2(\theta/2)/80$. The proof uses two polynomial positivity certificates and two explicit inequalities on each of $256$ cells, all checked in exact rational arithmetic.
 
-For the larger angles we use the Grunsky matrix of the odd square root $h(s)=\sqrt{f(s^2)}$. In Section~\ref{sec:grunskyq} we show that $Q_f(z,w)$ is an explicit entire function $\Qrel$ of the $2\times2$ compression $O_2$ of the odd block of this matrix, and the strong Grunsky inequality says $\|O_2\|\le1$. By Takagi's factorization and the minimum principle, $\re\Qrel$ is smallest at a symmetric unitary matrix, which leaves three real parameters. For $135^\circ\le\theta\le180^\circ$ (Section~\ref{sec:far}) explicit estimates of $zf'(z)/f(z)+wf'(w)/f(w)$ and of the rest of $Q_f$ give $\re Q_f>\frac1{2000}$. For $50.3^\circ\le\theta\le135^\circ$ (Section~\ref{sec:middle}) we prove positivity of an explicit function of four real variables by rigorous interval arithmetic: of $\re\Qrel$ itself for $\theta\ge90^\circ$, and, below $90^\circ$, of $\re\Qrel$ plus a correction controlled by the even block of the Grunsky matrix. Wikstr\"om \cite{Wik26} also combines a compression of the Grunsky matrix with interval arithmetic, for the univalent Bloch--Landau constant. Lemma~\ref{lem:connector} shows $\theta_0>50.3^\circ$, so the three ranges cover all angles (Section~\ref{sec:proof}). Table~\ref{tab:verification} lists the parts of the proof and the computations they use.
+For the larger angles we use the Grunsky matrix of the odd square root $h(s)=\sqrt{f(s^2)}$. In Section~\ref{sec:grunskyq} we show that $Q_f(z,w)$ is an explicit entire function $\Qrel$ of the $2\times2$ compression $O_2$ of the odd block of this matrix, and the strong Grunsky inequality says $\|O_2\|\le1$. By Takagi's factorization and the minimum principle, $\re\Qrel$ is smallest at a symmetric unitary matrix, which leaves three real parameters. For $135^\circ\le\theta\le180^\circ$ (Section~\ref{sec:far}) explicit estimates of $zf'(z)/f(z)+wf'(w)/f(w)$ and of the rest of $Q_f$ give $\re Q_f>\frac1{2000}$; the two inequalities behind them have short proofs by hand, due to F.~Wikstr\"om. For $50.3^\circ\le\theta\le135^\circ$ (Section~\ref{sec:middle}) we use rigorous interval arithmetic to prove positivity of an explicit function of four real variables: $\re\Qrel$ itself for $\theta\ge90^\circ$, and, below $90^\circ$, $\re\Qrel$ plus a correction controlled by the even block of the Grunsky matrix. Wikstr\"om \cite{Wik26} also combines a compression of the Grunsky matrix with interval arithmetic, for the univalent Bloch--Landau constant. Lemma~\ref{lem:connector} shows $\theta_0>50.3^\circ$, so the three ranges cover all angles (Section~\ref{sec:proof}). Table~\ref{tab:verification} lists the parts of the proof and the computations they use.
 
 Barnard's proof \cite{Bar78} splits $Q_f$ into $p(z)+p(w)$, where $p=zf'/f$, and a remainder controlled by the Grunsky inequalities. It bounds the two parts separately, with bounds that depend only on the common modulus $|z|=|w|$. We use this split as the main estimate only for large angles (Section~\ref{sec:far}), and there we bound $p(z)+p(w)$ as one quantity, through the odd square root, not term by term.
 

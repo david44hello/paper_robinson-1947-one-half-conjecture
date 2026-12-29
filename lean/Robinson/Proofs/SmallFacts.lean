@@ -1,9 +1,16 @@
-/-
-Robinson/Proofs/Rows292.lean — proofs of three rows added for the late-edit rule (1): the closed form and value
-of sin(π/8), the weight bounds of the majorants, and the two forms of the denominator 𝒬(c) with 4 - 7τ².
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Near
+
+/-!
+# Three small facts
+
+The value of `sin(π/8)` (Section 6), the weights of the majorants, and the two forms of the
+denominator of `Q̂` with the factor `4 - 7τ²` (Section 4).
 -/
-import Robinson.Defs.Near
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -24,7 +31,7 @@ theorem sec6_sin_pi_8_proved :
     rw [Real.sqrt_lt' (by norm_num)]; linarith
   exact ⟨rfl, by linarith, by linarith⟩
 
-/-- `|π₂| ≤ 10/3` for `π₂ = (2c - τ)/v`, and the two weight bounds `|2j + 2τπ₂| ≤ 2j + 10/3`, `|2τ(j + 1)| ≤ j + 1`. -/
+/-- `|π₂| ≤ 10/3` for `π₂ = (2c - τ)/Ψ`, and the two weight bounds `|2j + 2τπ₂| ≤ 2j + 10/3`, `|2τ(j + 1)| ≤ j + 1`. -/
 theorem sec4_weight_bounds_proved (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) (c : ℂ) (hc : ‖c‖ ≤ 1) :
     ‖(2 * c - (τ : ℂ)) / (vτ τ : ℂ)‖ ≤ 10 / 3 ∧
       ∀ j : ℕ, ‖2 * (j : ℂ) + 2 * (τ : ℂ) * ((2 * c - (τ : ℂ)) / (vτ τ : ℂ))‖ ≤ 2 * j + 10 / 3 ∧
@@ -56,8 +63,8 @@ theorem sec4_weight_bounds_proved (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1
     norm_num
     nlinarith [(Nat.cast_nonneg j : (0 : ℝ) ≤ j)]
 
-/-- `v⁴(1 + ν²y²)(1 - ν(ν + 2β)y²) = (v² + (c - τ)²y²)(v² - (c² - τ²)y²)` (the two forms of `𝒬(c)`), and
-`4 - 7τ² = 4v²(1 + β²y²) ≥ 9/4` for `τ ≤ ½`. -/
+/-- `Ψ⁴(1 + ν²y²)(1 - ν(ν + 2τ₁)y²) = (Ψ² + (c - τ)²y²)(Ψ² - (c² - τ²)y²)`, the two forms of `𝒥(c)`, and
+`4 - 7τ² = 4Ψ²(1 + τ₁²y²) ≥ 9/4` for `τ ≤ ½`. -/
 theorem sec4_Qcal_proved (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) (c : ℂ) :
     (vτ τ : ℂ) ^ 4 * ((1 + nuτ τ c ^ 2 * (ysq τ : ℂ)) *
         (1 - nuτ τ c * (nuτ τ c + 2 * (βτ τ : ℂ)) * (ysq τ : ℂ))) =

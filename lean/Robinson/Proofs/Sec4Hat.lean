@@ -1,11 +1,18 @@
-/-
-Robinson/Proofs/Sec4Hat.lean — proofs of sec4_hat_bounds, eq_Qk, sec4_no_constant, lem_4_4_iv,
-sec4_That_num, sec4_That_den, sec4_hat_elem_bounds, sec4_PihatO_num, sec4_PihatO_den, sec4_hat_quotients.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Near
+public import Robinson.Proofs.Koebe
+public import Robinson.Proofs.Normalize
+
+/-!
+# The comparison function of Section 4
+
+The denominators of `Q̂`, `T̂` and `Π̂_o(iy)`, the value `Q_k` of the Koebe function, and Lemma
+4.4(iv).
 -/
-import Robinson.Defs.Near
-import Robinson.Proofs.Koebe
-import Robinson.Proofs.Normalize
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -45,7 +52,7 @@ private lemma ysq_le (h1 : 9 / 20 ≤ τ) (_h2 : τ ≤ 1 / 2) : ysq τ ≤ 19 /
 private lemma norm_ysq (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) : ‖(ysq τ : ℂ)‖ = ysq τ :=
   Complex.norm_of_nonneg (ysq_nonneg h1 h2)
 
-/-- `ν + 2β = (c + τ)/v`. -/
+/-- `ν + 2τ₁ = (c + τ)/Ψ`. -/
 private lemma nu_add_two_beta (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) (c : ℂ) :
     nuτ τ c + 2 * (βτ τ : ℂ) = (c + τ) / (vτ τ : ℂ) := by
   have hv := v_ne h1 h2
@@ -54,7 +61,7 @@ private lemma nu_add_two_beta (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) (c : ℂ)
   field_simp
   ring
 
-/-- `ν(ν + 2β) = (c² - τ²)/v²`. -/
+/-- `ν(ν + 2τ₁) = (c² - τ²)/Ψ²`. -/
 private lemma nu_mul_identity (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) (c : ℂ) :
     nuτ τ c * (nuτ τ c + 2 * (βτ τ : ℂ)) = (c ^ 2 - (τ : ℂ) ^ 2) / (vτ τ : ℂ) ^ 2 := by
   have hv := v_ne h1 h2
@@ -92,7 +99,7 @@ private lemma norm_nu_add_small (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) {c : �
   rw [div_le_iff₀ (v_pos h1 h2)]
   linarith [v_ge h1 h2]
 
-/-- `|ν(ν + 2β)| ≤ (1 + τ²)/v²` for `|c| ≤ 1`. -/
+/-- `|ν(ν + 2τ₁)| ≤ (1 + τ²)/Ψ²` for `|c| ≤ 1`. -/
 private lemma norm_nu_mul_le (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) {c : ℂ} (hc : ‖c‖ ≤ 1) :
     ‖nuτ τ c * (nuτ τ c + 2 * (βτ τ : ℂ))‖ ≤ (1 + τ ^ 2) / vτ τ ^ 2 := by
   have hτ0 : (0 : ℝ) ≤ τ := by linarith
@@ -123,7 +130,7 @@ private lemma one_sub_ne_zero_of_norm_lt {X : ℂ} (h : ‖X‖ < 1) : 1 - X ≠
   rw [hX, norm_one] at h
   exact lt_irrefl _ h
 
-/-- The three denominators of (sec4:hat) do not vanish for `|c| < 101/100`. -/
+/-- The three denominators of `Π̂_o(iy)`, `Q̂` and `T̂` do not vanish for `|c| < 101/100`. -/
 private lemma den_ne (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) {c : ℂ} (hc : ‖c‖ < 101 / 100) :
     1 + nuτ τ c ^ 2 * (ysq τ : ℂ) ≠ 0 ∧
       1 - nuτ τ c * (nuτ τ c + 2 * (βτ τ : ℂ)) * (ysq τ : ℂ) ≠ 0 ∧
@@ -195,7 +202,7 @@ private lemma D_differentiable (τ : ℝ) : Differentiable ℂ (Dτ τ) := by
   rw [h]
   fun_prop
 
-/-! ### Row `sec4_hat_bounds` -/
+/-! ### Proof of `sec4_hat_bounds` -/
 
 theorem sec4_hat_bounds_proved (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) :
     (∀ c : ℂ, nuτ τ c * (nuτ τ c + 2 * (βτ τ : ℂ)) = (c ^ 2 - (τ : ℂ) ^ 2) / (vτ τ : ℂ) ^ 2) ∧
@@ -283,7 +290,7 @@ private lemma Q_koebe_pair (z w : ℂ) (t : ℝ) (hz : z ≠ 1) (hw : w ≠ 1) (
   rw [eq_div_iff hB, add_mul, div_mul_cancel₀ _ hB]
   ring
 
-/-! ### Row `eq_Qk` -/
+/-! ### Proof of `eq_Qk` -/
 
 private lemma Qhat_one (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) : Qhat τ 1 = (Qk τ : ℂ) := by
   have hd := den_ne h1 h2.le (c := 1) (by norm_num)
@@ -361,7 +368,7 @@ theorem eq_Qk_proved (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ < 1 / 2) :
     rw [Q_koebe_pair _ _ τ hz hw hzw hs hp (by linarith)]
     rfl
 
-/-! ### Row `lem_4_4_iv` -/
+/-! ### Proof of `lem_4_4_iv` -/
 
 section caps
 
@@ -382,7 +389,7 @@ private lemma norm_D_le (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) {c : ℂ} (hc :
       _ ≤ 2 := by nlinarith [norm_nonneg c]
   linarith [v_ge h1 h2]
 
-/-- `|ν⁴ + 2βν³| ≤ (ν⁺)⁴ + (4/3)(ν⁺)³`. -/
+/-- `|ν⁴ + 2τ₁ν³| ≤ (ν⁺)⁴ + (4/3)(ν⁺)³`. -/
 private lemma norm_quartic_le (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) {c : ℂ} {νp : ℝ} (hν : ‖nuτ τ c‖ ≤ νp) :
     ‖nuτ τ c ^ 4 + 2 * (βτ τ : ℂ) * nuτ τ c ^ 3‖ ≤ calVOf νp := by
   have hn0 := norm_nonneg (nuτ τ c)
@@ -552,7 +559,7 @@ private lemma PihatO_ge_aux (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) (hy0 : yτ 
     pow_le_pow_left₀ (norm_nonneg _) hden1 2
   exact div_le_div₀ (hnum0.trans hnum) hnum hden_pos hden
 
-/-- `|ν(ν + 2β)| ≤ min(20/9, (ν⁺)² + (4/3)ν⁺)` for `|c| ≤ 1`, `|ν| ≤ ν⁺`. -/
+/-- `|ν(ν + 2τ₁)| ≤ min(20/9, (ν⁺)² + (4/3)ν⁺)` for `|c| ≤ 1`, `|ν| ≤ ν⁺`. -/
 private lemma norm_nu_mul_le_min (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) {c : ℂ} (hc : ‖c‖ ≤ 1) {νp : ℝ}
     (hν : ‖nuτ τ c‖ ≤ νp) :
     ‖nuτ τ c * (nuτ τ c + 2 * (βτ τ : ℂ))‖ ≤ min (20 / 9) (νp ^ 2 + 4 / 3 * νp) := by
@@ -579,7 +586,7 @@ private lemma PihatO_ge (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) (hy0 : yτ τ �
   unfold PihatLowOf
   exact key
 
-/-- `|1 - ν(ν + 2β)y²| ≥ 1 - min(20/9, (ν⁺)² + (4/3)ν⁺) y₀²`: the numerator step of `PihatO_ge_aux`. -/
+/-- `|1 - ν(ν + 2τ₁)y²| ≥ 1 - min(20/9, (ν⁺)² + (4/3)ν⁺) y₀²`: the numerator step of `PihatO_ge_aux`. -/
 private lemma PihatO_num_ge (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) (hy0 : yτ τ ≤ y0) {ν : ℂ} {νp : ℝ}
     (hν : ‖ν‖ ≤ νp) (hprod : ‖ν * (ν + 2 * (βτ τ : ℂ))‖ ≤ min (20 / 9) (νp ^ 2 + 4 / 3 * νp)) :
     1 - min (20 / 9) (νp ^ 2 + 4 / 3 * νp) * y0 ^ 2 ≤ ‖1 - ν * (ν + 2 * (βτ τ : ℂ)) * (ysq τ : ℂ)‖ := by
@@ -609,10 +616,10 @@ private lemma PihatO_den_le (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) (hy0 : yτ 
 
 end caps
 
-/-! ## The four intermediate bounds of Lemma 4.4(iv) (rows; the late-edit rule) -/
+/-! ## The four bounds in the proof of Lemma 4.4(iv) -/
 
-/-- The numerator of `T̂`: `≤ 2(ν⁺)³ + (20/3)(ν⁺)² + (32/9)ν⁺ + (16/3)((ν⁺)⁴ + (4/3)(ν⁺)³)y₀²`
-(`τ₁` of the text is Lean's `βτ`; `(ν⁺)⁴ + (4/3)(ν⁺)³` is Lean's `calVOf ν⁺`, written out). -/
+/-- The numerator of `T̂` is at most `2(ν⁺)³ + (20/3)(ν⁺)² + (32/9)ν⁺ + (16/3)((ν⁺)⁴ + (4/3)(ν⁺)³)y₀²`. The definition
+`calVOf` is the sum `(ν⁺)⁴ + (4/3)(ν⁺)³`. -/
 theorem sec4_That_num_proved (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) (hy0 : yτ τ ≤ y0) (c : ℂ) (hc : ‖c‖ ≤ 1)
     (νp : ℝ) (hν : ‖nuτ τ c‖ ≤ νp) :
     ‖-4 * τ * nuτ τ c ^ 3 + (6 + 2 * τ ^ 2 / (vτ τ : ℂ)) * nuτ τ c ^ 2 + 4 * τ / (vτ τ : ℂ) ^ 2 * nuτ τ c -
@@ -641,8 +648,8 @@ theorem sec4_That_den_proved (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2)
     nlinarith [mul_le_mul_of_nonneg_right hV h4, mul_le_mul_of_nonneg_right hνp hy2]
   · rw [y0_sq, hy4]; norm_num
 
-/-- The bounds used term by term in `(sec4:hat)` for Lemma 4.4(iv): `τ²/Ψ ≤ 1/3`, `τ/Ψ² ≤ 8/9`, `|Q_0| ≤ 16/3`
-(Lean's `Dτ`) and `|2τ₁ν| ≤ (4/3)ν⁺` (`τ₁` = Lean's `βτ`; with `2τ ≤ 1`, `|ν| ≤ ν⁺`, `y ≤ y₀` as hypotheses). -/
+/-- The bounds for the single factors in Lemma 4.4(iv): `τ²/Ψ ≤ 1/3`, `τ/Ψ² ≤ 8/9`, `|Q_0| ≤ 16/3` and
+`|2τ₁ν| ≤ (4/3)ν⁺`. -/
 theorem sec4_hat_elem_bounds_proved (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) (c : ℂ) (hc : ‖c‖ ≤ 1)
     (νp : ℝ) (hν : ‖nuτ τ c‖ ≤ νp) :
     τ ^ 2 / vτ τ ≤ 1 / 3 ∧ τ / vτ τ ^ 2 ≤ 8 / 9 ∧ ‖Dτ τ c‖ ≤ 16 / 3 ∧
@@ -672,8 +679,8 @@ theorem sec4_PihatO_den_proved (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 
     ‖1 + nuτ τ c ^ 2 * (ysq τ : ℂ)‖ ^ 2 ≤ (1 + νp ^ 2 * y0 ^ 2) ^ 2 :=
   pow_le_pow_left₀ (norm_nonneg _) (PihatO_den_le h1 h2 hy0 hν) 2
 
-/-- `T⁺` and `Π̂₋` are the quotients of the right-hand sides of the display (the sum `(ν⁺)⁴ + (4/3)(ν⁺)³` written
-out; Lean's `calVOf`). -/
+/-- `T⁺` and `Π̂₋` are the quotients of the bounds for the numerators and the denominators, with the sum
+`(ν⁺)⁴ + (4/3)(ν⁺)³` written out. -/
 theorem sec4_hat_quotients_proved (νp : ℝ) :
     TPlusOf νp = (2 * νp ^ 3 + 20 / 3 * νp ^ 2 + 32 / 9 * νp + 16 / 3 * (νp ^ 4 + 4 / 3 * νp ^ 3) * y0 ^ 2) /
         (1 - 4 / 3 * νp * y0 ^ 2 - (νp ^ 4 + 4 / 3 * νp ^ 3) * y0 ^ 4) ∧
@@ -685,7 +692,7 @@ theorem lem_4_4_iv_proved (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) (h
     ‖That τ c‖ ≤ TPlusOf νp ∧ PihatLowOf νp ≤ ‖PihatO τ c‖ :=
   ⟨That_le h1 h2 hy0 hc hν hνp, PihatO_ge h1 h2 hy0 hc hν⟩
 
-/-! ### Row `sec4_no_constant` -/
+/-! ### Proof of `sec4_no_constant` -/
 
 private lemma zθ_eq (θ : ℝ) :
     zθ θ = ((Real.cos (θ / 2) / 2 : ℝ) : ℂ) + ((Real.sin (θ / 2) / 2 : ℝ) : ℂ) * I := by

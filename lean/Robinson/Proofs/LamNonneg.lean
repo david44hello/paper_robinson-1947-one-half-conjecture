@@ -1,8 +1,16 @@
-/-
-Robinson/Proofs/LamNonneg.lean — proofs of sec4_Lam_nonneg.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Near
+
+/-!
+# The number `Λ` of Lemma 4.8 is not negative
+
+The comments below write `𝔞(x)` for `1 - ν⁺x`, `𝔡(x)` for `𝒴(x)`, and `Z_o`, `Z_e` for the odd and the
+even part of `Z`.
 -/
-import Robinson.Defs.Near
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -296,27 +304,25 @@ private lemma TPlusOf_nonneg (νp : ℝ) (h0 : 0 ≤ νp) (h2 : νp ≤ 2) : 0 �
   · rw [show y0 = 17 / 80 from rfl]
     nlinarith [pow_nonneg h0 3, pow_nonneg h0 4]
 
-/-- `Π₋ ≥ 1 - ε(y₀) = 0.42… > 0`. -/
-private lemma PiLowOf_pos (νp ηp : ℝ) : 0 < PiLowOf νp ηp :=
-  lt_of_lt_of_le (by norm_num [epsY0, epsOf, y0]) (le_max_left _ _)
-
-private lemma LamOf_nonneg (νp ηp np : ℝ) (h1 : 20 / 29 ≤ νp) (h2 : νp ≤ 2) (h3 : ηp ≤ 1) (hn : 0 ≤ np) :
-    0 ≤ LamOf νp ηp np :=
+private lemma LamOf_nonneg (νp ηp np : ℝ) (h1 : 20 / 29 ≤ νp) (h2 : νp ≤ 2) (h3 : ηp ≤ 1) (hn : 0 ≤ np)
+    (hP : 0 < PiLowOf νp ηp) : 0 ≤ LamOf νp ηp np :=
   div_nonneg
     (add_nonneg
       (add_nonneg (frakW_Z2_nonneg νp ηp h1 h2 h3)
         (mul_nonneg (TPlusOf_nonneg νp (by linarith) h2) (frakH_Z2_nonneg νp ηp h1 h2 h3)))
       (mul_nonneg hn (frakH_Z1_nonneg νp ηp h1 h2 h3)))
-    (PiLowOf_pos νp ηp).le
+    hP.le
 
-/-! ### The row -/
+/-! ### The statements of the paper -/
 
-/-- On every cell `[i/256, (i+1)/256]`: `20/29 ≤ ν⁺ ≤ 2`, `η⁺ ≤ 1` and `n⁺ ≥ 0`, so `Λ ≥ 0`. -/
-theorem sec4_Lam_nonneg_proved : ∀ i : ℕ, i ≤ 255 → 0 ≤ Lam ((i : ℝ) / 256) (((i : ℝ) + 1) / 256) := by
-  intro i _
+/-- On every cell `[i/256, (i+1)/256]`: `20/29 ≤ ν⁺ ≤ 2`, `η⁺ ≤ 1` and `n⁺ ≥ 0`, and `Π₋ > 0` by Lemma 4.8. So
+`Λ ≥ 0`. -/
+theorem sec4_Lam_nonneg_proved (h48 : CellInequalities) :
+    ∀ i : ℕ, i ≤ 255 → 0 ≤ Lam ((i : ℝ) / 256) (((i : ℝ) + 1) / 256) := by
+  intro i hi
   have hρ : (0 : ℝ) ≤ (i : ℝ) / 256 := by positivity
   unfold Lam
   exact LamOf_nonneg _ _ _ (le_max_left _ _) (max_le (by norm_num) (by linarith)) (min_le_left _ _)
-    (Real.sqrt_nonneg _)
+    (Real.sqrt_nonneg _) (h48 i hi).2.1
 
 end Robinson.Proofs

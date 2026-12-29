@@ -1,11 +1,18 @@
-/-
-Robinson/Proofs/Sec6Values.lean — proofs of sec6_ZO_re_im, sec6_b_values, sec6_A0B0_closed,
-sec6_value_180, sec6_A0_printed.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Objects
+public import Robinson.Defs.Far
+public import Robinson.Proofs.Arith
+
+/-!
+# The numbers of Section 6 as functions of `c = cos(θ/2)`
+
+The real and the imaginary part of `Z_o`, the numbers `b₁`, `b₂`, `b₃`, and the numbers `A_R`,
+`B_R`.
 -/
-import Robinson.Defs.Matrix2
-import Robinson.Defs.Far
-import Robinson.Proofs.Arith
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -158,7 +165,7 @@ private lemma quarter_form (e : ℂ) : -(1 / 4 : ℂ) / (1 + 1 / 4 * e) ^ 2 = -4
   rw [h, div_div_eq_mul_div]
   ring
 
-/-- `A_R = Re(-4/(4 + e^{-iε})²)`, for every `c` (Lean's `A0` is `Re(-x/(1 + x e^{-iε})²)` with `x = ¼`). -/
+/-- `A_R = Re(-4/(4 + e^{-iε})²)`, for every `c`. The definition `A0` is `Re(-x/(1 + x e^{-iε})²)` with `x = ¼`. -/
 theorem sec6_A0_printed_proved (c : ℝ) : A0 c = (-4 / (4 + emeps c) ^ 2).re := by
   have h := quarter_form (emeps c)
   unfold A0 xfar

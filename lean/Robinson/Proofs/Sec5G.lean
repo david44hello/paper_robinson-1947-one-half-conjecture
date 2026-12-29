@@ -1,14 +1,20 @@
-/-
-Robinson/Proofs/Sec5G.lean — proofs of sec5_O2_entries, prop_5_1, sec5_O2_contraction, sec5_relaxation,
-sec5_not_all_from_S.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Basic
+public import Robinson.Defs.Objects
+public import Robinson.Defs.Grunsky
+public import Robinson.OtherFacts
+public import Robinson.ComputerChecked
+public import Robinson.Proofs.Chart
+
+/-!
+# Proof of Proposition 5.1
+
+Also the matrix `O₂` lies in the ball `𝓑`, and not every matrix of `𝓑` is such a matrix.
 -/
-import Robinson.Defs.Basic
-import Robinson.Defs.Matrix2
-import Robinson.Defs.Grunsky
-import Robinson.NotFormalized
-import Robinson.ComputerChecked
-import Robinson.Proofs.Chart
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -114,7 +120,7 @@ private lemma s5g_summable_F {g : ℂ → ℂ} {γ : ℕ → ℕ → ℂ} (hγ :
     _ = K * L * (‖aOdd s p.1‖ * ‖Oblock γ p.1 p.2‖ * ‖aOdd s p.2‖) := by ring
     _ ≤ K * L * ‖γ p.1 p.2 * s ^ p.1 * s ^ p.2‖ := mul_le_mul_of_nonneg_left h2 (mul_nonneg hK0 hL0)
 
-/-- The iterated sums of `bilinf` are the sum over `ℕ x ℕ` of an absolutely summable family. -/
+/-- The iterated sums of `bilinf` are the sum over `ℕ × ℕ` of an absolutely summable family. -/
 private lemma s5g_bilinf_eq_tsum (x : ℕ → ℂ) (A : ℕ → ℕ → ℂ) (y : ℕ → ℂ)
     (h : Summable (fun p : ℕ × ℕ => x p.1 * A p.1 p.2 * y p.2)) :
     bilinf x A y = ∑' p : ℕ × ℕ, x p.1 * A p.1 p.2 * y p.2 := by
@@ -401,7 +407,7 @@ private lemma s5g_bilinf_Cmat (γ : ℕ → ℕ → ℂ) (θ : ℝ) (i j : Fin 2
     · simp [s5g_Vcol_even θ j hm]
   · simp [s5g_Vcol_even θ i hn]
 
-/-- A `2 x 2` matrix whose bilinear form is bounded by `‖x‖ ‖y‖` has operator norm at most `1`. -/
+/-- A `2 × 2` matrix whose bilinear form is bounded by `‖x‖ ‖y‖` has operator norm at most `1`. -/
 private lemma s5g_opNorm_le_one (M : Matrix (Fin 2) (Fin 2) ℂ)
     (hM : ∀ x y : Fin 2 → ℂ, ‖∑ i, ∑ j, x i * M i j * y j‖ ≤
       Real.sqrt (∑ i, ‖x i‖ ^ 2) * Real.sqrt (∑ j, ‖y j‖ ^ 2)) :
@@ -572,7 +578,7 @@ private lemma s5g_deriv_f_sq {f h : ℂ → ℂ} (hf : InS f) (hh : IsOddRoot f 
     hf.differentiableOn.differentiableAt (isOpen_ball.mem_nhds hx2)
   have hhd : DifferentiableAt ℂ h x := hh.1.differentiableAt (isOpen_ball.mem_nhds hx)
   have H1 : HasDerivAt (fun y => f (y ^ 2)) (deriv f (x ^ 2) * (2 * x)) x := by
-    have H := hfd.hasDerivAt.comp x (hasDerivAt_pow 2 x)
+    have H := hfd.hasDerivAt.comp x (h := fun y => y ^ 2) (hasDerivAt_pow 2 x)
     simpa [Function.comp_def] using H
   have H2 : HasDerivAt (fun y => h y ^ 2) (2 * h x * deriv h x) x := by
     have H := (hasDerivAt_pow 2 (h x)).comp x hhd.hasDerivAt
@@ -733,9 +739,10 @@ private lemma s5g_chart_eq (α : ℝ) :
   fin_cases i <;> fin_cases j <;>
     (simp [Matrix.smul_apply]; try (ring_nf; simp only [Complex.I_sq]; ring_nf))
 
-/-! ### The rows -/
+/-! ### The statements of the paper -/
 
-/-- sec_05_grunsky_q.tex:17, CONDITIONAL on the row `sec5_coords` (which gives `l₁₁ > 0`, `l₂₂ > 0`). -/
+/-- `uᵀOu`, `vᵀOv` and `uᵀOv` are the numbers `m_uu`, `m_vv` and `m_uv` of `O₂`, from the facts on `l₁₁`, `l₂₁`, `l₂₂`
+(`sec5_coords`), a hypothesis here. -/
 theorem sec5_O2_entries_proved_from
     (hcoords : ∀ (θ : ℝ), 0 < θ → θ ≤ Real.pi →
       0 < l11 θ ∧ 0 < l22 θ ∧ l11 θ ^ 2 = (Ao + (Zo θ).re) / 2 ∧ l11 θ * l21 θ = (Zo θ).im / 2 ∧
@@ -747,8 +754,9 @@ theorem sec5_O2_entries_proved_from
       bilinf (fun n => (uvec θ n : ℂ)) (Oblock γ) (fun n => (vvec θ n : ℂ)) = cC θ (O2 γ θ) :=
   s5g_O2_entries_core hγ θ (hcoords θ h0 hπ).1.ne' (hcoords θ h0 hπ).2.1.ne'
 
-/-- Proposition 5.1 (sec_05_grunsky_q.tex:35-37), assuming the statements of `lem_3_1_i`, `sec3_grunsky_unique`
-and `sec5_coords`. -/
+/-- Proposition 5.1 from Lemma 3.1(i), the uniqueness of the Grunsky coefficients (`sec3_grunsky_unique`) and the facts
+on `l₁₁`, `l₂₁`, `l₂₂` (`sec5_coords`). They are hypotheses here, in the form of the theorems of
+`Robinson.Paper.Statements`. -/
 theorem prop_5_1_proved_from
     (h31i : ∀ (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h) (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ)
       (s t : ℂ) (hs : s ∈ ball (0 : ℂ) 1) (ht : t ∈ ball (0 : ℂ) 1),
@@ -766,12 +774,14 @@ theorem prop_5_1_proved_from
     (hcoords θ h0 hπ).2.1.ne'
 
 open Classical in
-/-- sec_05_grunsky_q.tex:13-17 (`V` orthonormal, `u = V ũ`, `v = V ṽ`, `O₂ ∈ 𝓑`), assuming the statements of
-`sec3_grunsky_unique`, `sec3_blocks_compressions`, `sec5_uv_gram` and `sec5_coords`. -/
+/-- The columns of `V` are orthonormal, `u = V ũ`, `v = V ṽ` and `O₂ ∈ 𝓑`, from the uniqueness of the Grunsky
+coefficients (`sec3_grunsky_unique`), the bound for compressions (`sec3_blocks_compressions`), the Gram matrix of `u, v`
+(`sec5_uv_gram`) and the facts on `l₁₁`, `l₂₁`, `l₂₂` (`sec5_coords`). They are hypotheses here, in the form of the
+theorems of `Robinson.Paper.Statements`. -/
 theorem sec5_O2_contraction_proved_from
     (hunique : ∀ (g : ℂ → ℂ) (hg : InS g) (γ γ' : ℕ → ℕ → ℂ) (h : IsGrunskyCoeff g γ)
       (h' : IsGrunskyCoeff g γ'), γ = γ')
-    (hblocks : ∀ (hG : FactGrunsky) (g : ℂ → ℂ) (hg : InS g) (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff g γ),
+    (hblocks : ∀ (hG : GrunskyInequalityS) (g : ℂ → ℂ) (hg : InS g) (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff g γ),
       (∀ (S : Set ℕ) (x y : ℕ → ℂ), Summable (fun n => ‖x n‖ ^ 2) → Summable (fun n => ‖y n‖ ^ 2) →
         ‖bilinf x (fun n m => if n ∈ S ∧ m ∈ S then Cmat γ n m else 0) y‖ ≤
           Real.sqrt (∑' n, ‖x n‖ ^ 2) * Real.sqrt (∑' n, ‖y n‖ ^ 2)) ∧
@@ -785,7 +795,7 @@ theorem sec5_O2_contraction_proved_from
     (hcoords : ∀ (θ : ℝ), 0 < θ → θ ≤ Real.pi →
       0 < l11 θ ∧ 0 < l22 θ ∧ l11 θ ^ 2 = (Ao + (Zo θ).re) / 2 ∧ l11 θ * l21 θ = (Zo θ).im / 2 ∧
         l21 θ ^ 2 + l22 θ ^ 2 = (Ao - (Zo θ).re) / 2)
-    (hG : FactGrunsky) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
+    (hG : GrunskyInequalityS) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
     (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ) (θ : ℝ) (h0 : 0 < θ) (hπ : θ ≤ Real.pi) :
     (∀ i j : Fin 2, HasSum (fun n => Vcol θ i n * Vcol θ j n) (if i = j then 1 else 0)) ∧
       (∀ n, uvec θ n = l11 θ * Vcol θ 0 n) ∧ (∀ n, vvec θ n = l21 θ * Vcol θ 0 n + l22 θ * Vcol θ 1 n) ∧
@@ -797,18 +807,19 @@ theorem sec5_O2_contraction_proved_from
       (hblocks hG h (s5g_oddroot_mem_S hf hh) γ hγ).2⟩
 
 open Classical in
-/-- sec_05_grunsky_q.tex:54 (the relaxation), assuming the statements of `sec3_oddroot_exists`,
-`sec3_grunsky_exists`, `lem_3_1_i`, `sec3_blocks_compressions`, `sec5_uv_gram` and `sec5_coords`. -/
+/-- If `Re Q_rel > 0` on `𝓑`, then `Re Q_f(z_θ, conj z_θ) > 0`, from `sec3_oddroot_exists`, `sec3_grunsky_exists`,
+`lem_3_1_i`, `sec3_blocks_compressions`, `sec5_uv_gram` and `sec5_coords`. They are hypotheses here, in the form of the
+theorems of `Robinson.Paper.Statements`. -/
 theorem sec5_relaxation_proved_from
     (hodd : ∀ (f : ℂ → ℂ) (hf : InS f), ∃ h : ℂ → ℂ, IsOddRoot f h)
-    (hexists : ∀ (hB : FactBidiscPowerSeries) (g : ℂ → ℂ) (hg : InS g),
+    (hexists : ∀ (hB : BidiscPowerSeries) (g : ℂ → ℂ) (hg : InS g),
       ∃ γ : ℕ → ℕ → ℂ, IsGrunskyCoeff g γ ∧ ∀ n m : ℕ, γ n m = γ m n)
     (h31i : ∀ (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h) (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ)
       (s t : ℂ) (hs : s ∈ ball (0 : ℂ) 1) (ht : t ∈ ball (0 : ℂ) 1),
       2 * bilinf (aOdd s) (Oblock γ) (aOdd t) = kser γ s t - kser γ s (-t) ∧
         (s ≠ t → s ≠ -t →
           exp (2 * bilinf (aOdd s) (Oblock γ) (aOdd t)) = (h s - h t) / (h s + h t) * ((s + t) / (s - t))))
-    (hblocks : ∀ (hG : FactGrunsky) (g : ℂ → ℂ) (hg : InS g) (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff g γ),
+    (hblocks : ∀ (hG : GrunskyInequalityS) (g : ℂ → ℂ) (hg : InS g) (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff g γ),
       (∀ (S : Set ℕ) (x y : ℕ → ℂ), Summable (fun n => ‖x n‖ ^ 2) → Summable (fun n => ‖y n‖ ^ 2) →
         ‖bilinf x (fun n m => if n ∈ S ∧ m ∈ S then Cmat γ n m else 0) y‖ ≤
           Real.sqrt (∑' n, ‖x n‖ ^ 2) * Real.sqrt (∑' n, ‖y n‖ ^ 2)) ∧
@@ -822,7 +833,7 @@ theorem sec5_relaxation_proved_from
     (hcoords : ∀ (θ : ℝ), 0 < θ → θ ≤ Real.pi →
       0 < l11 θ ∧ 0 < l22 θ ∧ l11 θ ^ 2 = (Ao + (Zo θ).re) / 2 ∧ l11 θ * l21 θ = (Zo θ).im / 2 ∧
         l21 θ ^ 2 + l22 θ ^ 2 = (Ao - (Zo θ).re) / 2)
-    (hB : FactBidiscPowerSeries) (hG : FactGrunsky) (θ : ℝ) (h0 : 0 < θ) (hπ : θ ≤ Real.pi)
+    (hB : BidiscPowerSeries) (hG : GrunskyInequalityS) (θ : ℝ) (h0 : 0 < θ) (hπ : θ ≤ Real.pi)
     (hpos : ∀ M, InBall M → 0 < (Qrel θ M).re) : ∀ f : ℂ → ℂ, InS f → 0 < (Q f (zθ θ) (conj (zθ θ))).re := by
   intro f hf
   obtain ⟨h, hh⟩ := hodd f hf
@@ -833,15 +844,17 @@ theorem sec5_relaxation_proved_from
   rw [s5g_prop_5_1_core h31i hf hh hγ hsym h0 hπ hc.1.ne' hc.2.1.ne']
   exact hpos _ (s5g_inBall_O2 hγ hsym θ hON (hblocks hG h hInS γ hγ).2)
 
-/-- sec_05_grunsky_q.tex:54 ("not every `M ∈ 𝓑` comes from a univalent function", at `θ = 60°`), assuming the
-statements of `rem_5_6`, `prop_7_5_ii`, `lem_3_1_i`, `sec3_grunsky_unique` and `sec5_coords`. -/
+/-- At `θ = 60°` not every `M ∈ 𝓑` comes from a univalent function, from `rem_5_6`, `prop_7_5_ii`, `lem_3_1_i`,
+`sec3_grunsky_unique` and `sec5_coords`. They are hypotheses here, in the form of the theorems of
+`Robinson.Paper.Statements`. -/
 theorem sec5_not_all_from_S_proved_from
-    (hrem : IsSymmUnitary (!![-(Real.cos 0.535 : ℂ), -(Real.sin 0.535 : ℂ); -(Real.sin 0.535 : ℂ), (Real.cos 0.535 : ℂ)]) ∧
+    (hrem : IsSymmUnitary (!![-(Real.cos 0.535 : ℂ), -(Real.sin 0.535 : ℂ); -(Real.sin 0.535 : ℂ),
+        (Real.cos 0.535 : ℂ)]) ∧
       -0.0785 < (Qrel (deg 60)
         (!![-(Real.cos 0.535 : ℂ), -(Real.sin 0.535 : ℂ); -(Real.sin 0.535 : ℂ), (Real.cos 0.535 : ℂ)])).re ∧
       (Qrel (deg 60)
         (!![-(Real.cos 0.535 : ℂ), -(Real.sin 0.535 : ℂ); -(Real.sin 0.535 : ℂ), (Real.cos 0.535 : ℂ)])).re < -0.0775)
-    (h755 : ∀ (hB : FactBidiscPowerSeries) (hG : FactGrunsky) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
+    (h755 : ∀ (hB : BidiscPowerSeries) (hG : GrunskyInequalityS) (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h)
       (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ) (θ : ℝ) (h0 : 0 < θ) (hπ : θ ≤ Real.pi),
       (Ffun θ (O2 γ θ)).re ≤ (Q f (zθ θ) (conj (zθ θ))).re)
     (h31i : ∀ (f h : ℂ → ℂ) (hf : InS f) (hh : IsOddRoot f h) (γ : ℕ → ℕ → ℂ) (hγ : IsGrunskyCoeff h γ)
@@ -854,7 +867,7 @@ theorem sec5_not_all_from_S_proved_from
     (hcoords : ∀ (θ : ℝ), 0 < θ → θ ≤ Real.pi →
       0 < l11 θ ∧ 0 < l22 θ ∧ l11 θ ^ 2 = (Ao + (Zo θ).re) / 2 ∧ l11 θ * l21 θ = (Zo θ).im / 2 ∧
         l21 θ ^ 2 + l22 θ ^ 2 = (Ao - (Zo θ).re) / 2)
-    (hB : FactBidiscPowerSeries) (hG : FactGrunsky) (h2 : Check_7_6_band02) :
+    (hB : BidiscPowerSeries) (hG : GrunskyInequalityS) (h2 : Check_7_6_band02) :
     ∃ M, InBall M ∧ ∀ f h : ℂ → ℂ, InS f → IsOddRoot f h → ∀ γ : ℕ → ℕ → ℂ, IsGrunskyCoeff h γ →
       O2 γ (deg 60) ≠ M := by
   have hM : (-!![(Real.cos 0.535 : ℂ), (Real.sin 0.535 : ℂ); (Real.sin 0.535 : ℂ), -(Real.cos 0.535 : ℂ)]) =

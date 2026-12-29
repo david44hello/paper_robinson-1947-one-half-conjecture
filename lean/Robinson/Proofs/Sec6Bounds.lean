@@ -1,10 +1,17 @@
-/-
-Robinson/Proofs/Sec6Bounds.lean — proofs of sec6_xi_ball, sec6_psum_cos, sec6_b_change,
-sec6_Wbound_finite, sec6_expW_bound, sec6_logcos.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Objects
+public import Robinson.Defs.Far
+
+/-!
+# Elementary bounds of Section 6
+
+The change of the variables `(ξ₁, ξ₂)` to `(ζ₁, ζ₂)`, the bound for `ℓ₊`, and the bound for
+`Re e^{ℓ₊}`. The comments below write `W` for `ℓ₊` and `T` for `ϖ = 211/200`.
 -/
-import Robinson.Defs.Matrix2
-import Robinson.Defs.Far
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -75,7 +82,8 @@ theorem sec6_xi_ball_proved (σp σm : ℝ) (hp : 0 ≤ σp) (hm : 0 ≤ σm) (h
 
 theorem sec6_psum_cos_proved (φ : ℝ) (X Y : ℂ) :
     (exp (exp ((φ : ℂ) * I) * (X + I * Y)) + exp (exp (-((φ : ℂ) * I)) * (X - I * Y))) / 2 =
-      exp ((Real.cos φ : ℂ) * X - (Real.sin φ : ℂ) * Y) * Complex.cos ((Real.sin φ : ℂ) * X + (Real.cos φ : ℂ) * Y) := by
+      exp ((Real.cos φ : ℂ) * X - (Real.sin φ : ℂ) * Y) * Complex.cos ((Real.sin φ : ℂ) * X + (Real.cos φ : ℂ) * Y) :=
+          by
   have e1 : exp ((φ : ℂ) * I) = (Real.cos φ : ℂ) + (Real.sin φ : ℂ) * I := by
     rw [exp_mul_I, ofReal_cos, ofReal_sin]
   have e2 : exp (-((φ : ℂ) * I)) = (Real.cos φ : ℂ) - (Real.sin φ : ℂ) * I := by

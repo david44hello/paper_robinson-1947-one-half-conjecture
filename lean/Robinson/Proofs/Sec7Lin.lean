@@ -1,9 +1,16 @@
-/-
-Robinson/Proofs/Sec7Lin.lean — proofs of sec7_CP_linear, sec7_CP_explicit, sec7_trace_bound.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Objects
+public import Robinson.Proofs.Arith
+
+/-!
+# The number `C_P(θ)` of Section 7
+
+The linear combination with rational coefficients, and the finite form of Lemma 7.4.
 -/
-import Robinson.Defs.Matrix2
-import Robinson.Proofs.Arith
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -11,7 +18,7 @@ open Robinson Complex Metric Filter Topology
 open ComplexConjugate
 open scoped Matrix
 
-/-! ## The cap `C_P` is a rational linear combination of the Gram entries -/
+/-! ## The number `C_P` is a rational linear combination of the Gram entries -/
 
 /-- The rational matrix `P`. -/
 private def Pq : Matrix (Fin 4) (Fin 4) ℚ :=
@@ -82,7 +89,7 @@ theorem sec7_CP_linear_proved :
   simp [qCoef, Gram, Matrix.trace, Matrix.vecMul, dotProduct, Fin.sum_univ_four]
   ring
 
-/-! ## `C_P(θ)` with its nine printed rational coefficients -/
+/-! ## `C_P(θ)` with its nine rational coefficients -/
 
 /-- `P⁻¹`, exactly (`Pq * PqInv = 1`). -/
 private def PqInv : Matrix (Fin 4) (Fin 4) ℚ :=
@@ -112,7 +119,7 @@ private lemma Kq_eq : Kq =
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Pq, PqInv, Jq, Matrix.mul_apply, Fin.sum_univ_four] <;> norm_num
 
-/-- `C_P(θ)` for `λ = 4/5`, `μ = ½` and the fixed `P`, with the nine rational coefficients as printed. -/
+/-- `C_P(θ)` for `λ = 4/5`, `μ = ½` and the fixed `P`, with the nine rational coefficients of the paper. -/
 theorem sec7_CP_explicit_proved (θ : ℝ) :
     CP θ (4 / 5) (1 / 2) Pmat =
       130963453301025393 / 55575268913444000 * Ae - 183920349380321459 / 277876344567220000 * (Ze θ).re +

@@ -1,13 +1,18 @@
-/-
-Robinson/Proofs/FromLayer.lean — proofs of cor_5_5, prop_6_1_from_layer, prop_7_1_from_layer.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Basic
+public import Robinson.Defs.Objects
+public import Robinson.Defs.Grunsky
+public import Robinson.Proofs.Takagi
+public import Robinson.Proofs.Chart
+public import Robinson.Proofs.Sec7Hol
+
+/-!
+# Corollary 5.5, and Propositions 6.1 and 7.1 from their parts
 -/
-import Robinson.Defs.Basic
-import Robinson.Defs.Matrix2
-import Robinson.Defs.Grunsky
-import Robinson.Proofs.Takagi
-import Robinson.Proofs.Chart
-import Robinson.Proofs.Sec7Hol
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -31,7 +36,7 @@ theorem cor_5_5_proved (Φ : Matrix (Fin 2) (Fin 2) ℂ → ℂ) (hhol : Holomor
   intro M hM
   exact lt_of_lt_of_le h0 (hmin M hM)
 
-/-! ## Proposition 6.1 from (eq:psum) and the bound on `R_f` -/
+/-! ## Proposition 6.1 from the bounds for `Re(p + q)` and `R_f` -/
 
 /-- `Re w ≥ Re(p + q) - |w - p - q|`. -/
 private lemma re_ge_sub_norm (w p q : ℂ) : (p + q).re - ‖w - p - q‖ ≤ w.re := by
@@ -114,7 +119,7 @@ private lemma ut_eq (θ : ℝ) : ut θ = fun i => ((![l11 θ, 0] : Fin 2 → ℝ
 private lemma vt_eq (θ : ℝ) : vt θ = fun i => ((![l21 θ, l22 θ] : Fin 2 → ℝ) i : ℂ) := by
   funext i; fin_cases i <;> simp [vt]
 
-/-- For real vectors `x, y`, `xᵀ M̄ y = \overline{xᵀ M y}`. -/
+/-- For real vectors `x, y`, `xᵀ M̄ y = conj(xᵀ M y)`. -/
 private lemma bil_mconj_real (x y : Fin 2 → ℝ) (M : Matrix (Fin 2) (Fin 2) ℂ) :
     bil (fun i => (x i : ℂ)) (mconj M) (fun i => (y i : ℂ)) =
       conj (bil (fun i => (x i : ℂ)) M (fun i => (y i : ℂ))) := by
@@ -129,19 +134,19 @@ private lemma cB_mconj (θ : ℝ) (M : Matrix (Fin 2) (Fin 2) ℂ) : cB θ (mcon
 private lemma cC_mconj (θ : ℝ) (M : Matrix (Fin 2) (Fin 2) ℂ) : cC θ (mconj M) = conj (cC θ M) := by
   rw [cC, cC, ut_eq, vt_eq]; exact bil_mconj_real _ _ _
 
-/-- `ℓ₁(M̄) = \overline{ℓ₂(M)}`. -/
+/-- `ℓ₁(M̄) = conj(ℓ₂(M))`. -/
 private lemma ell1_mconj (θ : ℝ) (M : Matrix (Fin 2) (Fin 2) ℂ) : ell1 θ (mconj M) = conj (ell2 θ M) := by
   rw [ell1, ell2, cA_mconj, cB_mconj, cC_mconj]
   simp only [map_sub, map_mul, Complex.conj_I, map_ofNat]
   ring
 
-/-- `ℓ₂(M̄) = \overline{ℓ₁(M)}`. -/
+/-- `ℓ₂(M̄) = conj(ℓ₁(M))`. -/
 private lemma ell2_mconj (θ : ℝ) (M : Matrix (Fin 2) (Fin 2) ℂ) : ell2 θ (mconj M) = conj (ell1 θ M) := by
   rw [ell1, ell2, cA_mconj, cB_mconj, cC_mconj]
   simp only [map_add, map_sub, map_mul, Complex.conj_I, map_ofNat]
   ring
 
-/-- `χ(M̄) = -\overline{χ(M)}`. -/
+/-- `χ(M̄) = -conj(χ(M))`. -/
 private lemma chi_mconj (θ : ℝ) (M : Matrix (Fin 2) (Fin 2) ℂ) : chi θ (mconj M) = -conj (chi θ M) := by
   have hk : kappa θ (mconj M) = conj (kappa θ M) := by
     rw [kappa, kappa, cA_mconj, cB_mconj, map_add]
@@ -150,13 +155,13 @@ private lemma chi_mconj (θ : ℝ) (M : Matrix (Fin 2) (Fin 2) ℂ) : chi θ (mc
   simp only [map_mul, Complex.conj_I, Complex.conj_ofReal]
   ring
 
-/-- `Q_rel(M̄) = \overline{Q_rel(M)}` (for every `θ` and every `M`). -/
+/-- `Q_rel(M̄) = conj(Q_rel(M))` (for every `θ` and every `M`). -/
 private lemma Qrel_mconj (θ : ℝ) (M : Matrix (Fin 2) (Fin 2) ℂ) : Qrel θ (mconj M) = conj (Qrel θ M) := by
   rw [Qrel, Qrel, ell1_mconj, ell2_mconj, chi_mconj, Complex.exp_conj, Complex.exp_conj]
   simp only [map_add, map_sub, map_mul, map_div₀, map_inv₀, map_one, map_ofNat, inv_neg]
   ring
 
-/-! ## Proposition 7.1 from the layer -/
+/-! ## Proposition 7.1 from its parts -/
 
 /-- An angle `θ` (radians) is `deg (θ · 180/π)`. -/
 private lemma deg_toDeg (θ : ℝ) : deg (θ * 180 / Real.pi) = θ := by

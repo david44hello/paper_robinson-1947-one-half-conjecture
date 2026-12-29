@@ -1,9 +1,16 @@
-/-
-Robinson/Proofs/NearP_C.lean — the tail bound of the first variation (Lemma 4.5(ii)).
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Proofs.NearP_A
+public import Robinson.Proofs.Majorants
+
+/-!
+# Proof of Lemma 4.5(ii)
+
+The bound for the sum over `j ≥ 6`.
 -/
-import Robinson.Proofs.NearP_A
-import Robinson.Proofs.Majorants
+
+@[expose] public section
 
 namespace Robinson.Proofs
 

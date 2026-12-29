@@ -1,10 +1,15 @@
-/-
-Robinson/Proofs/Lem44iii.lean — proofs of lem_4_4_iii.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.NearP
+public import Robinson.OtherFacts
+public import Robinson.Proofs.NearP_A
+
+/-!
+# Proof of Lemma 4.4(iii)
 -/
-import Robinson.Defs.NearP
-import Robinson.NotFormalized
-import Robinson.Proofs.NearP_A
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -352,14 +357,14 @@ private lemma l44_B2c_eq {x : ℂ} (hx : ‖x‖ < 1 / 4) :
 
 /-! ### `B` and `B²` as series of the same shape -/
 
-/-- `d_m = b_{2m-1}/vᵐ` for `m ≥ 2`, with `b_{2m-1} = coeff φ m`. -/
+/-- `d_m = b_{2m-1}/Ψᵐ` for `m ≥ 2`, with `b_{2m-1} = coeff φ m`. -/
 private noncomputable def l44_dB (τ : ℝ) (φ : ℂ → ℂ) (m : ℕ) : ℂ :=
   if 2 ≤ m then coeff φ m / (vτ τ : ℂ) ^ m else 0
 
 private lemma l44_dB_small (τ : ℝ) (φ : ℂ → ℂ) {m : ℕ} (hm : m < 2) : l44_dB τ φ m = 0 := by
   simp [l44_dB, show ¬ 2 ≤ m by omega]
 
-/-- `B(ξ) = ∑_{m ≥ 2} d_m ξᵐ/(1 + βξ)^{m-1}`. -/
+/-- `B(ξ) = ∑_{m ≥ 2} d_m ξᵐ/(1 + τ₁ξ)^{m-1}`. -/
 private lemma l44_Bser_eq {τ : ℝ} (hv : vτ τ ≠ 0) (φ : ℂ → ℂ) (ξ : ℂ) :
     Bser τ φ ξ = l44_gs (l44_dB τ φ) 1 (-(βτ τ : ℂ)) ξ := by
   unfold Bser l44_gs
@@ -386,7 +391,7 @@ private lemma l44_cmul_small {d : ℕ → ℂ} (hd : ∀ k < 2, d k = 0) {n : �
   · rw [hd k hk2, zero_mul]
   · rw [hd (n - k) (by omega), mul_zero]
 
-/-- `B(ξ)² = ∑_{m ≥ 4} C_m ξᵐ/(1 + βξ)^{m-2}` with `C = d * d` (Cauchy square), for `|ξ| < 1/8`. -/
+/-- `B(ξ)² = ∑_{m ≥ 4} C_m ξᵐ/(1 + τ₁ξ)^{m-2}` with `C = d * d` (Cauchy square), for `|ξ| < 1/8`. -/
 private lemma l44_Bsq_eq {τ : ℝ} (hv : vτ τ ≠ 0) (hβ0 : 0 ≤ βτ τ) (hβ : βτ τ ≤ 2 / 3) {φ : ℂ → ℂ}
     {K : ℝ} (hK : 0 ≤ K) (hdB : ∀ m, ‖l44_dB τ φ m‖ ≤ K * (4 / 3) ^ m) {ξ : ℂ} (hξ : ‖ξ‖ < 1 / 8) :
     Bser τ φ ξ ^ 2 = l44_gs (cmul (l44_dB τ φ) (l44_dB τ φ)) 2 (-(βτ τ : ℂ)) ξ := by
@@ -494,7 +499,7 @@ private lemma l44_area_reindex {c : ℂ} {φ : ℂ → ℂ} {S : ℝ}
   · simp [Finset.sum_range_succ, Glaurent]
 
 /-- The area theorem for `G_τ` (also at `τ = 1/2`): `∑_{j ≥ 2} (2j - 1)|b_{2j-1}|² ≤ η`. -/
-private lemma l44_area (hArea : FactArea) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
+private lemma l44_area (hArea : AreaTheorem) {f : ℂ → ℂ} (hf : InS f) {τ : ℝ} (h1 : 9 / 20 ≤ τ)
     (h2 : τ ≤ 1 / 2) {φ : ℂ → ℂ} (hφ : IsSqrtQuot (fT f τ) φ) :
     Summable (l44_A φ) ∧ ∑' j, l44_A φ j ≤ etadef (cOf f τ) := by
   have hg := l44_fT_mem_S hf h1 h2
@@ -641,8 +646,8 @@ private lemma l44_beta {τ : ℝ} (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2) : 0 �
   simp only [vτ]
   nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 / 2 - τ) (by linarith : (0 : ℝ) ≤ τ + 2)]
 
-/-- Lemma 4.4(iii) (sec_04_near.tex:176-179): `B ≪ √η B₁` and `B² ≪ η B₂` (coefficients in `ξ`). -/
-theorem lem_4_4_iii_proved (hArea : FactArea) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2)
+/-- Lemma 4.4(iii): `B ≪ √η B₁` and `B² ≪ η B₂` (coefficients in `ξ`). -/
+theorem lem_4_4_iii_proved (hArea : AreaTheorem) (f : ℂ → ℂ) (hf : InS f) (τ : ℝ) (h1 : 9 / 20 ≤ τ) (h2 : τ ≤ 1 / 2)
     (φ : ℂ → ℂ) (hφ : IsSqrtQuot (fT f τ) φ) :
     Majorizes (coeff (Bser τ φ)) (fun n => Real.sqrt (etadef (cOf f τ)) * (coeff B1c n).re) ∧
       Majorizes (coeff (fun ξ => Bser τ φ ξ ^ 2)) (fun n => etadef (cOf f τ) * (coeff B2c n).re) := by

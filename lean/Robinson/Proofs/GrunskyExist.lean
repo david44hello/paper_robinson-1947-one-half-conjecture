@@ -1,11 +1,16 @@
-/-
-Robinson/Proofs/GrunskyExist.lean — proofs of sec3_grunsky_unique, sec3_grunsky_exists.
-Paper author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Robinson.Defs.Basic
+public import Robinson.Defs.Grunsky
+public import Robinson.OtherFacts
+public import Robinson.Proofs.Sec3Local
+
+/-!
+# The Grunsky coefficients exist and are unique (Section 3)
 -/
-import Robinson.Defs.Basic
-import Robinson.Defs.Grunsky
-import Robinson.NotFormalized
-import Robinson.Proofs.Sec3Local
+
+@[expose] public section
 
 namespace Robinson.Proofs
 
@@ -490,7 +495,7 @@ private lemma log_differentiableOn_right {g : ℂ → ℂ} (hg : InS g) {L : ℂ
 
 /-! ### Existence and symmetry -/
 
-theorem sec3_grunsky_exists_proved (hB : FactBidiscPowerSeries) (g : ℂ → ℂ) (hg : InS g) :
+theorem sec3_grunsky_exists_proved (hB : BidiscPowerSeries) (g : ℂ → ℂ) (hg : InS g) :
     ∃ γ : ℕ → ℕ → ℂ, IsGrunskyCoeff g γ ∧ ∀ n m : ℕ, γ n m = γ m n := by
   obtain ⟨L, hLc, hLe, hL0⟩ := exists_log_kernel g hg
   obtain ⟨c, hc⟩ := hB L hLc (log_differentiableOn_left hg hLc hLe) (log_differentiableOn_right hg hLc hLe)
