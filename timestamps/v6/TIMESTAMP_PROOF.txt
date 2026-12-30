@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-29 23:32:08 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 7416607dccc3fa7ea092acfecd0f3d0804fe051477356deb024cb17b567f9600
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-29 23:32:07 UTC (signed by DigiCert, serial 0x02F1F5EB8919BB3F7AF5F51E62E2798F; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-29 23:32 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #982224 at 2026-12-30 00:04:34 UTC (block hash 000000000000000000011d74d5abdb194d13adf15d5959022644a589d275791c; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 7416607dccc3fa7ea092acfecd0f3d0804fe051477356deb024cb17b567f9600) at 2026-12-29 23:32:07 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_Robinson_one_half_conjecture_v6.pdf.tsr certifies Goel_Robinson_one_half_conjecture_v6.pdf (SHA-256 a531b5a9d7dcf24c99c5b8d22945d4d4d947b5a8695b71bca9e0de0020693920) at 2026-12-29 23:32:07 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 7416607dccc3fa7ea092acfecd0f3d0804fe051477356deb024cb17b567f9600) — Pending Bitcoin confirmation — submitted 2026-12-29 23:32 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_Robinson_one_half_conjecture_v6.pdf.ots certifies Goel_Robinson_one_half_conjecture_v6.pdf (SHA-256 a531b5a9d7dcf24c99c5b8d22945d4d4d947b5a8695b71bca9e0de0020693920) — Pending Bitcoin confirmation — submitted 2026-12-29 23:32 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 7416607dccc3fa7ea092acfecd0f3d0804fe051477356deb024cb17b567f9600) — Confirmed in Bitcoin block #982224 at 2026-12-30 00:04:34 UTC (block 000000000000000000011d74d5abdb194d13adf15d5959022644a589d275791c).
+- OpenTimestamps (.ots): Goel_Robinson_one_half_conjecture_v6.pdf.ots certifies Goel_Robinson_one_half_conjecture_v6.pdf (SHA-256 a531b5a9d7dcf24c99c5b8d22945d4d4d947b5a8695b71bca9e0de0020693920) — Confirmed in Bitcoin block #982224 at 2026-12-30 00:04:34 UTC (block 000000000000000000011d74d5abdb194d13adf15d5959022644a589d275791c).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
